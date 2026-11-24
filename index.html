@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="f70RKz8ksTyM0VI82nFZoCn2_n9GyBXDM8oHjjaS46o" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vikas Sales Rajkot — Wholesale Tyres, Apollo Scooter Tyres &amp; Tubes</title>
+  <meta name="description" content="Vikas Sales Rajkot wholesale tyre and tube stock portal. Check live availability and dealer rates for Apollo scooter tyres, bike tyres, Goodyear, Kelly, Bedrock, DRF, Runwell, and ARL tubes at Milpara Street No. 12, Rajkot." />
+  <meta name="keywords" content="Vikas Sales, Vikas Sales Rajkot, Apollo scooter tyre Rajkot, wholesale tyres Rajkot, tyre dealer Rajkot, Bedrock tyre, DRF tube, Runwell tube, Goodyear tyre, Kelly tyre, ARL tube" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vikassales.store/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vikas Sales Rajkot — Wholesale Tyres, Apollo Scooter Tyres &amp; Tubes" />
+  <meta property="og:description" content="Live wholesale tyre and tube stock in Rajkot: Apollo scooter tyres, bike tyres, Goodyear, Kelly, Bedrock, DRF, Runwell &amp; ARL." />
+  <meta property="og:url" content="https://vikassales.store/" />
+  <meta property="og:image" content="https://vikassales.store/icon-512.png" />
+  <meta name="theme-color" content="#0f172a" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoPartsStore",
+    "name": "Vikas Sales",
+    "url": "https://vikassales.store/",
+    "logo": "https://vikassales.store/icon-512.png",
+    "telephone": "+91-9898575256",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Nr. Momai Hotel, Milpara Street No. 12",
+      "addressLocality": "Rajkot",
+      "addressRegion": "Gujarat",
+      "postalCode": "360002",
+      "addressCountry": "IN"
+    },
+    "brand": [
+      {"@type": "Brand", "name": "Apollo"},
+      {"@type": "Brand", "name": "Goodyear"},
+      {"@type": "Brand", "name": "Kelly"},
+      {"@type": "Brand", "name": "Bedrock"},
+      {"@type": "Brand", "name": "DRF"},
+      {"@type": "Brand", "name": "Runwell"},
+      {"@type": "Brand", "name": "ARL"}
+    ],
+    "description": "Wholesale tyre and tube distributor in Rajkot supplying Apollo scooter tyres, motorcycle tyres, commercial tyres, and butyl tubes."
+  }
+  </script>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes slideUp { from { transform: translateY(100%); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
+    .sheet-anim { animation: slideUp 0.22s ease-out; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen pb-28">
+
+  <!-- App Shell Container (Mobile-First, Centered Cleanly on Desktop) -->
+  <div class="max-w-2xl mx-auto min-h-screen bg-slate-50 shadow-xl sm:border-x sm:border-slate-200 flex flex-col">
+
+    <!-- Top Ocean Navy App Header -->
+    <header class="bg-gradient-to-br from-slate-950 via-slate-900 to-sky-950 text-white">
+      
+      <div class="px-4 pt-3.5 pb-4">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-md ring-2 ring-sky-400/30">
+              <img src="/icon-192.png" alt="Vikas Sales" class="w-full h-full object-contain rounded-lg" />
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h1 class="text-lg font-extrabold tracking-tight truncate">Vikas Sales</h1>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-extrabold text-emerald-300 uppercase">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Live
+                </span>
+              </div>
+              <p id="subLine" class="text-xs text-sky-200/90 truncate mt-0.5">Tyres &amp; Tubes • Rajkot</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="installPwaBtn" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-xs shadow-md transition">
+              <span>📲</span>
+              <span>Install App</span>
+            </button>
+            <button id="dealerBtn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 font-extrabold text-xs shadow-md transition">
+              <span id="dealerBtnIcon">🔑</span>
+              <span id="dealerBtnLabel">Dealer Code</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Compact Live Dealer / Stock Strip -->
+        <div id="dealerStrip" class="mt-3.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 px-3 py-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p id="dealerStripTitle" class="text-xs font-bold text-white truncate">Check today's live stock below</p>
+            <p id="dealerStripSub" class="text-[11px] text-sky-200/80 truncate">Enter your 4-digit Dealer Code to unlock wholesale rates</p>
+          </div>
+          <span id="updatedPill" class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-950/50 text-sky-200">Updated</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Search + Brand Chips + Stock Segmented Tabs -->
+    <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm px-4 pt-3 pb-2.5 space-y-2.5">
+      <!-- Search Bar -->
+      <div class="relative flex items-center">
+        <span class="absolute left-3.5 text-slate-400 text-sm">🔍</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search tyre size (e.g. 90/100-10, Alpha, 3.00-18)..."
+          class="w-full pl-9 pr-10 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition"
+        />
+        <button id="clearSearchBtn" type="button" class="hidden absolute right-3 text-slate-400 hover:text-slate-700 font-bold text-sm">✕</button>
+      </div>
+
+      <!-- Horizontal Thumb-Scrollable Brand Pills -->
+      <div id="brandChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+      <!-- Segmented Stock Filter Control -->
+      <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
+        <button data-sf="ALL" class="sf-btn py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition">
+          All (<span id="cntAll">0</span>)
+        </button>
+        <button data-sf="IN" class="sf-btn py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">
+          ● In Stock (<span id="cntIn">0</span>)
+        </button>
+        <button data-sf="OUT" class="sf-btn py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">
+          ● Out (<span id="cntOut">0</span>)
+        </button>
+      </div>
+    </div>
+
+    <!-- Product List -->
+    <main class="flex-1 px-3.5 py-3 space-y-2.5">
+      <div id="productList" class="space-y-2.5"></div>
+
+      <div id="moreWrap" class="pt-2 pb-4 text-center hidden">
+        <button id="moreBtn" type="button" class="w-full py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 active:scale-[0.99] font-extrabold text-xs text-sky-700 shadow-sm transition">
+          Load More Sizes
+        </button>
+      </div>
+
+      <footer class="pt-4 pb-24 text-center text-[11px] text-slate-400 space-y-1 px-2">
+        <p class="font-bold text-slate-500">Vikas Sales • Wholesale Tyres &amp; Tubes, Rajkot</p>
+        <p>Nr. Momai Hotel, Milpara Street No. 12, Rajkot 360002 • WhatsApp: +91 95107 34896</p>
+        <p class="text-[10px] text-slate-400">Authorized Wholesale Stock: Apollo Scooter &amp; Bike Tyres, Goodyear, Kelly, Bedrock, DRF, Runwell &amp; ARL Tubes</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Floating Sticky Bottom Order Bar (Appears when Cart has items) -->
+  <div id="floatingCartBar" class="hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-3 pt-1 pointer-events-none">
+    <div class="max-w-2xl mx-auto pointer-events-auto">
+      <div class="bg-slate-900 text-white rounded-2xl p-3 shadow-2xl border border-sky-500/30 flex items-center justify-between gap-3">
+        <button id="openCartSheetBtn" type="button" class="text-left min-w-0 flex-1">
+          <p class="text-[11px] font-bold text-sky-300 uppercase tracking-wide"><span id="barCount">0</span> items in order • Tap to review</p>
+          <p class="text-base font-extrabold text-white"><span id="barTotal">₹0</span> <span class="text-[11px] font-medium text-slate-400">(incl. 18% GST)</span></p>
+        </button>
+        <button id="quickWaBtn" type="button" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition">
+          WhatsApp Order →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Up Bottom Sheet: Order Cart Review -->
+  <div id="cartSheet" class="fixed inset-0 bg-slate-950/60 backdrop-blur-[1px] z-50 hidden items-end justify-center">
+    <div class="sheet-anim bg-white w-full max-w-2xl rounded-t-3xl max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="px-5 pt-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Review Your Order</h3>
+          <p id="sheetDealerSub" class="text-xs text-slate-500"></p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="clearCartBtn" type="button" class="text-xs font-bold text-rose-600">Clear All</button>
+          <button id="closeCartSheetBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+        </div>
+      </div>
+
+      <div id="sheetItems" class="flex-1 overflow-y-auto px-5 py-2 divide-y divide-slate-100"></div>
+
+      <div class="p-5 border-t border-slate-100 bg-slate-50 rounded-b-none space-y-3">
+        <div class="space-y-1 text-xs sm:text-sm">
+          <div class="flex justify-between text-slate-600"><span>Subtotal</span><span id="sheetSub" class="font-bold">₹0</span></div>
+          <div class="flex justify-between text-slate-600"><span>GST (18%)</span><span id="sheetGst" class="font-bold">₹0</span></div>
+          <div class="flex justify-between text-base font-extrabold text-slate-900 pt-1.5 border-t border-slate-200"><span>Grand Total</span><span id="sheetGrand">₹0</span></div>
+        </div>
+        <button id="sheetWaBtn" type="button" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold text-sm shadow-lg transition">
+          Send Order on WhatsApp (+91 95107 34896)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Up Bottom Sheet: Dealer Code Unlock -->
+  <div id="dealerSheet" class="fixed inset-0 bg-slate-950/60 backdrop-blur-[1px] z-50 hidden items-end sm:items-center justify-center sm:p-4">
+    <div class="sheet-anim bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Dealer Code</h3>
+          <p class="text-xs text-slate-500">Enter once — unlocks your wholesale rates</p>
+        </div>
+        <button id="closeDealerSheetBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+      </div>
+
+      <input
+        id="dealerInput"
+        type="text"
+        inputmode="numeric"
+        placeholder="e.g. 1001"
+        class="w-full py-3.5 px-4 rounded-2xl border-2 border-sky-500 bg-sky-50/40 text-center text-2xl font-extrabold tracking-[0.25em] uppercase text-slate-900 focus:outline-none focus:bg-white"
+      />
+      <p id="dealerErr" class="text-xs font-bold text-rose-600 text-center hidden"></p>
+
+      <div class="flex gap-2">
+        <button id="unlockBtn" type="button" class="flex-1 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-extrabold text-sm shadow transition">
+          Unlock My Rates
+        </button>
+        <button id="lockBtn" type="button" class="hidden px-4 py-3.5 rounded-2xl bg-slate-100 text-slate-700 font-bold text-xs">
+          Lock
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = '919510734896';
+    const STORAGE_KEY = 'vs_dealer_code';
+    let activeDealer = null;
+    let activeBrand = 'ALL';
+    let activeStockFilter = 'ALL';
+    let visibleLimit = 30;
+    let cart = {};
+
+    
+    const SUPABASE_URL = 'https://uxyvvhdakyzcytzftjvv.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV4eXZ2aGRha3l6Y3l0emZ0anZ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwNzQ5NTEsImV4cCI6MjExMDY1MDk1MX0.5q0uctVZEFSOwyWELU5Int0-LOMnhADWAnJue0VVVa0';
+    const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+    let catalog = [];
+    let lastUpdatedLabel = 'Live';
+
+    async function checkDealerCode(code) {
+      if (!sb || !code) return null;
+      const clean = code.trim().toUpperCase();
+      const { data, error } = await sb.rpc('verify_dealer_code', { p_code: clean });
+      const dealer = Array.isArray(data) ? data[0] : data;
+      if (error || !dealer || !dealer.code) return null;
+      return dealer;
+    }
+
+    async function loadData() {
+      const saved = localStorage.getItem('vs_dealer_code');
+      if (saved) {
+        const d = await checkDealerCode(saved);
+        if (d) activeDealer = d;
+        else localStorage.removeItem('vs_dealer_code');
+      }
+      if (!sb) return;
+      try {
+        const { data: cats } = await sb.from('categories').select('id,name');
+        const catMap = {};
+        (cats || []).forEach(c => { catMap[c.id] = c.name; });
+
+        let allRows = [];
+        let from = 0;
+        while (true) {
+          const { data, error } = await sb
+            .from('products')
+            .select('id,sku,name,brand,category_id,price,stock_qty,is_active,updated_at')
+            .order('name', { ascending: true })
+            .range(from, from + 999);
+          if (error) throw error;
+          if (!data || !data.length) break;
+          allRows = allRows.concat(data);
+          if (data.length < 1000) break;
+          from += 1000;
+        }
+        let latestTs = null;
+        catalog = allRows.map(r => {
+          if (r.updated_at && (!latestTs || r.updated_at > latestTs)) latestTs = r.updated_at;
+          return {
+            sku: r.sku || r.id,
+            brand: catMap[r.category_id] || r.brand || 'Other',
+            name: r.name,
+            segment: r.brand || '',
+            price: Number(r.price || 0),
+            stock_qty: Number(r.stock_qty ?? 0)
+          };
+        });
+        if (latestTs) {
+          const dt = new Date(latestTs);
+          lastUpdatedLabel = dt.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        }
+        populateBrandChips();
+        renderAll();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    
+
+    function fmtINR(n) { return '₹' + Math.round(Number(n || 0)).toLocaleString('en-IN'); }
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    function getDiscountPct(brand) {
+      if (!activeDealer) return 0;
+      const map = activeDealer.brand_discounts || {};
+      const bUp = String(brand || '').toUpperCase();
+      for (const [k, v] of Object.entries(map)) {
+        const kUp = k.toUpperCase();
+        if (bUp === kUp || bUp.includes(kUp) || kUp.includes(bUp)) return Number(v || 0);
+      }
+      return Number(activeDealer.default_discount || 0);
+    }
+
+    function getPrice(p) {
+      const d = getDiscountPct(p.brand);
+      return Math.round(p.price * (1 - d / 100));
+    }
+
+    function populateBrandChips() {
+      const brands = ['ALL', ...Array.from(new Set(catalog.map(p => p.brand))).sort()];
+      const wrap = document.getElementById('brandChips');
+      wrap.innerHTML = brands.map(b => {
+        const act = b === activeBrand;
+        const label = b === 'ALL' ? 'All Brands' : b;
+        return `<button type="button" onclick="pickBrand('${esc(b)}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition ${act ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${esc(label)}</button>`;
+      }).join('');
+    }
+
+    window.pickBrand = function(b) {
+      activeBrand = b;
+      visibleLimit = 30;
+      populateBrandChips();
+      renderList();
+    };
+
+    function renderHeaderState() {
+      document.getElementById('updatedPill').textContent = lastUpdatedLabel;
+      const btnLbl = document.getElementById('dealerBtnLabel');
+      const btnIcon = document.getElementById('dealerBtnIcon');
+      const title = document.getElementById('dealerStripTitle');
+      const sub = document.getElementById('dealerStripSub');
+      if (activeDealer) {
+        btnIcon.textContent = '✓';
+        btnLbl.textContent = activeDealer.code;
+        title.textContent = activeDealer.shop_name;
+        const bd = activeDealer.brand_discounts || {};
+        const tags = Object.entries(bd).map(([k, v]) => `${k.split(' ')[0]} ${v}% off`);
+        sub.textContent = tags.length ? `Special rates active (${tags.join(' • ')})` : 'Wholesale dealer rates unlocked';
+      } else {
+        btnIcon.textContent = '🔑';
+        btnLbl.textContent = 'Dealer Code';
+        title.textContent = "Today's Live Stock Status";
+        sub.textContent = 'Tap Dealer Code above to unlock your rates & order';
+      }
+    }
+
+    function renderList() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !q);
+
+      const byBrand = catalog.filter(p => {
+        if (activeBrand !== 'ALL' && p.brand !== activeBrand) return false;
+        if (q && !p.name.toLowerCase().includes(q) && !p.sku.toLowerCase().includes(q) && !p.brand.toLowerCase().includes(q) && !(p.segment || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const inCnt = byBrand.filter(p => p.stock_qty > 0).length;
+      document.getElementById('cntAll').textContent = byBrand.length;
+      document.getElementById('cntIn').textContent = inCnt;
+      document.getElementById('cntOut').textContent = byBrand.length - inCnt;
+
+      let list = byBrand.filter(p => {
+        if (activeStockFilter === 'IN') return p.stock_qty > 0;
+        if (activeStockFilter === 'OUT') return p.stock_qty <= 0;
+        return true;
+      });
+      if (activeStockFilter === 'ALL') {
+        list.sort((a, b) => Number(b.stock_qty > 0) - Number(a.stock_qty > 0));
+      }
+
+      const shown = list.slice(0, visibleLimit);
+      document.getElementById('moreWrap').classList.toggle('hidden', list.length <= visibleLimit);
+
+      const container = document.getElementById('productList');
+      if (!shown.length) {
+        container.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500 font-semibold">No matching tyres found.</div>';
+        return;
+      }
+
+      container.innerHTML = shown.map(p => {
+        const inS = p.stock_qty > 0;
+        const stockBadge = inS
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-extrabold border border-emerald-200/70">● IN STOCK</span>`
+          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 text-[11px] font-extrabold border border-rose-200/70">● OUT OF STOCK</span>`;
+
+        let rightSide = '';
+        if (!activeDealer) {
+          rightSide = `<button type="button" onclick="openDealerSheet()" class="shrink-0 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-extrabold text-[11px] active:scale-95 transition">🔒 Rate</button>`;
+        } else {
+          const eff = getPrice(p);
+          const disc = getDiscountPct(p.brand);
+          const qty = cart[p.sku] ? cart[p.sku].qty : 0;
+
+          const priceHtml = disc > 0
+            ? `<div class="text-right"><p class="text-base font-extrabold text-slate-900 leading-none">${fmtINR(eff)}</p><p class="text-[10px] mt-0.5"><span class="line-through text-slate-400">${fmtINR(p.price)}</span> <span class="font-extrabold text-emerald-700">-${disc}%</span></p></div>`
+            : `<p class="text-base font-extrabold text-slate-900 text-right">${p.price > 0 ? fmtINR(eff) : 'Call'}</p>`;
+
+          let stepHtml = '';
+          if (!inS) {
+            stepHtml = `<span class="text-[10px] font-bold text-slate-400">Unavailable</span>`;
+          } else if (qty > 0) {
+            stepHtml = `<div class="inline-flex items-center bg-sky-600 text-white rounded-xl overflow-hidden shadow-sm">
+              <button type="button" onclick="chgCart('${esc(p.sku)}',-1)" class="w-8 h-8 font-extrabold text-base active:bg-sky-700">-</button>
+              <span class="px-2 text-xs font-extrabold">${qty}</span>
+              <button type="button" onclick="chgCart('${esc(p.sku)}',1)" class="w-8 h-8 font-extrabold text-base active:bg-sky-700">+</button>
+            </div>`;
+          } else {
+            stepHtml = `<button type="button" onclick="chgCart('${esc(p.sku)}',1)" class="px-4 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-300 text-sky-800 font-extrabold text-xs active:scale-95 transition">+ ADD</button>`;
+          }
+          rightSide = `<div class="shrink-0 flex flex-col items-end gap-1.5">${priceHtml}${stepHtml}</div>`;
+        }
+
+        return `<div class="bg-white rounded-2xl border ${inS ? 'border-slate-200/90' : 'border-rose-200/70 bg-rose-50/20'} px-3.5 py-3 shadow-sm flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wide text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded">${esc(p.brand)}</span>
+              ${stockBadge}
+            </div>
+            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${esc(p.name)}</h3>
+            <p class="text-[11px] text-slate-400 truncate">${p.segment ? esc(p.segment) + ' • ' : ''}SKU: ${esc(p.sku)}</p>
+          </div>
+          ${rightSide}
+        </div>`;
+      }).join('');
+    }
+
+    function renderCartUI() {
+      const list = Object.values(cart);
+      const count = list.reduce((s, i) => s + i.qty, 0);
+      const sub = list.reduce((s, i) => s + i.price * i.qty, 0);
+      const gst = Math.round(sub * 0.18);
+      const grand = sub + gst;
+
+      document.getElementById('floatingCartBar').classList.toggle('hidden', count === 0);
+      document.getElementById('barCount').textContent = count;
+      document.getElementById('barTotal').textContent = fmtINR(grand);
+
+      document.getElementById('sheetDealerSub').textContent = activeDealer ? `${activeDealer.shop_name} (Code: ${activeDealer.code})` : '';
+      document.getElementById('sheetSub').textContent = fmtINR(sub);
+      document.getElementById('sheetGst').textContent = fmtINR(gst);
+      document.getElementById('sheetGrand').textContent = fmtINR(grand);
+
+      document.getElementById('sheetItems').innerHTML = list.map(it => `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-sm font-extrabold text-slate-900 truncate">${esc(it.name)}</p>
+            <p class="text-xs text-slate-500">${fmtINR(it.price)} × ${it.qty} = <strong class="text-slate-900">${fmtINR(it.price * it.qty)}</strong></p>
+          </div>
+          <div class="inline-flex items-center bg-slate-100 rounded-xl overflow-hidden shrink-0">
+            <button type="button" onclick="chgCart('${esc(it.sku)}',-1)" class="w-8 h-8 font-extrabold text-slate-800">-</button>
+            <span class="px-2 text-xs font-extrabold">${it.qty}</span>
+            <button type="button" onclick="chgCart('${esc(it.sku)}',1)" class="w-8 h-8 font-extrabold bg-sky-600 text-white">+</button>
+          </div>
+        </div>`).join('');
+
+      if (count === 0) closeCartSheet();
+    }
+
+    function renderAll() {
+      renderHeaderState();
+      renderList();
+      renderCartUI();
+    }
+
+    window.chgCart = function(sku, delta) {
+      if (!activeDealer) { openDealerSheet(); return; }
+      const p = catalog.find(x => x.sku === sku);
+      if (!p) return;
+      const next = (cart[sku] ? cart[sku].qty : 0) + delta;
+      if (next <= 0) delete cart[sku];
+      else cart[sku] = { sku: p.sku, name: p.name, price: getPrice(p), qty: next };
+      renderList();
+      renderCartUI();
+    };
+
+    // Bottom Sheets
+    const dealerSheet = document.getElementById('dealerSheet');
+    function openDealerSheet() {
+      document.getElementById('dealerErr').classList.add('hidden');
+      document.getElementById('dealerInput').value = activeDealer ? activeDealer.code : '';
+      document.getElementById('lockBtn').classList.toggle('hidden', !activeDealer);
+      dealerSheet.classList.remove('hidden');
+      dealerSheet.classList.add('flex');
+      setTimeout(() => document.getElementById('dealerInput').focus(), 100);
+    }
+    function closeDealerSheet() { dealerSheet.classList.add('hidden'); dealerSheet.classList.remove('flex'); }
+    window.openDealerSheet = openDealerSheet;
+
+    const cartSheet = document.getElementById('cartSheet');
+    function openCartSheet() { cartSheet.classList.remove('hidden'); cartSheet.classList.add('flex'); }
+    function closeCartSheet() { cartSheet.classList.add('hidden'); cartSheet.classList.remove('flex'); }
+
+    document.getElementById('dealerBtn').addEventListener('click', openDealerSheet);
+    document.getElementById('closeDealerSheetBtn').addEventListener('click', closeDealerSheet);
+    document.getElementById('openCartSheetBtn').addEventListener('click', openCartSheet);
+    document.getElementById('closeCartSheetBtn').addEventListener('click', closeCartSheet);
+
+    document.getElementById('unlockBtn').addEventListener('click', async () => {
+      const code = document.getElementById('dealerInput').value.trim();
+      const found = await checkDealerCode(code);
+      if (!found) {
+        const err = document.getElementById('dealerErr');
+        err.textContent = 'Invalid Dealer Code. Please check with Vikas Sales.';
+        err.classList.remove('hidden');
+        return;
+      }
+      activeDealer = found;
+      cart = {};
+      localStorage.setItem(STORAGE_KEY, found.code);
+      closeDealerSheet();
+      renderAll();
+    });
+
+    document.getElementById('lockBtn').addEventListener('click', () => {
+      activeDealer = null;
+      cart = {};
+      localStorage.removeItem(STORAGE_KEY);
+      closeDealerSheet();
+      renderAll();
+    });
+
+    document.getElementById('clearCartBtn').addEventListener('click', () => {
+      cart = {};
+      renderAll();
+    });
+
+    function sendWhatsAppOrder() {
+      const list = Object.values(cart);
+      if (!list.length || !activeDealer) return;
+      let sub = 0;
+      const lines = list.map((it, i) => {
+        const lt = it.price * it.qty; sub += lt;
+        return `${i + 1}. ${it.name} x ${it.qty} = ${fmtINR(lt)}`;
+      });
+      const gst = Math.round(sub * 0.18);
+      const today = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const msg = `*Vikas Sales — New Order*\nDealer: ${activeDealer.shop_name} (Code: ${activeDealer.code})\nDate: ${today}\n\n${lines.join('\n')}\n\nSubtotal: ${fmtINR(sub)}\nGST (18%): ${fmtINR(gst)}\n*Grand Total: ${fmtINR(sub + gst)}*`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      const w = window.open(url, '_blank');
+      if (!w) window.location.href = url;
+    }
+
+    document.getElementById('quickWaBtn').addEventListener('click', sendWhatsAppOrder);
+    document.getElementById('sheetWaBtn').addEventListener('click', sendWhatsAppOrder);
+
+    document.getElementById('searchInput').addEventListener('input', () => { visibleLimit = 30; renderList(); });
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      document.getElementById('searchInput').value = '';
+      visibleLimit = 30;
+      renderList();
+    });
+    document.getElementById('moreBtn').addEventListener('click', () => { visibleLimit += 30; renderList(); });
+
+    document.querySelectorAll('.sf-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeStockFilter = btn.getAttribute('data-sf');
+        document.querySelectorAll('.sf-btn').forEach(b => {
+          const act = b.getAttribute('data-sf') === activeStockFilter;
+          b.className = act
+            ? 'sf-btn py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition'
+            : 'sf-btn py-1.5 rounded-lg text-xs font-bold text-slate-600 transition';
+        });
+        visibleLimit = 30;
+        renderList();
+      });
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+
+    let deferredInstallPrompt = null;
+    const installPwaBtn = document.getElementById('installPwaBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installPwaBtn) installPwaBtn.classList.remove('hidden');
+    });
+    if (installPwaBtn) {
+      installPwaBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installPwaBtn.classList.add('hidden');
+      });
+    }
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      if (installPwaBtn) installPwaBtn.classList.add('hidden');
+    });
+    loadData();
+  </script>
+</body>
+</html>

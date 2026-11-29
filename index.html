@@ -344,12 +344,12 @@
 
       // Tyre sizes are commonly typed with different separators:
       // 90/100-10, 90 100 10, 90-100-10. Compare the digit sequence too.
-      const queryDigits = String(query || '').replace(/\\D/g, '');
-      const fieldDigits = fields.map(field => field.replace(/\\D/g, ''));
+      const queryDigits = String(query || '').replace(/\D/g, '');
+      const fieldDigits = fields.map(field => field.replace(/\D/g, ''));
       const numericSequenceMatch = queryDigits.length >= 4 &&
         fieldDigits.some(digits => digits.includes(queryDigits));
       if (numericSequenceMatch) {
-        const textWords = queryWords.filter(word => !/^\\d+$/.test(word));
+        const textWords = queryWords.filter(word => !/^\d+$/.test(word));
         const textMatches = textWords.every(word =>
           productWords.some(candidate =>
             candidate === word || candidate.startsWith(word) ||

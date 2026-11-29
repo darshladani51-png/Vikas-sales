@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vikas-sales-v12-api-key-fix';
+const CACHE_NAME = 'vikas-sales-v13-product-name-preview';
 const SHELL_ASSETS = [
   '/',
   '/index.html',

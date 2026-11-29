@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vikas-sales-v15-business-landing';
+const CACHE_NAME = 'vikas-sales-v16-products-shortcut';
 const SHELL_ASSETS = [
   '/',
   '/index.html',

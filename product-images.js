@@ -77,7 +77,7 @@
     let model = clean(name);
     // Remove tyre size formats, including scooter, motorcycle and commercial sizes.
     model = model
-      .replace(/\b\d{2,3}\s*\/\s*\d{2,3}\s*(?:(?:-|R|ZR)\s*\d{2,3})?\b/gi, ' ')
+      .replace(/\b\d{2,3}\s*\/\s*\d{2,3}\s*[A-Z]\b/gi, ' ')\n      .replace(/\b\d{2,3}\s*\/\s*\d{2,3}\s*(?:(?:-|R|ZR)\s*\d{2,3})?\b/gi, ' ')
       .replace(/\b\d{1,2}(?:\.\d{1,2})?\s*[-x×]\s*\d{1,2}(?:\.\d{1,2})?\b/gi, ' ')
       .replace(/\b\d{2,3}\s*[dD]\s*\d{2}\b/g, ' ')
       .replace(/\b\d{2,3}\s*R\s*\d{2}\b/gi, ' ')

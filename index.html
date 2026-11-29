@@ -364,7 +364,10 @@
           <div class="min-w-0 flex-1 space-y-1">
             <div class="flex flex-wrap items-center gap-1.5"><span class="text-[10px] font-extrabold uppercase tracking-wide text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded">${esc(p.brand)}</span>${stockBadge}</div>
             <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${esc(p.name)}</h3>
-            <p class="text-[11px] text-slate-400 truncate">${p.segment ? esc(p.segment) + ' • ' : ''}SKU: ${esc(p.sku)}</p>
+            <div class="flex items-center flex-wrap gap-2 min-w-0">
+              <p class="text-[11px] text-slate-400 truncate">${p.segment ? esc(p.segment) + ' • ' : ''}SKU: ${esc(p.sku)}</p>
+              <button type="button" class="view-img-btn" data-view-sku="${esc(p.sku)}" aria-label="View image for ${esc(p.name)}">View</button>
+            </div>
           </div>
           ${rightSide}
         </div>`;

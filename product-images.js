@@ -182,7 +182,7 @@
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('tyre-modal-open');
     closeButton.focus();
-    // The image request starts only after the customer taps View.
+    // The image request starts only after the customer taps a product name.
     tryImage(imageCandidates(product), 0, token);
   }
 
@@ -193,12 +193,12 @@
     if (event.key === 'Escape' && modal.classList.contains('open')) closeModal();
   });
 
-  // Event delegation keeps the View control working for every rendered product,
+  // Event delegation keeps the clickable product name working for every rendered product,
   // including search results, stock filters, and products loaded by "Load More".
   const productList = document.getElementById('productList');
   if (productList) {
     productList.addEventListener('click', event => {
-      const button = event.target.closest('.view-img-btn[data-view-sku]');
+      const button = event.target.closest('.product-name-trigger[data-view-sku]');
       if (!button || !productList.contains(button)) return;
       event.preventDefault();
       event.stopPropagation();

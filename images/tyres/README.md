@@ -58,7 +58,7 @@ Folder: `/images/tyres/apollo/`
 - `alpha-s1.webp`
 - `bhim-lug.webp`
 - `bhim-rib.webp`
-- `cargos-l.webp`
+- `cargosl.webp`
 - `endumaxx-lt.webp`
 - `tramplr-st.webp`
 - `tramplr-xr.webp`

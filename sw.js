@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vikas-sales-v14-voice-fuzzy-search';
+const CACHE_NAME = 'vikas-sales-v15-business-landing';
 const SHELL_ASSETS = [
   '/',
   '/index.html',

@@ -193,39 +193,19 @@
     if (event.key === 'Escape' && modal.classList.contains('open')) closeModal();
   });
 
-  function addImageButtons() {
-    const list = document.getElementById('productList');
-    if (!list || typeof catalog === 'undefined') return;
-
-    list.querySelectorAll(':scope > div').forEach(row => {
-      if (row.querySelector('.view-img-btn')) return;
-      const heading = row.querySelector('h3');
-      const details = heading && heading.parentElement;
-      if (!heading || !details) return;
-
-      const skuLine = Array.from(details.querySelectorAll('p')).find(node => node.textContent.includes('SKU:'));
-      const sku = skuLine ? skuLine.textContent.split('SKU:').pop().trim() : '';
-      const product = catalog.find(item => String(item.sku) === sku);
-      if (!product) return;
-
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'view-img-btn';
-      button.textContent = 'View';
-      button.setAttribute('aria-label', 'View image for ' + displayTitle(product));
-      button.addEventListener('click', event => {
-        event.preventDefault();
-        event.stopPropagation();
-        openModal(product, button);
-      });
-      details.appendChild(button);
-    });
-  }
-
+  // Event delegation keeps the View control working for every rendered product,
+  // including search results, stock filters, and products loaded by "Load More".
   const productList = document.getElementById('productList');
   if (productList) {
-    new MutationObserver(addImageButtons).observe(productList, { childList: true, subtree: true });
-    addImageButtons();
+    productList.addEventListener('click', event => {
+      const button = event.target.closest('.view-img-btn[data-view-sku]');
+      if (!button || !productList.contains(button)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const sku = button.getAttribute('data-view-sku');
+      const product = catalog.find(item => String(item.sku) === sku);
+      if (product) openModal(product, button);
+    });
   }
 
   window.openTyreImage = openModal;

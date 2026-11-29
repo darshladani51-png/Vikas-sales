@@ -363,11 +363,11 @@
         return `<div class="bg-white rounded-2xl border ${inS ? 'border-slate-200/90' : 'border-rose-200/70 bg-rose-50/20'} px-3.5 py-3 shadow-sm flex items-center justify-between gap-3">
           <div class="min-w-0 flex-1 space-y-1">
             <div class="flex flex-wrap items-center gap-1.5"><span class="text-[10px] font-extrabold uppercase tracking-wide text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded">${esc(p.brand)}</span>${stockBadge}</div>
-            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${esc(p.name)}</h3>
-            <div class="flex items-center flex-wrap gap-2 min-w-0">
-              <p class="text-[11px] text-slate-400 truncate">${p.segment ? esc(p.segment) + ' • ' : ''}SKU: ${esc(p.sku)}</p>
-              <button type="button" class="view-img-btn" data-view-sku="${esc(p.sku)}" aria-label="View image for ${esc(p.name)}">View</button>
-            </div>
+            <button type="button" class="product-name-trigger" data-view-sku="${esc(p.sku)}" aria-label="View photo of ${esc(p.name)}">
+              <span class="product-name-text">${esc(p.name)}</span>
+              <span class="product-name-hint" aria-hidden="true">▧ Tap to view photo</span>
+            </button>
+            <p class="text-[11px] text-slate-400 truncate">${p.segment ? esc(p.segment) + ' • ' : ''}SKU: ${esc(p.sku)}</p>
           </div>
           ${rightSide}
         </div>`;

@@ -107,11 +107,15 @@
 
     <!-- Sticky Search + Brand Chips + Stock Segmented Tabs -->
     <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm px-4 pt-3 pb-2.5 space-y-2.5">
-      <div class="relative flex items-center">
-        <span class="absolute left-3.5 text-slate-400 text-sm">🔍</span>
-        <input id="searchInput" type="search" placeholder="Search tyre size (e.g. 90/100-10, Alpha, 3.00-18)..." class="w-full pl-9 pr-10 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition" />
-        <button id="clearSearchBtn" type="button" class="hidden absolute right-3 text-slate-400 hover:text-slate-700 font-bold text-sm">✕</button>
+      <div class="relative flex items-center gap-2">
+        <div class="relative flex-1 min-w-0">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Search by name, size, brand or SKU..." class="w-full pl-9 pr-10 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition" />
+          <button id="clearSearchBtn" type="button" aria-label="Clear search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 font-bold text-sm">✕</button>
+        </div>
+        <button id="voiceSearchBtn" type="button" aria-label="Search by voice" title="Search by voice" class="shrink-0 w-11 h-11 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-lg shadow-sm transition">🎙️</button>
       </div>
+      <p id="searchHelp" class="text-[10px] text-slate-500 px-1" aria-live="polite">Type normally or tap 🎙️ to speak. We’ll also find close spellings.</p>
       <div id="brandChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
       <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
         <button data-sf="ALL" class="sf-btn py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition">All (<span id="cntAll">0</span>)</button>
@@ -307,15 +311,63 @@
       }
     }
 
+    function normalizeSearch(value) {
+      return String(value || '').toLowerCase().normalize('NFKD')
+        .replace(/[\\u0300-\\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, ' ').trim().replace(/\\s+/g, ' ');
+    }
+
+    function editDistance(a, b, limit) {
+      if (Math.abs(a.length - b.length) > limit) return limit + 1;
+      let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 1; i <= a.length; i++) {
+        const cur = [i];
+        let rowMin = i;
+        for (let j = 1; j <= b.length; j++) {
+          cur[j] = Math.min(cur[j - 1] + 1, prev[j] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          rowMin = Math.min(rowMin, cur[j]);
+        }
+        if (rowMin > limit) return limit + 1;
+        prev = cur;
+      }
+      return prev[b.length];
+    }
+
+    function productSearchScore(product, query) {
+      const fields = [product.name, product.sku, product.brand, product.segment]
+        .map(normalizeSearch).filter(Boolean);
+      const fullQuery = normalizeSearch(query);
+      if (!fullQuery) return 1;
+      if (fields.some(field => field.includes(fullQuery))) return 100;
+      const queryWords = fullQuery.split(' ').filter(Boolean);
+      const productWords = fields.join(' ').split(' ').filter(Boolean);
+      let total = 0;
+      for (const word of queryWords) {
+        let best = 0;
+        for (const candidate of productWords) {
+          if (candidate === word) best = Math.max(best, 100);
+          else if (candidate.startsWith(word) || word.startsWith(candidate)) best = Math.max(best, 84);
+          else if (word.length >= 3 && candidate.length >= 3) {
+            const distance = editDistance(word, candidate, word.length >= 7 ? 2 : 1);
+            if (distance <= (word.length >= 7 ? 2 : 1)) best = Math.max(best, distance === 1 ? 76 : 64);
+          }
+        }
+        if (best < 50) return 0;
+        total += best;
+      }
+      return total / queryWords.length;
+    }
+
     function renderList() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const q = document.getElementById('searchInput').value.trim();
       document.getElementById('clearSearchBtn').classList.toggle('hidden', !q);
 
-      const byBrand = catalog.filter(p => {
-        if (activeBrand !== 'ALL' && p.brand !== activeBrand) return false;
-        if (q && !p.name.toLowerCase().includes(q) && !p.sku.toLowerCase().includes(q) && !p.brand.toLowerCase().includes(q) && !(p.segment || '').toLowerCase().includes(q)) return false;
-        return true;
-      });
+      const ranked = catalog
+        .filter(p => activeBrand === 'ALL' || p.brand === activeBrand)
+        .map(p => ({ product: p, score: productSearchScore(p, q) }))
+        .filter(item => !q || item.score >= 50)
+        .sort((a, b) => b.score - a.score);
+      const byBrand = ranked.map(item => item.product);
 
       const inCnt = byBrand.filter(p => p.stock_qty > 0).length;
       document.getElementById('cntAll').textContent = byBrand.length;
@@ -466,10 +518,76 @@
 
     document.getElementById('quickWaBtn').addEventListener('click', sendWhatsAppOrder);
     document.getElementById('sheetWaBtn').addEventListener('click', sendWhatsAppOrder);
-    document.getElementById('searchInput').addEventListener('input', () => { visibleLimit = 30; renderList(); });
+    const searchInput = document.getElementById('searchInput');
+    const searchHelp = document.getElementById('searchHelp');
+    const voiceSearchBtn = document.getElementById('voiceSearchBtn');
+    searchInput.addEventListener('input', () => { visibleLimit = 30; renderList(); });
+
     document.getElementById('clearSearchBtn').addEventListener('click', () => {
-      document.getElementById('searchInput').value = ''; visibleLimit = 30; renderList();
+      searchInput.value = ''; visibleLimit = 30; searchInput.focus(); renderList();
+      searchHelp.textContent = 'Type normally or tap the microphone to speak. We’ll also find close spellings.';
     });
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let voiceRecognition = null;
+    let isListening = false;
+    if (SpeechRecognition) {
+      voiceRecognition = new SpeechRecognition();
+      voiceRecognition.lang = 'hi-IN';
+      voiceRecognition.continuous = false;
+      voiceRecognition.interimResults = true;
+      voiceRecognition.maxAlternatives = 4;
+      voiceRecognition.onstart = () => {
+        isListening = true;
+        voiceSearchBtn.textContent = '⏹️';
+        voiceSearchBtn.classList.add('bg-rose-600');
+        voiceSearchBtn.classList.remove('bg-sky-600');
+        searchHelp.textContent = 'Listening… say a tyre name, size, brand or vehicle.';
+      };
+      voiceRecognition.onresult = event => {
+        let finalText = '';
+        let interimText = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript.trim();
+          if (event.results[i].isFinal) finalText += transcript + ' ';
+          else interimText += transcript;
+        }
+        const spoken = (finalText || interimText).trim();
+        if (spoken) {
+          searchInput.value = spoken;
+          visibleLimit = 30;
+          renderList();
+          searchHelp.textContent = finalText
+            ? 'Voice search: “' + spoken + '” — showing exact and close matches.'
+            : 'Hearing: “' + spoken + '”…';
+        }
+      };
+      voiceRecognition.onerror = event => {
+        const messages = {
+          'not-allowed': 'Microphone permission is blocked. Allow microphone access in your browser settings.',
+          'no-speech': 'No speech heard. Tap the microphone and try again.',
+          'network': 'Voice recognition needs an internet connection. You can still type to search.'
+        };
+        searchHelp.textContent = messages[event.error] || 'Voice search could not start. Please try typing instead.';
+      };
+      voiceRecognition.onend = () => {
+        isListening = false;
+        voiceSearchBtn.textContent = '🎙️';
+        voiceSearchBtn.classList.remove('bg-rose-600');
+        voiceSearchBtn.classList.add('bg-sky-600');
+        if (!searchInput.value.trim()) searchHelp.textContent = 'Type normally or tap the microphone to speak. We’ll also find close spellings.';
+      };
+      voiceSearchBtn.addEventListener('click', () => {
+        if (isListening) { voiceRecognition.stop(); return; }
+        try { voiceRecognition.start(); }
+        catch (error) { searchHelp.textContent = 'Voice search is busy. Please try again in a moment.'; }
+      });
+    } else {
+      voiceSearchBtn.addEventListener('click', () => {
+        searchHelp.textContent = 'Voice search is not supported by this browser. Try Chrome or type your search.';
+      });
+      voiceSearchBtn.title = 'Voice search is not supported in this browser';
+    }
     document.getElementById('moreBtn').addEventListener('click', () => { visibleLimit += 30; renderList(); });
 
     document.querySelectorAll('.sf-btn').forEach(btn => {

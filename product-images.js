@@ -100,7 +100,7 @@
       // DRF catalogue entries are tubes/flaps; their valve designation identifies
       // the shared product pattern better than the tyre-size string.
       const valve = name.match(/\((TR\s*\d+[A-Z]?|V1\s*-?\s*\d+(?:\s*-\s*\d+)?|JS\s*\d+|TRJ\s*\d+[A-Z0-9]*)\)/i);
-      if (valve) return slug(valve[1]);
+      if (valve) return slug(valve[1].replace(/\\s+/g, ''));
       if (/\bflap\b/i.test(name)) return 'flap';
       return slug(name.replace(/\b(?:tube|new|reg\.?|regular|heavy duty|super heavy duty|normal duty|exp\.)\b/gi, ' '));
     }

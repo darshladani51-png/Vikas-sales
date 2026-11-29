@@ -1,10 +1,12 @@
-const CACHE_NAME = 'vikas-sales-v8-cf-v1';
+const CACHE_NAME = 'vikas-sales-v10-product-images';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/icon-192.png',
-  '/icon-512.png'
+  '/icon-512.png',
+  '/product-images.css',
+  '/product-images.js'
 ];
 
 self.addEventListener('install', (event) => {

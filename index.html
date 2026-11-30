@@ -61,12 +61,12 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes slideUp { from { transform: translateY(100%); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
     .sheet-anim { animation: slideUp 0.22s ease-out; }
-  </style>
+  @media (min-width: 768px) { #productList { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; } #productList > * { margin:0 !important; } #productCatalog { padding:24px; } } @media (min-width: 1100px) { #productList { grid-template-columns:repeat(3,minmax(0,1fr)); } } @media (min-width: 1450px) { #productList { grid-template-columns:repeat(4,minmax(0,1fr)); } } </style>
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen pb-28">
 
   <!-- App Shell Container (Mobile-First, Centered Cleanly on Desktop) -->
-  <div class="max-w-2xl mx-auto min-h-screen bg-slate-50 shadow-xl sm:border-x sm:border-slate-200 flex flex-col">
+  <div class="max-w-7xl mx-auto min-h-screen bg-slate-50 shadow-xl sm:border-x sm:border-slate-200 flex flex-col">
 
     <!-- Top Ocean Navy App Header -->
     <header class="bg-gradient-to-br from-slate-950 via-slate-900 to-sky-950 text-white">

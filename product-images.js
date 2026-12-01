@@ -26,10 +26,12 @@
           <span class="tyre-modal-size"></span>
           <span class="tyre-modal-stock"></span>
         </div>
+        <p class="tyre-modal-description"></p>
       </header>
       <div class="tyre-modal-img-wrap" aria-live="polite">
         <div class="tyre-modal-loading"><span class="tyre-modal-spinner" aria-hidden="true"></span><span>Loading image…</span></div>
         <img class="tyre-modal-img" alt="" decoding="async" />
+        <p class="tyre-modal-zoom-hint" hidden>Tap or double-click the image to zoom in. Tap again to zoom out.</p>
         <div class="tyre-modal-fallback" hidden>
           <span class="tyre-modal-camera" aria-hidden="true">📷</span>
           <strong>Image coming soon</strong>
@@ -46,6 +48,9 @@
   const titleNode = modal.querySelector('.tyre-modal-title');
   const sizeNode = modal.querySelector('.tyre-modal-size');
   const stockNode = modal.querySelector('.tyre-modal-stock');
+  const descriptionNode = modal.querySelector('.tyre-modal-description');
+  const imageWrap = modal.querySelector('.tyre-modal-img-wrap');
+  const zoomHint = modal.querySelector('.tyre-modal-zoom-hint');
   const imageNode = modal.querySelector('.tyre-modal-img');
   const loadingNode = modal.querySelector('.tyre-modal-loading');
   const fallbackNode = modal.querySelector('.tyre-modal-fallback');
@@ -117,6 +122,27 @@
     return explicit ? [explicit, ...fallbacks] : fallbacks;
   }
 
+  function productDescription(product) {
+    const supplied = clean(product.description || product.short_description || product.details);
+    if (supplied) return supplied;
+    const category = clean(product.category_name || product.category || product.product_type);
+    const categoryText = category ? category.toLowerCase() : 'product';
+    return 'A ' + productBrand(product) + ' ' + categoryText +
+      ' listed in the Vikas Sales wholesale catalogue. Contact our team to confirm vehicle fitment and current availability.';
+  }
+
+  function setZoom(zoomed) {
+    imageWrap.classList.toggle('is-zoomed', Boolean(zoomed));
+    zoomHint.textContent = zoomed
+      ? 'Zoomed in · Tap or double-click again to zoom out.'
+      : 'Tap or double-click the image to zoom in.';
+  }
+
+  function toggleZoom() {
+    if (imageNode.hidden || !imageNode.getAttribute('src')) return;
+    setZoom(!imageWrap.classList.contains('is-zoomed'));
+  }
+
   function requestPhotoUrl(product) {
     const message = 'Hi Vikas Sales, please share a photo of ' + displayTitle(product) +
       ' (SKU: ' + clean(product.sku) + ').';
@@ -126,6 +152,8 @@
   function showFallback() {
     imageNode.hidden = true;
     imageNode.removeAttribute('src');
+    setZoom(false);
+    zoomHint.hidden = true;
     loadingNode.hidden = true;
     fallbackNode.hidden = false;
   }
@@ -139,6 +167,7 @@
       if (token !== activeImageToken) return;
       loadingNode.hidden = true;
       imageNode.hidden = false;
+      zoomHint.hidden = false;
     };
     imageNode.onerror = () => tryImage(candidates, index + 1, token);
     imageNode.src = candidates[index];
@@ -166,12 +195,15 @@
 
     brandNode.textContent = brand;
     titleNode.textContent = displayTitle(product);
+    descriptionNode.textContent = productDescription(product);
     sizeNode.textContent = name;
     stockNode.textContent = inStock ? '● IN STOCK' : '● OUT OF STOCK';
     stockNode.classList.toggle('is-in-stock', inStock);
     stockNode.classList.toggle('is-out-of-stock', !inStock);
     requestLink.href = requestPhotoUrl(product);
     fallbackNode.hidden = true;
+    setZoom(false);
+    zoomHint.hidden = true;
     imageNode.hidden = true;
     imageNode.alt = displayTitle(product) + ' tread / product image';
     // The image is hidden until onload; lazy loading can defer hidden images forever.
@@ -188,6 +220,8 @@
     tryImage(imageCandidates(product), 0, token);
   }
 
+  imageNode.addEventListener('click', toggleZoom);
+  imageNode.addEventListener('dblclick', event => { event.preventDefault(); toggleZoom(); });
   closeButton.addEventListener('click', closeModal);
   modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
   card.addEventListener('click', event => event.stopPropagation());

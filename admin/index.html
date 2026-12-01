@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VS Admin">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="Vikas Sales stock, rates, dealer and product image manager">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/admin/admin-manifest.json">
+  <title>Vikas Sales Admin</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <main id="loginScreen" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <img src="/icon-192.png" alt="Vikas Sales" class="brand-mark">
+      <p class="eyebrow">VIKAS SALES</p>
+      <h1>Admin sign in</h1>
+      <p class="muted">Secure access for stock, rates, dealers and product images.</p>
+      <label>Email address<input id="loginEmail" type="email" autocomplete="username" required placeholder="you@example.com"></label>
+      <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+      <button class="primary wide" type="submit">Sign in</button>
+      <p id="loginError" class="error" role="alert"></p>
+    </form>
+  </main>
+
+  <div id="adminApp" class="app hidden">
+    <header class="topbar">
+      <div class="brand-line"><img src="/icon-192.png" alt=""><div><strong>Vikas Sales</strong><small>Admin manager</small></div></div>
+      <div class="top-actions"><span id="adminEmail" class="admin-email"></span><button id="logoutBtn" class="ghost small">Log out</button></div>
+    </header>
+
+    <section id="tab-stock" class="tab-page active">
+      <div class="page-heading"><div><p class="eyebrow">INVENTORY</p><h1>Stock &amp; Rates</h1><p class="muted">Search, update stock and manage selling prices.</p></div><button id="addProductBtn" class="primary">＋ Product</button></div>
+      <div class="stats-grid">
+        <div class="stat"><span>All sizes</span><strong id="countAll">0</strong></div>
+        <div class="stat"><span>In stock</span><strong id="countIn">0</strong></div>
+        <div class="stat"><span>Out of stock</span><strong id="countOut">0</strong></div>
+      </div>
+      <div class="toolbar">
+        <input id="productSearch" type="search" placeholder="Search product, SKU or brand…" autocomplete="off">
+        <div id="brandFilters" class="pills"></div>
+        <div class="pills stock-pills">
+          <button class="pill selected" data-stock="all">All</button><button class="pill" data-stock="in">In Stock</button><button class="pill" data-stock="out">Out of Stock</button>
+        </div>
+      </div>
+      <div class="action-grid">
+        <button id="exportBtn" class="soft">↓ Export CSV backup</button>
+        <button id="broadcastBtn" class="soft">WhatsApp stock broadcast</button>
+        <label class="soft file-button">⇧ Import Excel / CSV<input id="importFiles" type="file" accept=".xlsx,.xls,.csv" multiple></label>
+      </div>
+      <section class="panel bulk-panel">
+        <div class="panel-title"><div><h2>Bulk rate update</h2><p class="muted">Change prices for one brand with a preview.</p></div></div>
+        <div class="bulk-controls"><select id="bulkBrand"><option value="">Select brand</option></select><input id="bulkPercent" type="number" step="0.01" placeholder="-6.25"><span>%</span><button id="previewBulkBtn" class="secondary">Preview</button></div>
+        <div id="bulkPreview" class="preview-note hidden"></div>
+        <button id="applyBulkBtn" class="primary wide hidden">Apply new rates</button>
+      </section>
+      <div class="list-heading"><h2>Products</h2><span id="productCountLabel" class="muted"></span></div>
+      <div id="productList" class="product-list"><div class="loading">Loading products…</div></div>
+    </section>
+
+    <section id="tab-images" class="tab-page">
+      <div class="page-heading"><div><p class="eyebrow">CATALOGUE MEDIA</p><h1>Images Manager</h1><p class="muted">Upload one tread image for a product or share it across a pattern.</p></div></div>
+      <input id="imageSearch" class="search-box" type="search" placeholder="Find product or pattern…">
+      <div id="imageList" class="image-list"></div>
+    </section>
+
+    <section id="tab-dealers" class="tab-page">
+      <div class="page-heading"><div><p class="eyebrow">TRADE CUSTOMERS</p><h1>Dealer codes</h1><p class="muted">Manage dealer access and brand-wise discounts.</p></div><button id="addDealerBtn" class="primary">＋ Dealer</button></div>
+      <div id="dealerList" class="dealer-list"><div class="loading">Loading dealers…</div></div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Admin sections">
+      <button class="nav-item active" data-tab="stock"><span>▦</span><small>Stock</small></button>
+      <button class="nav-item" data-tab="images"><span>▧</span><small>Images</small></button>
+      <button class="nav-item" data-tab="dealers"><span>♙</span><small>Dealers</small></button>
+    </nav>
+  </div>
+
+  <div id="productDialog" class="dialog hidden"><form id="productForm" class="dialog-card">
+    <div class="dialog-head"><div><p class="eyebrow">PRODUCT</p><h2 id="productDialogTitle">Edit product</h2></div><button type="button" class="icon-btn" data-close="productDialog">✕</button></div>
+    <input id="productId" type="hidden">
+    <label>Product name<input id="productName" required></label>
+    <div class="two-col"><label>SKU<input id="productSku" required></label><label>Brand / Category<input id="productBrand" list="brandOptions" required></label></div>
+    <datalist id="brandOptions"></datalist>
+    <div class="two-col"><label>Price (₹)<input id="productPrice" type="number" min="0" step="0.01" required></label><label>Stock quantity<input id="productStock" type="number" min="0" step="1" required></label></div>
+    <div class="two-col"><label>GST %<input id="productGst" type="number" min="0" max="100" value="18"></label><label>Minimum order qty<input id="productMinQty" type="number" min="1" value="1"></label></div>
+    <label class="check-line"><input id="productActive" type="checkbox" checked> Active product</label>
+    <div class="dialog-actions"><button id="deleteProductBtn" type="button" class="danger hidden">Delete</button><button type="button" class="secondary" data-close="productDialog">Cancel</button><button class="primary" type="submit">Save product</button></div>
+  </form></div>
+
+  <div id="imageDialog" class="dialog hidden"><form id="imageForm" class="dialog-card">
+    <div class="dialog-head"><div><p class="eyebrow">PRODUCT IMAGE</p><h2 id="imageDialogTitle">Upload tread image</h2></div><button type="button" class="icon-btn" data-close="imageDialog">✕</button></div>
+    <input id="imageProductId" type="hidden">
+    <p id="imageProductLabel" class="muted"></p>
+    <label class="upload-zone">📷 Choose from camera or gallery<input id="imageFile" type="file" accept="image/*" capture="environment"></label>
+    <img id="imagePreview" class="image-preview hidden" alt="Selected image preview">
+    <div class="choice-box"><label><input type="radio" name="imageApplyMode" value="single" checked> Only this product</label><label><input type="radio" name="imageApplyMode" value="pattern"> All products matching a pattern</label></div>
+    <label id="patternWrap" class="hidden">Pattern keyword<input id="patternKeyword" placeholder="e.g. Actigrip R1"></label>
+    <div id="existingImageActions" class="existing-image hidden"><button id="removeThisImageBtn" type="button" class="secondary">Remove from this product</button><button id="deleteEverywhereBtn" type="button" class="danger">Delete image everywhere</button></div>
+    <div class="dialog-actions"><button type="button" class="secondary" data-close="imageDialog">Cancel</button><button id="uploadImageBtn" class="primary" type="submit">Upload image</button></div>
+  </form></div>
+
+  <div id="dealerDialog" class="dialog hidden"><form id="dealerForm" class="dialog-card">
+    <div class="dialog-head"><div><p class="eyebrow">TRADE ACCOUNT</p><h2 id="dealerDialogTitle">Add dealer</h2></div><button type="button" class="icon-btn" data-close="dealerDialog">✕</button></div>
+    <label>Dealer code<input id="dealerCode" required></label>
+    <label>Shop name<input id="dealerShop" required></label>
+    <label>Phone number<input id="dealerPhone" inputmode="tel"></label>
+    <label>Default discount (%)<input id="dealerDefaultDiscount" type="number" min="0" max="100" step="0.01" value="0"></label>
+    <div class="discount-head"><strong>Brand-specific discounts</strong><button id="addDiscountRowBtn" type="button" class="text-button">＋ Add brand</button></div>
+    <div id="discountRows" class="discount-rows"></div>
+    <label class="check-line"><input id="dealerActive" type="checkbox" checked> Active dealer code</label>
+    <div class="dialog-actions"><button id="deleteDealerBtn" type="button" class="danger hidden">Delete</button><button type="button" class="secondary" data-close="dealerDialog">Cancel</button><button class="primary" type="submit">Save dealer</button></div>
+  </form></div>
+
+  <div id="importDialog" class="dialog hidden"><div class="dialog-card wide-dialog">
+    <div class="dialog-head"><div><p class="eyebrow">SPREADSHEET SYNC</p><h2>Review import</h2></div><button type="button" class="icon-btn" data-close="importDialog">✕</button></div>
+    <p id="importSummary" class="muted"></p><div id="importPreview" class="table-scroll"></div>
+    <div class="dialog-actions"><button type="button" class="secondary" data-close="importDialog">Cancel</button><button id="confirmImportBtn" class="primary">Upsert products</button></div>
+  </div></div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

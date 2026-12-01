@@ -111,11 +111,10 @@
 
   function imageCandidates(product) {
     // Optional future per-product image URL fields take precedence.
-    const explicit = clean(product.image || product.imageUrl || product.image_url);
-    if (explicit) return [explicit];
-
+    const explicit = clean(product.image_url || product.imageUrl || product.image);
     const base = '/images/tyres/' + brandFolder(product) + '/' + patternSlug(product);
-    return [base + '.webp', base + '.jpg', base + '.jpeg', base + '.png'];
+    const fallbacks = [base + '.webp', base + '.jpg', base + '.jpeg', base + '.png'];
+    return explicit ? [explicit, ...fallbacks] : fallbacks;
   }
 
   function requestPhotoUrl(product) {
@@ -175,6 +174,7 @@
     fallbackNode.hidden = true;
     imageNode.hidden = true;
     imageNode.alt = displayTitle(product) + ' tread / product image';
+    imageNode.loading = 'lazy';
     imageNode.removeAttribute('src');
     loadingNode.hidden = false;
 

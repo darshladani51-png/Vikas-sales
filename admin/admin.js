@@ -141,7 +141,7 @@ $('exportBtn').addEventListener('click',()=>{
 });
 $('broadcastBtn').addEventListener('click',()=>{
   const n=state.products.filter(p=>Number(p.stock_qty)>0).length;
-  const msg='Good Morning from *Vikas Sales*! Today\\'s live tyre stock ('+n+' sizes IN STOCK) & updated rates are now live... https://vikassales.store';
+  const msg='Good Morning from *Vikas Sales*! Today\'s live tyre stock ('+n+' sizes IN STOCK) & updated rates are now live... https://vikassales.store';
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).then(()=>notify('WhatsApp broadcast copied')).catch(()=>prompt('Copy this WhatsApp message',msg));else prompt('Copy this WhatsApp message',msg);
   const url='https://wa.me/?text='+encodeURIComponent(msg);window.open(url,'_blank','noopener');
 });

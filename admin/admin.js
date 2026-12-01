@@ -170,7 +170,7 @@ const HEADER_ALIASES={
  price:['net rate','dealer rate','dealer price','billing','ndp','price','rate'],
  mrp:['mrp','list price','retail price'],
  stock:['qty','quantity','count','closing','bal','balance','stock','status','avail','availability'],
- pattern:['pattern','model']
+ pattern:['pattern'],model:['model']
 };
 function findColumn(headers,aliases){
   for(const alias of aliases){const idx=headers.findIndex(h=>h===alias);if(idx>=0)return idx;}
@@ -188,7 +188,8 @@ function stockValue(v){
   if(typeof v==='number')return Math.max(0,v);
   const s=clean(v).toLowerCase();
   if(/out|no stock|unavailable|nil|zero/.test(s))return 0;
-  if(/in stock|available|yes|instock/.test(s))return 10;
+  if(/^(in|yes)$|in stock|available|instock/.test(s))return 10;
+  if(/^out$|out of stock/.test(s))return 0;
   const n=numberValue(s);return n==null?null:Math.max(0,n);
 }
 async function parseWorkbook(file){
@@ -199,7 +200,7 @@ async function parseWorkbook(file){
     let headerIndex=-1,cols=null;
     for(let r=0;r<Math.min(20,matrix.length);r++){
       const hs=matrix[r].map(normalizeHeader);
-      const candidate={sku:findColumn(hs,HEADER_ALIASES.sku),brand:findColumn(hs,HEADER_ALIASES.brand),name:findColumn(hs,HEADER_ALIASES.name),price:findColumn(hs,HEADER_ALIASES.price),mrp:findColumn(hs,HEADER_ALIASES.mrp),stock:findColumn(hs,HEADER_ALIASES.stock),pattern:findColumn(hs,HEADER_ALIASES.pattern)};
+      const candidate={sku:findColumn(hs,HEADER_ALIASES.sku),brand:findColumn(hs,HEADER_ALIASES.brand),name:findColumn(hs,HEADER_ALIASES.name),price:findColumn(hs,HEADER_ALIASES.price),mrp:findColumn(hs,HEADER_ALIASES.mrp),stock:findColumn(hs,HEADER_ALIASES.stock),pattern:findColumn(hs,HEADER_ALIASES.pattern),model:findColumn(hs,HEADER_ALIASES.model)};
       const score=(candidate.sku>=0?1:0)+(candidate.name>=0?1:0)+(candidate.price>=0||candidate.mrp>=0?1:0)+(candidate.brand>=0?1:0)+(candidate.stock>=0?1:0);
       if(candidate.name>=0&&(candidate.price>=0||candidate.mrp>=0)&&score>=2){headerIndex=r;cols=candidate;break;}
     }
@@ -208,8 +209,9 @@ async function parseWorkbook(file){
     for(let r=headerIndex+1;r<matrix.length;r++){
       const row=matrix[r];if(!row||!row.some(x=>clean(x)))continue;
       const get=i=>i>=0?row[i]:'';
-      let name=clean(get(cols.name)),pattern=clean(get(cols.pattern));
-      if(pattern&&name.toLowerCase().indexOf(pattern.toLowerCase())<0)name=(pattern+' '+name).trim();
+      let name=clean(get(cols.name)),pattern=clean(get(cols.pattern)),model=clean(get(cols.model));
+      const extraPattern=[pattern,model].filter(Boolean).join(' ');
+      if(extraPattern&&name.toLowerCase().indexOf(extraPattern.toLowerCase())<0)name=(extraPattern+' '+name).trim();
       if(!name)continue;
       const brand=clean(get(cols.brand))||fileBrand;
       const skuRaw=clean(get(cols.sku));
@@ -240,7 +242,7 @@ $('confirmImportBtn').addEventListener('click',async()=>{
   if(!state.importRows.length)return;const btn=$('confirmImportBtn');btn.disabled=true;btn.textContent='Importing…';
   try{
     const names=Array.from(new Set(state.importRows.map(r=>clean(r.brand)||'Other')));
-    const catRows=names.map((name,i)=>({name,sort_order:i,is_active:true}));
+    const catRows=names.map(name=>({name,is_active:true}));
     for(let i=0;i<catRows.length;i+=200){const {error}=await sb.from('categories').upsert(catRows.slice(i,i+200),{onConflict:'name'});if(error)throw error;}
     await loadCategories();const catMap=new Map(state.categories.map(c=>[c.name.toLowerCase(),c.id]));
     const existing=new Map(state.products.map(p=>[clean(p.sku).toUpperCase(),Number(p.stock_qty||0)]));

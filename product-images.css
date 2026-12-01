@@ -1,157 +1,46 @@
-/* Vikas Sales product image controls and accessible lightbox. */
-.product-name-trigger {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 3px 8px;
-  max-width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #0f172a;
-  text-align: left;
-  cursor: pointer;
-}
-.product-name-text {
-  font: 800 14px/1.4 'Plus Jakarta Sans', system-ui, sans-serif;
-  text-decoration: underline;
-  text-decoration-color: #bae6fd;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-.product-name-trigger:hover .product-name-text { color: #0369a1; text-decoration-color: #0284c7; }
-.product-name-hint {
-  color: #0284c7;
-  font: 700 10px/1.3 'Plus Jakarta Sans', system-ui, sans-serif;
-  white-space: nowrap;
-}
-.product-name-trigger:active { opacity: .75; }
-.product-name-trigger:focus-visible, .tyre-modal button:focus-visible, .tyre-modal a:focus-visible {
-  outline: 3px solid rgba(14, 165, 233, .45);
-  outline-offset: 2px;
-}
-
-.tyre-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(0, 0, 0, .72);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity .18s ease, visibility .18s ease;
-}
-.tyre-modal.open { opacity: 1; visibility: visible; pointer-events: auto; }
-.tyre-modal-card {
-  position: relative;
-  width: min(100%, 400px);
-  max-height: min(90vh, 760px);
-  overflow: auto;
-  padding: 21px;
-  border: 1px solid rgba(226, 232, 240, .9);
-  border-radius: 20px;
-  background: #fff;
-  color: #0f172a;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, .3);
-  transform: translateY(8px) scale(.985);
-  transition: transform .18s ease;
-}
-.tyre-modal.open .tyre-modal-card { transform: translateY(0) scale(1); }
-.tyre-modal-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: #f1f5f9;
-  color: #334155;
-  font: 800 15px/1 'Plus Jakarta Sans', system-ui, sans-serif;
-  cursor: pointer;
-}
-.tyre-modal-header { padding-right: 35px; margin-bottom: 14px; }
-.tyre-modal-brand {
-  display: inline-block;
-  margin-bottom: 6px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: #eff6ff;
-  color: #0369a1;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-.tyre-modal-title { margin: 0 0 4px; color: #0f172a; font-size: 17px; font-weight: 800; line-height: 1.35; }
-.tyre-modal-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
-.tyre-modal-description { margin: 10px 0 0; color: #475569; font-size: 12px; line-height: 1.6; }
-.tyre-modal-size { color: #64748b; font-size: 12px; font-weight: 600; }
-.tyre-modal-stock { display: inline-flex; align-items: center; padding: 3px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; }
-.tyre-modal-stock.is-in-stock { border: 1px solid #a7f3d0; background: #ecfdf5; color: #047857; }
-.tyre-modal-stock.is-out-of-stock { border: 1px solid #fecdd3; background: #fff1f2; color: #be123c; }
-.tyre-modal-img-wrap {
-  position: relative;
-  display: flex;
-  min-height: 250px;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 14px;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  background: #fff;
-  flex-direction: column;
-  gap: 8px;
-}
-.tyre-modal-img { display: block; width: 100%; max-height: min(55vh, 340px); object-fit: contain; cursor: zoom-in; transition: width .18s ease, max-height .18s ease; }
-.tyre-modal-img-wrap.is-zoomed { align-items: flex-start; justify-content: flex-start; overflow: auto; cursor: zoom-out; }
-.tyre-modal-img-wrap.is-zoomed .tyre-modal-img { width: 180%; max-width: none; max-height: none; cursor: zoom-out; }
-.tyre-modal-zoom-hint { margin: 0; color: #64748b; font-size: 10px; font-weight: 700; text-align: center; }
-.tyre-modal-zoom-hint[hidden] { display: none !important; }
-.tyre-modal-img[hidden], .tyre-modal-loading[hidden], .tyre-modal-fallback[hidden] { display: none !important; }
-.tyre-modal-loading { display: flex; flex-direction: column; align-items: center; gap: 10px; color: #64748b; font-size: 12px; font-weight: 600; }
-.tyre-modal-spinner {
-  width: 30px;
-  height: 30px;
-  border: 3px solid #e2e8f0;
-  border-top-color: #0284c7;
-  border-radius: 50%;
-  animation: tyreImageSpin .75s linear infinite;
-}
-@keyframes tyreImageSpin { to { transform: rotate(360deg); } }
-.tyre-modal-fallback { max-width: 290px; padding: 12px 8px; text-align: center; color: #64748b; }
-.tyre-modal-camera { display: block; margin-bottom: 8px; font-size: 34px; }
-.tyre-modal-fallback strong { display: block; color: #0f172a; font-size: 14px; font-weight: 800; }
-.tyre-modal-fallback p { margin: 5px 0 12px; font-size: 12px; }
-.tyre-modal-request {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  background: #16a34a;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-}
-.tyre-modal-request:hover { background: #15803d; }
-body.tyre-modal-open { overflow: hidden; }
-@media (max-width: 380px) {
-  .tyre-modal { padding: 12px; }
-  .tyre-modal-card { padding: 18px; }
-  .tyre-modal-img-wrap { min-height: 220px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tyre-modal, .tyre-modal-card, .product-name-trigger { transition: none; }
-  .tyre-modal-spinner { animation-duration: 1.5s; }
-}
+/* Vikas Sales — clean B2B product quick-view and zoom viewer */
+.product-name-trigger{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;max-width:100%;padding:0;border:0;background:transparent;color:#0f172a;text-align:left;cursor:pointer}
+.product-name-text{font:800 14px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:underline;text-decoration-color:#bae6fd;text-decoration-thickness:1px;text-underline-offset:3px}
+.product-name-trigger:hover .product-name-text{color:#0369a1;text-decoration-color:#0284c7}
+.product-name-hint{color:#0284c7;font:700 10px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;white-space:nowrap}
+.product-name-trigger:focus-visible,.tyre-modal button:focus-visible,.tyre-modal a:focus-visible{outline:3px solid rgba(14,165,233,.4);outline-offset:2px}
+.tyre-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(15,23,42,.68);backdrop-filter:blur(4px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility .18s ease}
+.tyre-modal.open{opacity:1;visibility:visible;pointer-events:auto}
+.tyre-modal-card{display:flex;flex-direction:column;width:min(100%,480px);max-height:min(94dvh,850px);overflow-y:auto;overscroll-behavior:contain;padding:18px 18px 0;border:1px solid #e2e8f0;border-radius:18px;background:#fff;color:#0f172a;box-shadow:0 24px 60px rgba(0,0,0,.25);scrollbar-width:thin}
+.tyre-modal-header{padding:0 42px 13px 0}
+.tyre-modal-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.tyre-modal-pills{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.tyre-modal-brand,.tyre-modal-stock{display:inline-flex;align-items:center;min-height:24px;padding:4px 9px;border:1px solid #e2e8f0;border-radius:999px;background:#f8fafc;color:#475569;font-size:10px;font-weight:800;letter-spacing:.045em}
+.tyre-modal-brand{background:#f1f5f9;color:#334155}
+.tyre-modal-stock.is-in-stock{border-color:#bbf7d0;background:#f0fdf4;color:#15803d}
+.tyre-modal-stock.is-out-of-stock{border-color:#fecdd3;background:#fff1f2;color:#be123c}
+.tyre-modal-close{position:absolute;top:12px;right:12px;display:grid;width:34px;height:34px;place-items:center;border:1px solid #e2e8f0;border-radius:50%;background:#f8fafc;color:#334155;font:500 22px/1 system-ui;cursor:pointer}
+.tyre-modal-title{margin:0;color:#0f172a;font-size:18px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.tyre-modal-rate{display:inline-flex;margin-top:9px;padding:7px 10px;border:1px solid #e2e8f0;border-radius:9px;background:#f8fafc;color:#334155;font-size:12px;font-weight:800}
+.tyre-modal-img-wrap{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:210px;padding:14px;border:1px solid #e5e7eb;border-radius:14px;background:#f8fafc;overflow:hidden}
+.tyre-modal-img{display:block;width:100%;height:min(42vh,330px);object-fit:contain;cursor:zoom-in}
+.tyre-modal-img[hidden],.tyre-modal-loading[hidden],.tyre-modal-fallback[hidden],.tyre-modal-zoom-btn[hidden]{display:none!important}
+.tyre-modal-loading{display:flex;flex-direction:column;align-items:center;gap:9px;color:#64748b;font-size:12px;font-weight:600}
+.tyre-modal-spinner{width:28px;height:28px;border:3px solid #e2e8f0;border-top-color:#64748b;border-radius:50%;animation:tyreSpin .8s linear infinite}
+@keyframes tyreSpin{to{transform:rotate(360deg)}}
+.tyre-modal-fallback{text-align:center;color:#64748b;font-size:12px}.tyre-modal-fallback strong{color:#334155;font-size:14px}.tyre-modal-fallback p{margin:5px 0 0}
+.tyre-modal-zoom-btn{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:5px;padding:7px 10px;border:1px solid #d1d5db;border-radius:999px;background:rgba(255,255,255,.95);color:#334155;font-size:11px;font-weight:800;box-shadow:0 2px 8px rgba(15,23,42,.08);cursor:pointer}
+.tyre-modal-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.tyre-spec{display:flex;flex-direction:column;gap:4px;min-width:0;padding:9px 10px;border:1px solid #edf0f2;border-radius:10px;background:#fff}
+.tyre-spec[hidden]{display:none!important}.tyre-spec span{color:#94a3b8;font-size:10px;font-weight:700}.tyre-spec strong{color:#334155;font-size:12px;font-weight:800;overflow-wrap:anywhere}
+.tyre-modal-description{margin:12px 1px 14px;color:#64748b;font-size:12px;line-height:1.65}
+.tyre-modal-footer{position:sticky;bottom:0;display:flex;gap:8px;margin:0 -18px;padding:11px 18px max(12px,env(safe-area-inset-bottom));border-top:1px solid #edf0f2;background:rgba(255,255,255,.97);backdrop-filter:blur(8px)}
+.tyre-modal-whatsapp,.tyre-modal-copy{display:inline-flex;align-items:center;justify-content:center;min-height:42px;border-radius:10px;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer}
+.tyre-modal-whatsapp{flex:1;padding:0 13px;background:#15803d;color:#fff}.tyre-modal-copy{padding:0 12px;border:1px solid #e2e8f0;background:#fff;color:#475569}
+.tyre-lightbox{position:fixed;inset:0;z-index:10001;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 12px 24px;background:rgba(2,6,23,.97);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility .18s ease}
+.tyre-lightbox.open{opacity:1;visibility:visible;pointer-events:auto}
+.tyre-lightbox-close{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;display:grid;width:42px;height:42px;place-items:center;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:26px;cursor:pointer}
+.tyre-lightbox-stage{display:flex;align-items:center;justify-content:center;width:100%;height:min(72dvh,760px);overflow:hidden;touch-action:none;cursor:grab}
+.tyre-lightbox-stage:active{cursor:grabbing}
+.tyre-lightbox-image{display:block;max-width:94vw;max-height:70dvh;object-fit:contain;transform-origin:center center;will-change:transform;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.tyre-lightbox-controls{display:flex;align-items:center;gap:9px}
+.tyre-lightbox-controls button{min-width:42px;height:38px;padding:0 13px;border:1px solid rgba(255,255,255,.25);border-radius:9px;background:rgba(255,255,255,.1);color:#fff;font-size:15px;font-weight:800}
+.tyre-lightbox-help{margin:0;color:#cbd5e1;font-size:11px;text-align:center}
+body.tyre-modal-open{overflow:hidden}
+@media(max-width:380px){.tyre-modal{padding:7px}.tyre-modal-card{max-height:96dvh;padding:15px 14px 0}.tyre-modal-footer{margin:0 -14px;padding-right:14px;padding-left:14px}.tyre-modal-img-wrap{min-height:185px}.tyre-modal-img{height:34vh}.tyre-modal-title{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.tyre-modal,.tyre-lightbox,.tyre-modal-img{transition:none}.tyre-modal-spinner{animation-duration:1.5s}}

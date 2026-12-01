@@ -93,6 +93,7 @@
 }
 .tyre-modal-title { margin: 0 0 4px; color: #0f172a; font-size: 17px; font-weight: 800; line-height: 1.35; }
 .tyre-modal-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.tyre-modal-description { margin: 10px 0 0; color: #475569; font-size: 12px; line-height: 1.6; }
 .tyre-modal-size { color: #64748b; font-size: 12px; font-weight: 600; }
 .tyre-modal-stock { display: inline-flex; align-items: center; padding: 3px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; }
 .tyre-modal-stock.is-in-stock { border: 1px solid #a7f3d0; background: #ecfdf5; color: #047857; }
@@ -108,8 +109,14 @@
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   background: #fff;
+  flex-direction: column;
+  gap: 8px;
 }
-.tyre-modal-img { display: block; width: 100%; max-height: min(55vh, 340px); object-fit: contain; }
+.tyre-modal-img { display: block; width: 100%; max-height: min(55vh, 340px); object-fit: contain; cursor: zoom-in; transition: width .18s ease, max-height .18s ease; }
+.tyre-modal-img-wrap.is-zoomed { align-items: flex-start; justify-content: flex-start; overflow: auto; cursor: zoom-out; }
+.tyre-modal-img-wrap.is-zoomed .tyre-modal-img { width: 180%; max-width: none; max-height: none; cursor: zoom-out; }
+.tyre-modal-zoom-hint { margin: 0; color: #64748b; font-size: 10px; font-weight: 700; text-align: center; }
+.tyre-modal-zoom-hint[hidden] { display: none !important; }
 .tyre-modal-img[hidden], .tyre-modal-loading[hidden], .tyre-modal-fallback[hidden] { display: none !important; }
 .tyre-modal-loading { display: flex; flex-direction: column; align-items: center; gap: 10px; color: #64748b; font-size: 12px; font-weight: 600; }
 .tyre-modal-spinner {

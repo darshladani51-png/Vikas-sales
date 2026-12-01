@@ -174,7 +174,9 @@
     fallbackNode.hidden = true;
     imageNode.hidden = true;
     imageNode.alt = displayTitle(product) + ' tread / product image';
-    imageNode.loading = 'lazy';
+    // The image is hidden until onload; lazy loading can defer hidden images forever.
+    // Start the request immediately so onload/onerror can reveal the image or fallback.
+    imageNode.loading = 'eager';
     imageNode.removeAttribute('src');
     loadingNode.hidden = false;
 

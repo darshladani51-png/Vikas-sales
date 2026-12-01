@@ -147,6 +147,6 @@
   stage.addEventListener('touchend',()=>{pinch=null;});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(lightbox.classList.contains('open'))closeLightbox();else closeModal();}if(lightbox.classList.contains('open')&&e.key==='+')changeZoom(.5);if(lightbox.classList.contains('open')&&e.key==='-')changeZoom(-.5);});
   const list=document.getElementById('productList');
-  if(list)list.addEventListener('click',e=>{const b=e.target.closest('.product-name-trigger[data-view-sku]');if(!b||!list.contains(b))return;e.preventDefault();e.stopPropagation();const p=window.catalog?.find(x=>String(x.sku)===b.dataset.viewSku);if(p)openModal(p,b);});
+  if(list)list.addEventListener('click',e=>{const b=e.target.closest('.product-name-trigger[data-view-sku]');if(!b||!list.contains(b))return;e.preventDefault();e.stopPropagation();const p=(typeof catalog!=='undefined'?catalog:[]).find(x=>String(x.sku)===b.dataset.viewSku);if(p)openModal(p,b);});
   window.openTyreImage=openModal;window.closeTyreImage=closeModal;
 })();

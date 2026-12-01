@@ -146,7 +146,30 @@
   stage.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinch){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoom=Math.max(1,Math.min(3,pinch.zoom*d/pinch.distance));applyTransform();}},{passive:false});
   stage.addEventListener('touchend',()=>{pinch=null;});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(lightbox.classList.contains('open'))closeLightbox();else closeModal();}if(lightbox.classList.contains('open')&&e.key==='+')changeZoom(.5);if(lightbox.classList.contains('open')&&e.key==='-')changeZoom(-.5);});
-  const list=document.getElementById('productList');
-  if(list)list.addEventListener('click',e=>{const b=e.target.closest('.product-name-trigger[data-view-sku]');if(!b||!list.contains(b))return;e.preventDefault();e.stopPropagation();const p=(typeof catalog!=='undefined'?catalog:[]).find(x=>String(x.sku)===b.dataset.viewSku);if(p)openModal(p,b);});
-  window.openTyreImage=openModal;window.closeTyreImage=closeModal;
+  // Delegate from document in capture phase: this survives productList re-renders
+  // and still catches taps when another product-row handler stops bubbling.
+  function findCatalogProduct(sku){
+    try {
+      if(typeof catalog!=='undefined' && Array.isArray(catalog)){
+        return catalog.find(item=>String(item.sku)===String(sku))||null;
+      }
+    } catch (_) {}
+    return null;
+  }
+  window.openTyreImage=openModal;
+  window.openTyreImageBySku=function(sku){
+    const product=findCatalogProduct(sku);
+    if(product)openModal(product,null);
+    else console.warn('[Vikas Sales] Product quick-view could not find SKU:',sku);
+  };
+  window.closeTyreImage=closeModal;
+  document.addEventListener('click',e=>{
+    const button=e.target && e.target.closest ? e.target.closest('.product-name-trigger[data-view-sku]') : null;
+    if(!button)return;
+    const product=findCatalogProduct(button.getAttribute('data-view-sku'));
+    if(!product)return;
+    e.preventDefault();
+    e.stopPropagation();
+    openModal(product,button);
+  },true);
 })();

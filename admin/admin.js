@@ -353,7 +353,6 @@ $('deleteDealerBtn').addEventListener('click',async()=>{
   try{const {error}=await sb.from('dealers').delete().eq('code',code);if(error)throw error;hideDialog('dealerDialog');await loadDealers();renderDealers();notify('Dealer deleted');}catch(e){notify(errorText(e));}
 });
 
-$('imageList').addEventListener('click',e=>{const b=e.target.closest('[data-image]');if(b)openImageEditor(state.products.find(p=>p.id===b.dataset.image));});
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>hideDialog(b.dataset.close)));
 document.querySelectorAll('.dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)hideDialog(d.id);}));
 document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>{

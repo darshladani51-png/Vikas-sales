@@ -269,12 +269,12 @@
 
     const POPULAR_TYRE_SIZES = ['90/100-10','2.50-10','90/90-12','100/90-12','3.00-10','2.75-18','3.00-18','90/90-18','100/90-17','2.75-17'];
 
-    function sizeDigits(value) { return String(value || '').replace(/\\D/g, ''); }
+    function sizeDigits(value) { return String(value || '').replace(/\D/g, ''); }
 
     function extractTyreSizes(product) {
       const text = [product.name, product.segment, product.sku].join(' ');
-      const pattern = /\\b\\d{2,3}\\s*\\/\\s*\\d{2,3}\\s*[- ]\\s*\\d{2,3}\\b|\\b\\d{1,2}\\.\\d{1,2}\\s*[- ]\\s*\\d{2,3}\\b/g;
-      return [...text.matchAll(pattern)].map(match => match[0].replace(/\\s+/g, '').replace(/-(?=\\d)/, '-'));
+      const pattern = /\b\d{2,3}\s*\/\s*\d{2,3}\s*[- ]\s*\d{2,3}\b|\b\d{1,2}\.\d{1,2}\s*[- ]\s*\d{2,3}\b/g;
+      return [...text.matchAll(pattern)].map(match => match[0].replace(/\s+/g, '').replace(/-(?=\d)/, '-'));
     }
 
     function populateSizeFilters() {

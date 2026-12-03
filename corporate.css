@@ -398,3 +398,13 @@ body{background:#FFFFFF;color:var(--vs-ink)}
  #productList .product-name-text{font-size:13px}
  #productList .product-name-hint{display:block;margin:2px 0 0;font-size:9px}
 }
+
+
+/* Vertical tyre-size dropdown: popular sizes first, then remaining live sizes */
+#sizeFilterToggle{min-height:42px;transition:border-color .15s,background .15s}
+#sizeFilterToggle:hover{background:#F7F8FA;border-color:#9CA3AF}
+#sizeFilterToggle:focus-visible{outline:2px solid #6B7280;outline-offset:2px}
+#sizeFilterMenu .size-filter-option{display:block;width:100%;padding:10px 12px;text-align:left;border-radius:4px;font-size:12px;font-weight:650;color:#374151;background:#FFFFFF}
+#sizeFilterMenu .size-filter-option:hover{background:#F3F4F6}
+#sizeFilterMenu .size-filter-option.is-selected{background:#111827;color:#FFFFFF}
+#sizeFilterMenu .size-filter-option[aria-pressed="true"]{font-weight:800}

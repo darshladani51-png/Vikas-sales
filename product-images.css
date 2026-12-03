@@ -44,3 +44,19 @@
 body.tyre-modal-open{overflow:hidden}
 @media(max-width:380px){.tyre-modal{padding:7px}.tyre-modal-card{max-height:96dvh;padding:15px 14px 0}.tyre-modal-footer{margin:0 -14px;padding-right:14px;padding-left:14px}.tyre-modal-img-wrap{min-height:185px}.tyre-modal-img{height:34vh}.tyre-modal-title{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.tyre-modal,.tyre-lightbox,.tyre-modal-img{transition:none}.tyre-modal-spinner{animation-duration:1.5s}}
+
+/* Vikas Sales brand refresh — navy and red accents */
+.product-name-trigger{color:#101D35}
+.product-name-text{text-decoration-color:#D9272E}
+.product-name-trigger:hover .product-name-text{color:#D9272E;text-decoration-color:#B91F27}
+.product-name-hint{color:#D9272E}
+.product-name-trigger:focus-visible,.tyre-modal button:focus-visible,.tyre-modal a:focus-visible{outline:3px solid rgba(217,39,46,.28);outline-offset:2px}
+.tyre-modal{background:rgba(16,29,53,.72)}
+.tyre-modal-card{border-color:#E5EAF1;color:#101D35}
+.tyre-modal-title{color:#101D35}
+.tyre-modal-brand{background:#FDECEE;border-color:#F2B8BC;color:#B91F27}
+.tyre-modal-zoom-btn{border-color:#F2B8BC;color:#B91F27}
+.tyre-modal-img-wrap{border-color:#E5EAF1;background:#F4F6FA}
+.tyre-modal-rate{border-color:#E5EAF1;background:#F4F6FA;color:#101D35}
+.tyre-modal-footer{border-top-color:#E5EAF1}
+.tyre-modal-copy{border-color:#E5EAF1;color:#101D35}

@@ -367,3 +367,9 @@ body{background:#FFFFFF;color:var(--vs-ink)}
 #productList .product-name-trigger:hover .product-name-text{
   color:#374151!important;
 }
+
+/* Conditional brand-specific size filters */
+#sizeFilters{padding-top:2px}
+#sizeFilters .size-chip{background:#fff!important;color:#4B5563!important;border-color:#E5E7EB!important;white-space:nowrap}
+#sizeFilters .size-chip:hover{background:#F9FAFB!important;border-color:#9CA3AF!important}
+#sizeFilters .size-chip.is-selected{background:#171717!important;color:#fff!important;border-color:#171717!important;box-shadow:0 1px 3px rgba(0,0,0,.10)}

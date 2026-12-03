@@ -41,3 +41,5 @@ body.bg-white .border-sky-200,body.bg-white .border-sky-300,body.bg-white .borde
 #floatingCartBar .border-sky-500\/30{border-color:#f07824!important}
 #sheetItems .bg-sky-600{background:#f07824!important}
 #productList .bg-sky-600{background:#f07824!important}
+
+body.bg-white #searchInput:focus{border-color:#f07824!important;box-shadow:0 0 0 3px rgba(240,120,36,.18)!important;outline:none!important}body.bg-white #dealerInput:focus{border-color:#f07824!important;box-shadow:0 0 0 3px rgba(240,120,36,.18)!important}

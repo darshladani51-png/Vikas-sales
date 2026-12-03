@@ -355,3 +355,15 @@ body{background:#FFFFFF;color:var(--vs-ink)}
 /* Clear brand-filter selection */
 #brandChips .brand-chip{border:1px solid #AEB6C2!important;outline:1px solid transparent;outline-offset:1px}
 #brandChips .brand-chip[aria-pressed="true"]{border:2px solid #111827!important;outline:1px solid #111827;outline-offset:1px;background:#202938!important;color:#FFFFFF!important}
+
+/* Product names stay clean and understated while remaining clickable */
+#productList .product-name-text,
+#productList .product-name-trigger,
+#productList .product-name-trigger:hover .product-name-text{
+  text-decoration:none!important;
+  text-decoration-line:none!important;
+  text-decoration-color:transparent!important;
+}
+#productList .product-name-trigger:hover .product-name-text{
+  color:#374151!important;
+}

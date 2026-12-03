@@ -261,18 +261,18 @@
     function extractProductSizes(name) {
       const value = String(name || '').toUpperCase();
       const patterns = [
-        /\\b\\d{1,3}(?:\\.\\d+)?\\s*-\\s*\\d{1,3}(?:\\.\\d+)?\\s*\\/\\s*\\d{1,3}(?:\\.\\d+)?\\s*-\\s*\\d{1,3}(?:\\.\\d+)?\\b/g,
-        /\\b\\d{2,3}\\s*[-/]\\s*\\d{2,3}\\s*\\/\\s*\\d{2,3}\\s*[- ]?\\s*(?:ZR|R)?\\s*\\d{2}(?:\\.\\d+)?\\b/g,
-        /\\b\\d{2,3}\\s*\\/\\s*\\d{2,3}(?:\\s*\\/\\s*\\d{2,3})?\\s*(?:ZR|R)?\\s*-?\\s*\\d{2}(?:\\.\\d+)?\\b/g,
-        /\\b\\d{1,3}(?:\\.\\d+)?\\s*R\\s*-?\\s*\\d{1,2}(?:\\.\\d+)?\\b/g,
-        /\\b\\d{2,3}\\s*D\\s*\\d{2}\\b/g,
-        /\\b\\d{1,2}(?:\\.\\d+)?\\s*-\\s*\\d{1,2}(?:\\.\\d+)?\\b/g
+        /\b\d{1,3}(?:\.\d+)?\s*-\s*\d{1,3}(?:\.\d+)?\s*\/\s*\d{1,3}(?:\.\d+)?\s*-\s*\d{1,3}(?:\.\d+)?\b/g,
+        /\b\d{2,3}\s*[-/]\s*\d{2,3}\s*\/\s*\d{2,3}\s*[- ]?\s*(?:ZR|R)?\s*\d{2}(?:\.\d+)?\b/g,
+        /\b\d{2,3}\s*\/\s*\d{2,3}(?:\s*\/\s*\d{2,3})?\s*(?:ZR|R)?\s*-?\s*\d{2}(?:\.\d+)?\b/g,
+        /\b\d{1,3}(?:\.\d+)?\s*R\s*-?\s*\d{1,2}(?:\.\d+)?\b/g,
+        /\b\d{2,3}\s*D\s*\d{2}\b/g,
+        /\b\d{1,2}(?:\.\d+)?\s*-\s*\d{1,2}(?:\.\d+)?\b/g
       ];
       const found = new Set();
       patterns.forEach(pattern => {
         let match;
         while ((match = pattern.exec(value)) !== null) {
-          const size = match[0].replace(/\\s+/g, '').replace(/ZR/gi, 'ZR').replace(/R(?=\\d)/g, 'R');
+          const size = match[0].replace(/\s+/g, '').replace(/ZR/gi, 'ZR').replace(/R(?=\d)/g, 'R');
           if (size.length >= 4) found.add(size);
         }
       });

@@ -43,3 +43,77 @@ body.bg-white .border-sky-200,body.bg-white .border-sky-300,body.bg-white .borde
 #productList .bg-sky-600{background:#f07824!important}
 
 body.bg-white #searchInput:focus{border-color:#f07824!important;box-shadow:0 0 0 3px rgba(240,120,36,.18)!important;outline:none!important}body.bg-white #dealerInput:focus{border-color:#f07824!important;box-shadow:0 0 0 3px rgba(240,120,36,.18)!important}
+
+
+/* VIKAS SALES — complete Fresh White / Deep Navy / Apollo Red identity */
+:root{
+  --ink:#101D35;
+  --muted:#667085;
+  --orange:#D9272E;
+  --line:#E5EAF1;
+  --paper:#FFFFFF;
+  --soft:#F4F6FA;
+  --dark:#101D35;
+}
+body{color:var(--ink);background:#fff}
+.topline,.trustbar,.cta-band,.site-footer{background:#101D35}
+.site-header{border-bottom-color:#E5EAF1}
+.brandcopy strong{color:#101D35}
+.site-footer .brandcopy strong{color:#fff}
+.navlinks a:hover,.navlinks a.active,.active-page{color:#D9272E!important}
+.nav-cta,.btn,.catalog-dealer{background:#D9272E;color:#fff}
+.nav-cta:hover,.btn:hover,.catalog-dealer:hover{background:#B91F27}
+.menu-toggle{color:#101D35;border-color:#DCE3ED}
+.hero{background:linear-gradient(112deg,#FFFFFF 0%,#F5F7FB 62%,#E9EEF6 100%)}
+.hero:after{border-color:rgba(16,29,53,.12);box-shadow:0 0 0 35px rgba(16,29,53,.035),0 0 0 80px rgba(16,29,53,.022)}
+.eyebrow,.hero h1 span,.trust-icon,.checklist span:before,.info-card .num,.map-link{color:#D9272E}
+.eyebrow:before{background:#D9272E}
+.hero-copy{color:#596579}
+.btn-outline{border-color:#CAD3E0;color:#101D35}
+.btn-outline:hover{border-color:#101D35;background:#F4F6FA}
+.tyre-art:after{color:#D9272E}
+.art-tag{border-left-color:#D9272E;color:#101D35}
+.section.soft,.page-hero{background:#F4F6FA}
+.brand-card,.info-card,.contact-panel{border-color:#E3E8F0}
+.about-visual{background:#101D35}
+.about-visual:before{border-color:#263957;box-shadow:0 0 0 15px #1B2C47,0 0 0 34px #14243D}
+.about-visual:after{color:#D9272E}
+.catalog-dealer,.catalog-install{background:#D9272E}
+.catalog-install{background:#101D35}
+.catalog-status #updatedPill{color:#B91F27;background:#FDECEE}
+#productCatalog>div:first-child p{color:#D9272E!important}
+#voiceSearchBtn,#dealerSheet #unlockBtn{background:#D9272E!important;color:#fff!important}
+#voiceSearchBtn:hover,#dealerSheet #unlockBtn:hover{background:#B91F27!important}
+#productList .text-sky-700,#productList .text-sky-800,
+#productCatalog .text-sky-700,#productCatalog .text-sky-800,
+#searchHelp.text-sky-700{color:#D9272E!important}
+#productList .bg-sky-600,#productCatalog .bg-sky-600,
+#sheetItems .bg-sky-600,body.bg-white .bg-sky-600{background:#D9272E!important;color:#fff!important}
+#productList .bg-sky-700,body.bg-white .bg-sky-700{background:#B91F27!important;color:#fff!important}
+#productList .bg-sky-50,#productCatalog .bg-sky-50,
+#productCatalog .bg-sky-50\/40,body.bg-white .bg-sky-50,
+#productList button[class*="bg-sky-50"]{background:#FDECEE!important;color:#B91F27!important}
+#productList button[class*="bg-sky-50"]:hover{background:#FADADD!important}
+#productList .border-sky-200,#productCatalog .border-sky-200,
+#productList .border-sky-300,#productCatalog .border-sky-300,
+#dealerSheet .border-sky-500,#floatingCartBar .border-sky-500\/30,
+body.bg-white .border-sky-200,body.bg-white .border-sky-300,
+body.bg-white .border-sky-500,body.bg-white .border-sky-500\/30{border-color:#F2B8BC!important}
+#dealerSheet input{border-color:#D9272E!important;background:#FFF8F8!important}
+#dealerSheet input:focus,#searchInput:focus,body.bg-white #searchInput:focus,body.bg-white #dealerInput:focus{border-color:#D9272E!important;box-shadow:0 0 0 3px rgba(217,39,46,.14)!important;outline:none!important}
+#productList .product-name-text{color:#101D35!important;text-decoration-color:#D9272E!important}
+#productList .product-name-hint{color:#D9272E!important}
+#productList>div{border-color:#E5EAF1!important;background:#fff!important}
+#searchInput{background:#F4F6FA!important;border-color:#E1E7EF!important}
+#floatingCartBar .bg-slate-900{background:#101D35!important}
+#floatingCartBar .border-sky-500\/30{border-color:#D9272E!important}
+.featured-card{border-color:#E5EAF1}
+.featured-image{background:linear-gradient(145deg,#F8FAFC,#EEF2F7)}
+.featured-brand{color:#B91F27;background:#FDECEE}
+.featured-card h3{color:#101D35}
+.featured-link{color:#D9272E}
+.featured-loading,.featured-empty{border-color:#DCE3ED}
+@media(max-width:680px){
+  .mobile-nav a{color:#101D35}
+  .mobile-nav .nav-cta{color:#fff}
+}

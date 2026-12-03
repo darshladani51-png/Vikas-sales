@@ -368,8 +368,33 @@ body{background:#FFFFFF;color:var(--vs-ink)}
   color:#374151!important;
 }
 
-/* Conditional brand-specific size filters */
-#sizeFilters{padding-top:2px}
-#sizeFilters .size-chip{background:#fff!important;color:#4B5563!important;border-color:#E5E7EB!important;white-space:nowrap}
-#sizeFilters .size-chip:hover{background:#F9FAFB!important;border-color:#9CA3AF!important}
-#sizeFilters .size-chip.is-selected{background:#171717!important;color:#fff!important;border-color:#171717!important;box-shadow:0 1px 3px rgba(0,0,0,.10)}
+
+/* Product catalogue alignment and spacing refinement */
+#productCatalog{width:100%;max-width:1500px;margin:0 auto;padding:24px clamp(14px,2.4vw,36px)!important}
+#productList{align-items:stretch;gap:12px!important}
+#productList>div{height:100%;min-height:116px;display:flex;align-items:center;gap:16px!important;padding:16px 18px!important;border-radius:8px!important}
+#productList>div>div:first-child{min-width:0;flex:1}
+#productList .product-name-trigger{display:block;max-width:100%;text-align:left;line-height:1.4}
+#productList .product-name-text{display:inline;font-size:14px;line-height:1.45;text-decoration:none!important}
+#productList .product-name-hint{display:inline-block;margin-left:6px;font-size:10px;white-space:nowrap;color:#6B7280!important}
+#productList>div>div:last-child{flex-shrink:0}
+#brandChips{gap:8px!important;padding:2px 1px 5px}
+#brandChips .brand-chip{padding:7px 13px!important;font-size:11px!important;letter-spacing:.01em}
+#searchInput{min-height:46px}
+#voiceSearchBtn{width:46px;height:46px}
+@media(min-width:768px){
+ #productList{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+}
+@media(min-width:1120px){
+ #productList{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(min-width:1500px){
+ #productList{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:680px){
+ #productCatalog{padding:16px 12px!important}
+ #productList{grid-template-columns:1fr!important;gap:9px!important}
+ #productList>div{min-height:104px;padding:13px!important;gap:10px!important}
+ #productList .product-name-text{font-size:13px}
+ #productList .product-name-hint{display:block;margin:2px 0 0;font-size:9px}
+}

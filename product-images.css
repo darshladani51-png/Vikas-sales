@@ -60,3 +60,68 @@ body.tyre-modal-open{overflow:hidden}
 .tyre-modal-rate{border-color:#E5EAF1;background:#F4F6FA;color:#101D35}
 .tyre-modal-footer{border-top-color:#E5EAF1}
 .tyre-modal-copy{border-color:#E5EAF1;color:#101D35}
+
+
+/* Swiss Grid modal styling — presentation only */
+.product-name-trigger{color:#111827}
+.product-name-text{font-family:Inter,"Plus Jakarta Sans",system-ui,sans-serif;font-weight:700;text-decoration-color:#D1D5DB}
+.product-name-trigger:hover .product-name-text{color:#111827;text-decoration-color:#111827}
+.product-name-hint{
+ display:inline-flex;align-items:center;margin-left:2px;padding:4px 7px;
+ border:1px solid #D1D5DB;border-radius:4px;background:#FFFFFF;color:#4B5563;
+ font:600 10px/1.2 Inter,"Plus Jakarta Sans",system-ui,sans-serif
+}
+.product-name-trigger:focus-visible,.tyre-modal button:focus-visible,.tyre-modal a:focus-visible{
+ outline:2px solid #111827;outline-offset:3px
+}
+.tyre-modal{background:rgba(17,24,39,.62);backdrop-filter:blur(2px)}
+.tyre-modal-card{
+ width:min(100%,520px);max-height:min(94dvh,850px);padding:18px 18px 0;
+ border:1px solid #E5E7EB;border-radius:8px;background:#FFFFFF;color:#111827;box-shadow:0 18px 50px rgba(17,24,39,.18)
+}
+.tyre-modal-header{padding:0 42px 13px 0}
+.tyre-modal-title{color:#111827;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.tyre-modal-brand,.tyre-modal-stock{
+ min-height:23px;padding:4px 8px;border:1px solid #E5E7EB;border-radius:4px;
+ background:#F4F5F7;color:#4B5563;font-size:10px;font-weight:600;letter-spacing:.02em
+}
+.tyre-modal-stock.is-in-stock,.tyre-modal-stock.is-out-of-stock{
+ border-color:#E5E7EB;background:#F4F5F7;color:#4B5563
+}
+.tyre-modal-close{
+ top:12px;right:12px;width:32px;height:32px;border:1px solid #D1D5DB;
+ border-radius:5px;background:#FFFFFF;color:#111827;font-size:21px
+}
+.tyre-modal-rate{padding:7px 9px;border:1px solid #E5E7EB;border-radius:5px;background:#F7F8FA;color:#111827;font-variant-numeric:tabular-nums}
+.tyre-modal-img-wrap{
+ min-height:220px;padding:14px;border:1px solid #E5E7EB;border-radius:6px;background:#F4F5F7
+}
+.tyre-modal-img{height:min(42vh,330px)}
+.tyre-modal-spinner{border-color:#E5E7EB;border-top-color:#111827}
+.tyre-modal-loading,.tyre-modal-fallback{color:#6B7280}
+.tyre-modal-fallback strong{color:#111827}
+.tyre-modal-zoom-btn{
+ right:10px;bottom:10px;padding:7px 10px;border:1px solid #D1D5DB;border-radius:4px;
+ background:#FFFFFF;color:#111827;box-shadow:none
+}
+.tyre-modal-specs{gap:8px;margin-top:12px}
+.tyre-spec{padding:10px;border:1px solid #E5E7EB;border-radius:5px;background:#FFFFFF}
+.tyre-spec span{color:#6B7280;font-size:10px}
+.tyre-spec strong{color:#111827;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.tyre-modal-description{color:#4B5563;font-size:12px;line-height:1.7}
+.tyre-modal-footer{
+ margin:0 -18px;padding:11px 18px max(12px,env(safe-area-inset-bottom));
+ border-top:1px solid #E5E7EB;background:#FFFFFF;backdrop-filter:none
+}
+.tyre-modal-whatsapp,.tyre-modal-copy{min-height:42px;border-radius:5px;font-weight:700}
+.tyre-modal-whatsapp{background:#16A34A;color:#FFFFFF}
+.tyre-modal-whatsapp:hover{background:#15803D}
+.tyre-modal-copy{border:1px solid #D1D5DB;background:#FFFFFF;color:#111827}
+.tyre-lightbox{background:rgba(17,24,39,.97)}
+.tyre-lightbox-close{border-radius:5px}
+.tyre-lightbox-controls button{border-radius:5px}
+@media(max-width:380px){
+ .tyre-modal-card{border-radius:7px;padding:14px 14px 0}
+ .tyre-modal-footer{margin:0 -14px;padding-right:14px;padding-left:14px}
+ .tyre-modal-img-wrap{min-height:180px}
+}

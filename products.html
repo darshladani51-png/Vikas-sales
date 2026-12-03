@@ -272,8 +272,11 @@
     function sizeDigits(value) { return String(value || '').replace(/\D/g, ''); }
 
     function extractTyreSizes(product) {
-      const text = [product.name, product.segment, product.sku].join(' ');
-      const pattern = /\b\d{2,3}\s*\/\s*\d{2,3}\s*[- ]\s*\d{2,3}\b|\b\d{1,2}\.\d{1,2}\s*[- ]\s*\d{2,3}\b/g;
+      // Build size choices only from the actual customer-facing product name.
+      // SKU/brand metadata can contain unrelated number patterns (e.g. 9.5-32)
+      // that are not real catalogue sizes.
+      const text = String(product.name || '');
+      const pattern = /\b\d{2,3}\s*\/\s*\d{2,3}\s*[- ]\s*\d{2,3}\b|\b\d{1,2}\.\d{1,2}\s*[- ]\d{2,3}\b/g;
       return [...text.matchAll(pattern)].map(match => match[0].replace(/\s+/g, '').replace(/-(?=\d)/, '-'));
     }
 

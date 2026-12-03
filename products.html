@@ -14,7 +14,7 @@
   <meta property="og:description" content="Your B2B tyre and tube supply partner in Rajkot. Explore leading brands, live stock and dealer ordering from Vikas Sales." />
   <meta property="og:url" content="https://vikassales.store/products.html" />
   <meta property="og:image" content="https://vikassales.store/icon-512.png" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#f07824" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,109 +54,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/corporate.css" />
   <link rel="stylesheet" href="/product-images.css" />
   <style>
-    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { font-family: Inter, 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes slideUp { from { transform: translateY(100%); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
     .sheet-anim { animation: slideUp 0.22s ease-out; }
   @media (min-width: 768px) { #productList { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; } #productList > * { margin:0 !important; } #productCatalog { padding:24px; } } @media (min-width: 1100px) { #productList { grid-template-columns:repeat(3,minmax(0,1fr)); } } @media (min-width: 1450px) { #productList { grid-template-columns:repeat(4,minmax(0,1fr)); } } </style>
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen pb-28"><div class="bg-white border-b border-slate-200 px-4 py-2 text-xs font-bold"><a href="/" class="text-slate-700 hover:text-orange-600">← Vikas Sales Main Website</a></div>
+<body class="bg-white text-slate-900 min-h-screen pb-28">
 
   <!-- App Shell Container (Mobile-First, Centered Cleanly on Desktop) -->
-  <div class="max-w-7xl mx-auto min-h-screen bg-slate-50 shadow-xl sm:border-x sm:border-slate-200 flex flex-col">
+  <div class="w-full min-h-screen bg-white flex flex-col">
 
-    <!-- Top Ocean Navy App Header -->
-    <header class="bg-gradient-to-br from-slate-950 via-slate-900 to-sky-950 text-white">
-      <div class="px-4 pt-3.5 pb-4">
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-md ring-2 ring-sky-400/30">
-              <img src="/icon-192.png" alt="Vikas Sales" class="w-full h-full object-contain rounded-lg" />
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <h1 class="text-lg font-extrabold tracking-tight truncate">Vikas Sales</h1>
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-extrabold text-emerald-300 uppercase">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Live
-                </span>
-              </div>
-              <p id="subLine" class="text-xs text-sky-200/90 truncate mt-0.5">Tyres &amp; Tubes • Rajkot</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <a href="#productCatalog" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-extrabold text-xs transition" aria-label="Go to product catalogue">🛞 Products</a>
-            <button id="installPwaBtn" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-xs shadow-md transition">
-              <span>📲</span><span>Install App</span>
-            </button>
-            <button id="dealerBtn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 font-extrabold text-xs shadow-md transition">
-              <span id="dealerBtnIcon">🔑</span><span id="dealerBtnLabel">Dealer Code</span>
-            </button>
-          </div>
-        </div>
-        <div id="dealerStrip" class="mt-3.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 px-3 py-2.5 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <p id="dealerStripTitle" class="text-xs font-bold text-white truncate">Check today's live stock below</p>
-            <p id="dealerStripSub" class="text-[11px] text-sky-200/80 truncate">Enter your 4-digit Dealer Code to unlock wholesale rates</p>
-          </div>
-          <span id="updatedPill" class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-950/50 text-sky-200">Updated</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- Public-facing business landing section for visitors discovering Vikas Sales -->
-    <section class="bg-slate-50 px-4 pt-6 pb-5 space-y-5" aria-labelledby="homeHeroTitle">
-      <div class="rounded-3xl overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-sky-900 text-white p-5 sm:p-7 shadow-lg relative">
-        <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full border-[24px] border-white/5"></div>
-        <p class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-sky-300">B2B Tyre &amp; Tube Supply • Rajkot, Gujarat</p>
-        <h2 id="homeHeroTitle" class="mt-3 text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight">Your Trusted Partner for<br><span class="text-sky-300">Tyres &amp; Tubes Wholesale</span></h2>
-        <p class="mt-3 text-sm leading-6 text-slate-200 max-w-xl">Vikas Sales supplies tyre retailers and trade buyers with a wide range of two-wheeler and three-wheeler tyres and tubes. Explore our brands, check live stock and connect with our team for business enquiries.</p>
-        <div class="mt-5 flex flex-wrap gap-2">
-          <a href="#productCatalog" class="inline-flex items-center justify-center rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold text-xs px-4 py-3 shadow">Explore Products ↓</a>
-          <a href="https://wa.me/919510734896?text=Hello%20Vikas%20Sales%2C%20I%20would%20like%20to%20enquire%20about%20tyres%20and%20tubes." target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-extrabold text-xs px-4 py-3">WhatsApp Enquiry</a>
-        </div>
-        <p class="mt-4 text-[10px] text-sky-100/75">Serving Rajkot and trade customers across the Saurashtra region.</p>
-      </div>
-      <div class="grid grid-cols-3 gap-2" aria-label="Vikas Sales business highlights">
-        <div class="rounded-2xl bg-white border border-slate-200 p-3 text-center"><div class="text-lg">📦</div><p class="mt-1 text-[11px] font-extrabold text-slate-900">Wholesale Supply</p><p class="text-[9px] text-slate-500 mt-0.5">B2B focused</p></div>
-        <div class="rounded-2xl bg-white border border-slate-200 p-3 text-center"><div class="text-lg">🏷️</div><p class="mt-1 text-[11px] font-extrabold text-slate-900">Multiple Brands</p><p class="text-[9px] text-slate-500 mt-0.5">Tyres &amp; tubes</p></div>
-        <div class="rounded-2xl bg-white border border-slate-200 p-3 text-center"><div class="text-lg">📲</div><p class="mt-1 text-[11px] font-extrabold text-slate-900">Easy Ordering</p><p class="text-[9px] text-slate-500 mt-0.5">WhatsApp support</p></div>
-      </div>
-      <div class="space-y-3">
-        <div><p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-sky-700">Brands we work with</p><h3 class="text-lg font-extrabold text-slate-900 mt-1">A range of trusted tyre &amp; tube brands</h3><p class="text-xs text-slate-500 mt-1">Browse available products from the brands listed in our catalogue.</p></div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <div class="rounded-xl border border-slate-200 bg-white p-3 text-center font-extrabold text-slate-800 text-sm">Apollo</div>
-          <div class="rounded-xl border border-slate-200 bg-white p-3 text-center font-extrabold text-slate-800 text-sm">Goodyear</div>
-          <div class="rounded-xl border border-slate-200 bg-white p-3 text-center font-extrabold text-slate-800 text-sm">Kelly</div>
-          <div class="rounded-xl border border-slate-200 bg-white p-3 text-center font-extrabold text-slate-800 text-sm">Bedrock</div>
-          <div class="rounded-xl border border-slate-200 bg-white p-3 text-center font-extrabold text-slate-800 text-sm">DRF</div>
-          <div class="rounded-xl border border-slate-200 bg-white p-3 text-center font-extrabold text-slate-800 text-sm">Runwell</div>
-          <div class="rounded-xl border border-slate-200 bg-white p-3 text-center font-extrabold text-slate-800 text-sm col-span-2 sm:col-span-2">ARL Tubes</div>
-        </div>
-      </div>
-      <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
-        <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-sky-700">About Vikas Sales</p>
-        <h3 class="text-lg font-extrabold text-slate-900 mt-1">A wholesale tyre and tube business based in Rajkot</h3>
-        <p class="text-xs sm:text-sm text-slate-600 leading-6 mt-2">Vikas Sales is based in Milpara, Rajkot, Gujarat. We work with tyre retailers and business buyers looking for two-wheeler and three-wheeler tyre and tube products. Our online catalogue helps customers search by product name, size, brand or SKU, view stock status and access dealer-specific rates using their dealer code.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4 text-xs">
-          <div class="flex gap-2 rounded-xl bg-slate-50 p-3"><span>✓</span><span class="text-slate-700 font-semibold">Product catalogue with live stock status</span></div>
-          <div class="flex gap-2 rounded-xl bg-slate-50 p-3"><span>✓</span><span class="text-slate-700 font-semibold">Dealer-code based wholesale pricing</span></div>
-          <div class="flex gap-2 rounded-xl bg-slate-50 p-3"><span>✓</span><span class="text-slate-700 font-semibold">Search by tyre size, brand and SKU</span></div>
-          <div class="flex gap-2 rounded-xl bg-slate-50 p-3"><span>✓</span><span class="text-slate-700 font-semibold">Order enquiries through WhatsApp</span></div>
-        </div>
-      </div>
-      <div class="rounded-2xl bg-sky-50 border border-sky-100 p-4">
-        <h3 class="font-extrabold text-slate-900 text-sm">Looking for wholesale rates?</h3>
-        <p class="text-xs text-slate-600 mt-1 leading-5">Existing trade customers can enter their dealer code to unlock applicable pricing. New buyers can contact our team to discuss product availability and business enquiries.</p>
-        <div class="flex flex-wrap gap-2 mt-3">
-          <button type="button" onclick="openDealerSheet()" class="rounded-xl bg-slate-900 text-white font-extrabold text-xs px-4 py-2.5">Enter Dealer Code</button>
-          <a href="https://wa.me/919510734896?text=Hello%20Vikas%20Sales%2C%20I%20am%20interested%20in%20becoming%20a%20dealer%20customer." target="_blank" rel="noopener" class="rounded-xl bg-emerald-600 text-white font-extrabold text-xs px-4 py-2.5">New Buyer Enquiry</a>
-        </div>
-      </div>
-    </section>
-
+  <div class="topline"><div class="container"><span>☎ <a href="tel:+919898575256">9898575256</a> &nbsp; / &nbsp; <a href="tel:+919428891865">9428891865</a></span><span class="top-extra">Milpara, Rajkot, Gujarat &nbsp; | &nbsp; Trusted Grip. Reliable Supply.</span></div></div>
+  <header class="site-header"><div class="container nav-wrap"><a class="brandmark" href="/" aria-label="Vikas Sales home"><svg viewBox="0 0 100 100" role="img" aria-label="Vikas Sales logo"><circle cx="50" cy="50" r="43" fill="none" stroke="#171717" stroke-width="12" stroke-dasharray="9 4.5"/><circle cx="50" cy="50" r="31" fill="#fff" stroke="#171717" stroke-width="2"/><path d="M34 34 L50 64 L68 34" fill="none" stroke="#f07824" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brandcopy"><strong>VIKAS SALES</strong><small>TRUSTED GRIP. RELIABLE SUPPLY.</small></span></a><nav class="navlinks" aria-label="Main navigation"><a href="/">Home</a><a href="/about.html">About Us</a><a class="active-page" href="/products.html">Products</a><a href="/brands.html">Brands</a><a href="/contact.html">Contact</a></nav><div class="catalog-actions"><button id="installPwaBtn" type="button" class="hidden catalog-install">Install App</button><button id="dealerBtn" type="button" class="catalog-dealer"><span id="dealerBtnIcon">🔑</span><span id="dealerBtnLabel">Dealer Code</span></button><button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button></div></div><nav class="mobile-nav container" aria-label="Mobile navigation"><a href="/">Home</a><a href="/about.html">About Us</a><a href="/products.html">Products &amp; Dealer Rates</a><a href="/brands.html">Our Brands</a><a href="/contact.html">Contact</a></nav><div class="catalog-status container"><div class="min-w-0"><p id="dealerStripTitle">Check today's live stock below</p><p id="dealerStripSub">Enter your 4-digit Dealer Code to unlock wholesale rates</p></div><span id="updatedPill">Updated</span></div></header>
     <!-- Sticky Search + Brand Chips + Stock Segmented Tabs -->
     <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm px-4 pt-3 pb-2.5 space-y-2.5">
       <div class="relative flex items-center gap-2">
@@ -183,13 +97,7 @@
       <div id="moreWrap" class="pt-2 pb-4 text-center hidden">
         <button id="moreBtn" type="button" class="w-full py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 active:scale-[0.99] font-extrabold text-xs text-sky-700 shadow-sm transition">Load More Sizes</button>
       </div>
-      <footer class="pt-4 pb-24 text-center text-[11px] text-slate-400 space-y-1 px-2">
-        <p class="font-bold text-slate-500">Vikas Sales • Wholesale Tyres &amp; Tubes, Rajkot</p>
-        <p>Nr. Momai Hotel, Milpara Street No. 12, Rajkot 360002</p>
-        <p>Call: <a class="text-sky-700 font-bold" href="tel:+919898575256">+91 98985 75256</a> • WhatsApp: <a class="text-emerald-700 font-bold" href="https://wa.me/919510734896" target="_blank" rel="noopener">+91 95107 34896</a></p>
-        <p><a class="text-sky-700 font-bold" href="https://www.google.com/maps/search/?api=1&amp;query=Vikas+Sales+Milpara+Street+No+12+Rajkot+360002" target="_blank" rel="noopener">Find us on Google Maps ↗</a></p>
-        <p class="text-[10px] text-slate-400">Authorized Wholesale Stock: Apollo Scooter &amp; Bike Tyres, Goodyear, Kelly, Bedrock, DRF, Runwell &amp; ARL Tubes</p>
-      </footer>
+
     </main>
   </div>
 
@@ -235,6 +143,8 @@
     </div>
   </div>
 
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brandmark" href="/" aria-label="Vikas Sales home"><svg viewBox="0 0 100 100" role="img" aria-label="Vikas Sales logo"><circle cx="50" cy="50" r="43" fill="none" stroke="#fff" stroke-width="12" stroke-dasharray="9 4.5"/><circle cx="50" cy="50" r="31" fill="#171717" stroke="#fff" stroke-width="2"/><path d="M34 34 L50 64 L68 34" fill="none" stroke="#f07824" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brandcopy"><strong>VIKAS SALES</strong><small>TRUSTED GRIP. RELIABLE SUPPLY.</small></span></a><p style="margin-top:18px;max-width:330px">Wholesale tyre and tube supply for retailers and trade buyers in Rajkot and across Saurashtra.</p></div><div><h3>Explore</h3><p><a href="/">Home</a><br><a href="/about.html">About Vikas Sales</a><br><a href="/brands.html">Our Brands</a><br><a href="/contact.html">Contact Us</a></p></div><div><h3>Get in touch</h3><p>Nr. Momai Hotel, Milpara Street No. 12<br>Rajkot, Gujarat 360002</p><p><a href="tel:+919898575256">+91 98985 75256</a><br><a href="tel:+919428891865">+91 94288 91865</a><br><a href="https://wa.me/919510734896" target="_blank" rel="noopener">WhatsApp Enquiry</a></p></div></div><div class="footer-bottom"><span>© <span data-year></span> Vikas Sales. All rights reserved.</span><span>Trusted Grip. Reliable Supply.</span></div></div></footer>
   <script>
     const WHATSAPP_NUMBER = '919510734896';
     const STORAGE_KEY = 'vs_dealer_code';
@@ -699,6 +609,7 @@
     });
     loadData();
   </script>
+  <script src="/corporate.js" defer></script>
   <script src="/product-images.js" defer></script>
 </body>
 </html>

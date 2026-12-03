@@ -346,3 +346,90 @@ body{background:#FFFFFF;color:var(--vs-ink)}
  background:#1F2937!important;border-color:#1F2937!important;color:#FFFFFF!important
 }
 #productList .product-rate-btn:focus-visible{outline:2px solid #6B7280;outline-offset:2px}
+
+
+/* =========================================================
+   VIKAS SALES — INTENTIONAL DARK MODE
+   Deep graphite surfaces, readable warm-white text, restrained
+   neutral borders. WhatsApp green remains reserved for WhatsApp.
+   ========================================================= */
+@media (prefers-color-scheme: dark){
+ :root{color-scheme:dark;--ink:#F3F4F6;--muted:#AEB6C2;--line:#343B46;--paper:#171B22;--soft:#202630;--dark:#11151B;--vs-surface:#202630;--vs-surface-alt:#252C36;--vs-line:#343B46;--vs-line-strong:#48515E;--vs-ink:#F3F4F6;--vs-muted:#AEB6C2}
+ html,body{background:#171B22!important;color:#F3F4F6!important;color-scheme:dark}
+ body.bg-white{background:#171B22!important}
+ .topline{background:#11151B!important;color:#D1D5DB!important;border-color:#343B46!important}
+ .topline a,.topline .top-extra{color:#E5E7EB!important}
+ .site-header{background:rgba(23,27,34,.96)!important;border-color:#343B46!important}
+ .brandcopy strong,.navlinks a,.hero h1,.section-head h2,.about-copy h2,.page-hero h1,.brand-card,.info-card h3,.contact-row strong,.contact-row a{color:#F3F4F6!important}
+ .brandcopy small,.navlinks a,.hero-copy,.hero-note,.section-head p,.about-copy p,.page-hero p,.brand-card span,.info-card p,.contact-row small{color:#AEB6C2!important}
+ .brand-symbol circle,.brand-symbol path{stroke:#E5E7EB!important}
+ .brand-symbol path{stroke:#D1D5DB!important}
+ .navlinks a:hover,.navlinks a.active,.active-page{color:#FFFFFF!important}
+ .navlinks a.active:after,.active-page:after{background:#D1D5DB!important}
+ .nav-cta,.btn,.catalog-dealer,.catalog-install{background:#E5E7EB!important;color:#171B22!important;border-color:#E5E7EB!important}
+ .nav-cta:hover,.btn:hover,.catalog-dealer:hover,.catalog-install:hover{background:#FFFFFF!important;color:#11151B!important}
+ .menu-toggle{background:#202630!important;color:#F3F4F6!important;border-color:#48515E!important}
+ .hero{background:linear-gradient(112deg,#1B2028 0%,#202630 58%,#252D38 100%)!important}
+ .hero:after{border-color:rgba(226,232,240,.12)!important;box-shadow:0 0 0 35px rgba(226,232,240,.025),0 0 0 80px rgba(226,232,240,.015)!important}
+ .hero h1 span,.eyebrow,.trust-icon,.checklist span:before,.info-card .num,.map-link{color:#D1D5DB!important}
+ .eyebrow:before{background:#9CA3AF!important}
+ .btn-outline{background:transparent!important;border-color:#687382!important;color:#F3F4F6!important}
+ .btn-outline:hover{background:#303844!important;border-color:#9CA3AF!important}
+ .tyre-art:after{color:#E5E7EB!important}
+ .art-tag{background:#303844!important;border-color:#D1D5DB!important;color:#F3F4F6!important}
+ .trustbar{background:#11151B!important;color:#E5E7EB!important;border-color:#343B46!important}
+ .trust-item{border-color:#343B46!important}
+ .section.soft,.page-hero{background:#202630!important}
+ .brand-card,.info-card,.contact-panel,.featured-card{background:#202630!important;border-color:#3A4350!important;color:#F3F4F6!important}
+ .brand-card:hover,.info-card:hover,.featured-card:hover{background:#272F3A!important;border-color:#596474!important}
+ .about-visual{background:#11151B!important}
+ .about-visual:before{border-color:#3B4654!important;box-shadow:0 0 0 15px #252D38,0 0 0 34px #171B22!important}
+ .about-visual:after{color:#E5E7EB!important}
+ .cta-band{background:#202630!important;color:#F3F4F6!important;border-color:#343B46!important}
+ .cta-inner p{color:#AEB6C2!important}
+ .site-footer{background:#0F1319!important;color:#F3F4F6!important}
+ .site-footer .brandcopy strong,.site-footer h3{color:#F9FAFB!important}
+ .site-footer .brandcopy small,.site-footer p,.site-footer a{color:#B8C0CB!important}
+ .footer-bottom{border-color:#343B46!important;color:#8D98A7!important}
+ .contact-panel{background:#202630!important}
+ .contact-row{border-color:#3A4350!important}
+ .catalog-status{border-color:#343B46!important;background:#202630!important}
+ .catalog-status p:first-child{color:#F3F4F6!important}
+ .catalog-status p:last-child{color:#AEB6C2!important}
+ .catalog-status #updatedPill{background:#303844!important;color:#D1D5DB!important;border-color:#48515E!important}
+ #productCatalog{background:#202630!important;color:#F3F4F6!important}
+ #productCatalog>div:first-child{background:#252C36!important;border-color:#3A4350!important}
+ #productCatalog>div:first-child p,#productCatalog>div:first-child h2{color:#F3F4F6!important}
+ #productList>div{background:#252C36!important;border-color:#3A4350!important;color:#F3F4F6!important}
+ #productList>div:hover{background:#2D3541!important;border-color:#596474!important}
+ #productList .product-name-text{color:#F3F4F6!important;text-decoration-color:#687382!important}
+ #productList .product-name-hint{background:#303844!important;border-color:#596474!important;color:#D1D5DB!important}
+ #productList [class*="bg-emerald-"],#productList [class*="bg-rose-"],#productList .bg-sky-50,#productCatalog .bg-sky-50,#productCatalog .bg-sky-50\\/40{background:#303844!important;color:#D1D5DB!important;border-color:#48515E!important}
+ #productList [class*="text-emerald-"],#productList [class*="text-rose-"],#productList .text-sky-700,#productList .text-sky-800,#productCatalog .text-sky-700,#productCatalog .text-sky-800{color:#D1D5DB!important}
+ #productList [class*="border-emerald-"],#productList [class*="border-rose-"],#productList .border-sky-200,#productList .border-sky-300,#productCatalog .border-sky-200,#productCatalog .border-sky-300{border-color:#48515E!important}
+ #productList .bg-sky-600,#productList .bg-sky-700,#sheetItems .bg-sky-600,#floatingCartBar .bg-slate-900,#voiceSearchBtn,#dealerSheet #unlockBtn{background:#E5E7EB!important;color:#171B22!important}
+ #searchInput,#dealerSheet input,#dealerInput{background:#171B22!important;border-color:#48515E!important;color:#F3F4F6!important}
+ #searchInput::placeholder,#dealerSheet input::placeholder,#dealerInput::placeholder{color:#8994A3!important}
+ #searchInput:focus,#dealerSheet input:focus,#dealerInput:focus{background:#171B22!important;border-color:#D1D5DB!important;box-shadow:0 0 0 2px rgba(209,213,219,.15)!important}
+ #brandChips button{background:#303844!important;border-color:#48515E!important;color:#D1D5DB!important}
+ #brandChips button[aria-pressed="true"],#brandChips button.active{background:#E5E7EB!important;color:#171B22!important;border-color:#E5E7EB!important}
+ #productCatalog .grid.grid-cols-3{background:#343D49!important}
+ #productCatalog .sf-btn{color:#C4CBD4!important}
+ #productCatalog .sf-btn[class*="bg-white"],#productCatalog .sf-btn[aria-pressed="true"],#moreBtn{background:#303844!important;border-color:#596474!important;color:#F3F4F6!important}
+ #dealerSheet>div,#cartSheet>div{background:#202630!important;color:#F3F4F6!important;border-color:#3A4350!important}
+ #dealerSheet .bg-slate-50,#cartSheet .bg-slate-50{background:#303844!important}
+ #dealerSheet .text-slate-900,#cartSheet .text-slate-900,#dealerSheet .text-slate-800,#cartSheet .text-slate-800{color:#F3F4F6!important}
+ #dealerSheet .text-slate-500,#cartSheet .text-slate-500,#dealerSheet .text-slate-600,#cartSheet .text-slate-600{color:#AEB6C2!important}
+ #dealerSheet .border-slate-100,#cartSheet .border-slate-100{border-color:#3A4350!important}
+ #floatingCartBar>div>div{background:#11151B!important;border-color:#48515E!important}
+ #floatingCartBar .text-sky-300{color:#D1D5DB!important}
+ #quickWaBtn,#sheetWaBtn{background:#16A34A!important;color:#FFFFFF!important}
+ .featured-image{background:#303844!important}
+ .featured-brand{background:#303844!important;border-color:#48515E!important;color:#D1D5DB!important}
+ .featured-card h3,.featured-link{color:#F3F4F6!important}
+ .featured-stock{color:#AEB6C2!important}
+ .featured-loading,.featured-empty{border-color:#596474!important;color:#AEB6C2!important}
+ .mobile-nav{background:#171B22!important}
+ .mobile-nav a{color:#F3F4F6!important;border-color:#343B46!important}
+ .mobile-nav .nav-cta{background:#E5E7EB!important;color:#171B22!important}
+}

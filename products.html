@@ -84,6 +84,7 @@
       </div>
       <p id="searchHelp" class="text-[10px] text-slate-500 px-1" aria-live="polite">Type normally or tap 🎙️ to speak. We’ll also find close spellings.</p>
       <div id="brandChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      <div id="sizeFilters" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="Filter by product size"></div>
       <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
         <button data-sf="ALL" class="sf-btn py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition">All (<span id="cntAll">0</span>)</button>
         <button data-sf="IN" class="sf-btn py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">● In Stock (<span id="cntIn">0</span>)</button>
@@ -151,6 +152,7 @@
     const STORAGE_KEY = 'vs_dealer_code';
     let activeDealer = null;
     let activeBrand = 'ALL';
+    let activeSize = 'ALL';
     let activeStockFilter = 'ALL';
     let visibleLimit = 30;
     let cart = {};
@@ -251,10 +253,72 @@
       }).join('');
     }
 
+    function brandUsesSizeFilter(brand) {
+      const value = String(brand || '').toUpperCase();
+      return value.includes('APOLLO') || value.includes('DRF');
+    }
+
+    function extractProductSizes(name) {
+      const value = String(name || '').toUpperCase();
+      const patterns = [
+        /\\b\\d{1,3}(?:\\.\\d+)?\\s*-\\s*\\d{1,3}(?:\\.\\d+)?\\s*\\/\\s*\\d{1,3}(?:\\.\\d+)?\\s*-\\s*\\d{1,3}(?:\\.\\d+)?\\b/g,
+        /\\b\\d{2,3}\\s*[-/]\\s*\\d{2,3}\\s*\\/\\s*\\d{2,3}\\s*[- ]?\\s*(?:ZR|R)?\\s*\\d{2}(?:\\.\\d+)?\\b/g,
+        /\\b\\d{2,3}\\s*\\/\\s*\\d{2,3}(?:\\s*\\/\\s*\\d{2,3})?\\s*(?:ZR|R)?\\s*-?\\s*\\d{2}(?:\\.\\d+)?\\b/g,
+        /\\b\\d{1,3}(?:\\.\\d+)?\\s*R\\s*-?\\s*\\d{1,2}(?:\\.\\d+)?\\b/g,
+        /\\b\\d{2,3}\\s*D\\s*\\d{2}\\b/g,
+        /\\b\\d{1,2}(?:\\.\\d+)?\\s*-\\s*\\d{1,2}(?:\\.\\d+)?\\b/g
+      ];
+      const found = new Set();
+      patterns.forEach(pattern => {
+        let match;
+        while ((match = pattern.exec(value)) !== null) {
+          const size = match[0].replace(/\\s+/g, '').replace(/ZR/gi, 'ZR').replace(/R(?=\\d)/g, 'R');
+          if (size.length >= 4) found.add(size);
+        }
+      });
+      return Array.from(found);
+    }
+
+    function populateSizeFilters() {
+      const wrap = document.getElementById('sizeFilters');
+      if (!wrap) return;
+      if (!brandUsesSizeFilter(activeBrand)) {
+        activeSize = 'ALL';
+        wrap.innerHTML = '';
+        wrap.classList.add('hidden');
+        return;
+      }
+      const sizes = Array.from(new Set(
+        catalog.filter(p => p.brand === activeBrand).flatMap(p => extractProductSizes(p.name))
+      )).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      if (!sizes.length) {
+        activeSize = 'ALL';
+        wrap.innerHTML = '';
+        wrap.classList.add('hidden');
+        return;
+      }
+      if (activeSize !== 'ALL' && !sizes.includes(activeSize)) activeSize = 'ALL';
+      wrap.innerHTML = ['ALL', ...sizes].map(size => {
+        const selected = size === activeSize;
+        const label = size === 'ALL' ? 'All Sizes' : size;
+        return `<button type="button" onclick="pickSize('${esc(size)}')" aria-pressed="${selected}" class="size-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold border transition ${selected ? 'is-selected' : ''}">${esc(label)}</button>`;
+      }).join('');
+      wrap.classList.remove('hidden');
+    }
+
+    window.pickSize = function(size) {
+      activeSize = size;
+      visibleLimit = 30;
+      populateSizeFilters();
+      renderList();
+    };
+
     window.pickBrand = function(b) {
       activeBrand = b;
+      activeSize = 'ALL';
       visibleLimit = 30;
       populateBrandChips();
+      populateSizeFilters();
       renderList();
     };
 
@@ -350,6 +414,7 @@
 
       const ranked = catalog
         .filter(p => activeBrand === 'ALL' || p.brand === activeBrand)
+        .filter(p => activeSize === 'ALL' || extractProductSizes(p.name).includes(activeSize))
         .map(p => ({ product: p, score: productSearchScore(p, q) }))
         .filter(item => !q || item.score >= 50)
         .sort((a, b) => b.score - a.score);

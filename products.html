@@ -383,7 +383,7 @@
 
         let rightSide = '';
         if (!activeDealer) {
-          rightSide = `<button type="button" onclick="openDealerSheet()" class="shrink-0 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-extrabold text-[11px] active:scale-95 transition">🔑 Rates</button>`;
+          rightSide = `<button type="button" onclick="openDealerSheet()" class="product-rate-btn shrink-0 px-3 py-2 rounded-md font-bold text-[11px] transition">Rates</button>`;
         } else {
           const eff = getPrice(p);
           const disc = getDiscountPct(p.brand);

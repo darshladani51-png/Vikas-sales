@@ -127,32 +127,37 @@ body.tyre-modal-open{overflow:hidden}
 }
 
 
-/* Dark-mode quick view: graphite panel with clear neutral contrast */
-@media(prefers-color-scheme:dark){
- .product-name-trigger{color:#F3F4F6}
- .product-name-text{color:#F3F4F6;text-decoration-color:#687382}
- .product-name-trigger:hover .product-name-text{color:#FFFFFF;text-decoration-color:#D1D5DB}
- .product-name-hint{background:#303844;border-color:#596474;color:#D1D5DB}
- .product-name-trigger:focus-visible,.tyre-modal button:focus-visible,.tyre-modal a:focus-visible{outline-color:rgba(209,213,219,.55)}
- .tyre-modal{background:rgba(5,8,13,.82)}
- .tyre-modal-card{background:#202630;color:#F3F4F6;border-color:#48515E;box-shadow:0 24px 70px rgba(0,0,0,.55)}
- .tyre-modal-title{color:#F9FAFB}
- .tyre-modal-brand,.tyre-modal-stock{background:#303844;border-color:#596474;color:#D1D5DB}
- .tyre-modal-stock.is-in-stock{background:#173526;border-color:#286344;color:#86EFAC}
- .tyre-modal-stock.is-out-of-stock{background:#3A2429;border-color:#70404A;color:#FDA4AF}
- .tyre-modal-close{background:#303844;border-color:#596474;color:#F3F4F6}
- .tyre-modal-rate{background:#303844;border-color:#48515E;color:#F3F4F6}
- .tyre-modal-img-wrap{background:#171B22;border-color:#48515E}
- .tyre-modal-spinner{border-color:#48515E;border-top-color:#E5E7EB}
- .tyre-modal-loading,.tyre-modal-fallback{color:#AEB6C2}
- .tyre-modal-fallback strong{color:#F3F4F6}
- .tyre-modal-zoom-btn{background:rgba(32,38,48,.96);border-color:#596474;color:#F3F4F6}
- .tyre-spec{background:#252C36;border-color:#3A4350}
- .tyre-spec span{color:#9AA5B4}
- .tyre-spec strong{color:#F3F4F6}
- .tyre-modal-description{color:#AEB6C2}
- .tyre-modal-footer{background:rgba(32,38,48,.97);border-top-color:#3A4350}
- .tyre-modal-copy{background:#303844;border-color:#596474;color:#F3F4F6}
- .tyre-modal-whatsapp{background:#16A34A;color:#fff}
- .tyre-lightbox{background:rgba(5,8,13,.98)}
-}
+
+
+/* Manual + automatic dark theme selectors */
+html.dark-mode .product-name-trigger{color:#F3F4F6}
+html.dark-mode .product-name-text{color:#F3F4F6;text-decoration-color:#687382}
+html.dark-mode .product-name-trigger:hover .product-name-text{color:#FFFFFF;text-decoration-color:#D1D5DB}
+html.dark-mode .product-name-hint{background:#303844;border-color:#596474;color:#D1D5DB}
+html.dark-mode .product-name-trigger:focus-visible,
+html.dark-mode .tyre-modal button:focus-visible,
+html.dark-mode .tyre-modal a:focus-visible{outline-color:rgba(209,213,219,.55)}
+html.dark-mode .tyre-modal{background:rgba(5,8,13,.82)}
+html.dark-mode .tyre-modal-card{background:#202630;color:#F3F4F6;border-color:#48515E;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+html.dark-mode .tyre-modal-title{color:#F9FAFB}
+html.dark-mode .tyre-modal-brand,
+html.dark-mode .tyre-modal-stock{background:#303844;border-color:#596474;color:#D1D5DB}
+html.dark-mode .tyre-modal-stock.is-in-stock{background:#173526;border-color:#286344;color:#86EFAC}
+html.dark-mode .tyre-modal-stock.is-out-of-stock{background:#3A2429;border-color:#70404A;color:#FDA4AF}
+html.dark-mode .tyre-modal-close{background:#303844;border-color:#596474;color:#F3F4F6}
+html.dark-mode .tyre-modal-rate{background:#303844;border-color:#48515E;color:#F3F4F6}
+html.dark-mode .tyre-modal-img-wrap{background:#171B22;border-color:#48515E}
+html.dark-mode .tyre-modal-spinner{border-color:#48515E;border-top-color:#E5E7EB}
+html.dark-mode .tyre-modal-loading,
+html.dark-mode .tyre-modal-fallback{color:#AEB6C2}
+html.dark-mode .tyre-modal-fallback strong{color:#F3F4F6}
+html.dark-mode .tyre-modal-zoom-btn{background:rgba(32,38,48,.96);border-color:#596474;color:#F3F4F6}
+html.dark-mode .tyre-spec{background:#252C36;border-color:#3A4350}
+html.dark-mode .tyre-spec span{color:#9AA5B4}
+html.dark-mode .tyre-spec strong{color:#F3F4F6}
+html.dark-mode .tyre-modal-description{color:#AEB6C2}
+html.dark-mode .tyre-modal-footer{background:rgba(32,38,48,.97);border-top-color:#3A4350}
+html.dark-mode .tyre-modal-copy{background:#303844;border-color:#596474;color:#F3F4F6}
+html.dark-mode .tyre-modal-whatsapp{background:#16A34A;color:#fff}
+html.dark-mode .tyre-lightbox{background:rgba(5,8,13,.98)}
+

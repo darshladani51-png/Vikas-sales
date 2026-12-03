@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vikas-sales-v19-orange-featured-products';
+const CACHE_NAME = 'vikas-sales-v20-brand-refresh-orange-featured-products';
 const SHELL_ASSETS = [
   '/',
   '/index.html',

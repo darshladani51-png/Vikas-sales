@@ -285,3 +285,52 @@ img,svg,video,canvas{max-width:100%}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+
+/* =========================================================
+   SWISS GRID REFINEMENT — SOFT INDUSTRIAL GREYS
+   A little more surface contrast; no bright accent colours.
+   ========================================================= */
+:root{
+  --vs-surface:#F4F5F7;
+  --vs-surface-alt:#F7F8FA;
+  --vs-line:#E1E5EA;
+  --vs-line-strong:#D1D5DB;
+  --vs-ink:#111827;
+  --vs-muted:#596273;
+}
+body{background:#FFFFFF;color:var(--vs-ink)}
+.topline{background:#F7F8FA}
+.site-header{background:#FFFFFF}
+.hero{background:linear-gradient(112deg,#FFFFFF 0%,#F7F8FA 58%,#F1F3F5 100%)}
+.hero:after{border-color:rgba(17,24,39,.09);box-shadow:0 0 0 35px rgba(17,24,39,.035),0 0 0 80px rgba(17,24,39,.018)}
+.trustbar{background:#F1F3F5;border-top:1px solid #E1E5EA;border-bottom:1px solid #E1E5EA}
+.section.soft,.page-hero{background:#F4F5F7}
+.brand-card,.info-card,.contact-panel{background:#FFFFFF;border-color:#E1E5EA}
+.brand-card:hover,.info-card:hover{background:#F9FAFB;border-color:#D1D5DB}
+.about-visual{background:#202938}
+.cta-band{background:#F1F3F5;border-color:#E1E5EA}
+.featured-card{background:#FFFFFF;border-color:#E1E5EA}
+.featured-image{background:#F1F3F5}
+.featured-card:hover{background:#F7F8FA;border-color:#D1D5DB}
+.contact-panel{background:#F7F8FA}
+.topline .container{min-height:36px}
+#productCatalog{background:#F7F8FA!important}
+#productCatalog>div:first-child{background:#FFFFFF;border:1px solid #E1E5EA;border-radius:7px;padding:18px}
+#productList{gap:10px!important}
+#productList>div{background:#FFFFFF!important;border-color:#E1E5EA!important}
+#productList>div:hover{background:#F4F5F7!important;border-color:#D1D5DB!important}
+#brandChips button{background:#F1F3F5!important;border:1px solid #E1E5EA!important;color:#374151!important}
+#brandChips button[aria-pressed="true"],#brandChips button.active{background:#111827!important;border-color:#111827!important;color:#FFFFFF!important}
+#searchInput{background:#F1F3F5!important;border-color:#D9DEE5!important}
+#productCatalog .grid.grid-cols-3{background:#E9EDF1!important}
+#productCatalog .sf-btn{background:transparent!important;color:#4B5563!important}
+#productCatalog .sf-btn[class*="bg-white"],#productCatalog .sf-btn[aria-pressed="true"]{
+ background:#FFFFFF!important;border-color:#D1D5DB!important;color:#111827!important
+}
+#dealerSheet>div,#cartSheet>div{background:#FFFFFF}
+#dealerSheet .bg-slate-50,#cartSheet .bg-slate-50{background:#F1F3F5!important}
+#floatingCartBar>div>div{background:#202938!important}
+#moreBtn{background:#FFFFFF!important}
+.catalog-status{background:#F7F8FA}
+.catalog-status #updatedPill{background:#E9EDF1;color:#4B5563;border-color:#D9DEE5}

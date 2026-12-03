@@ -408,3 +408,31 @@ body{background:#FFFFFF;color:var(--vs-ink)}
 #sizeFilterMenu .size-filter-option:hover{background:#F3F4F6}
 #sizeFilterMenu .size-filter-option.is-selected{background:#111827;color:#FFFFFF}
 #sizeFilterMenu .size-filter-option[aria-pressed="true"]{font-weight:800}
+
+
+/* Stock status tabs: consistent vertical and horizontal alignment */
+#productCatalog .grid.grid-cols-3{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:4px!important;
+  width:100%;
+}
+#productCatalog .sf-btn{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:4px!important;
+  min-width:0!important;
+  min-height:38px;
+  padding:8px 5px!important;
+  margin:0!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+  font-size:clamp(9px,2.7vw,12px)!important;
+  font-weight:700!important;
+}
+#productCatalog .sf-btn span{display:inline-block;line-height:1!important;font-variant-numeric:tabular-nums}
+#productCatalog .sf-btn:focus-visible{outline:2px solid #6B7280!important;outline-offset:1px}
+@media(min-width:681px){#productCatalog .sf-btn{font-size:12px!important;min-height:40px}}

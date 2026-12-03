@@ -334,3 +334,15 @@ body{background:#FFFFFF;color:var(--vs-ink)}
 #moreBtn{background:#FFFFFF!important}
 .catalog-status{background:#F7F8FA}
 .catalog-status #updatedPill{background:#E9EDF1;color:#4B5563;border-color:#D9DEE5}
+
+/* Dealer rate action: formal monochrome, no emoji or tinted fill */
+#productList .product-rate-btn,
+.product-rate-btn{
+ background:#111827!important;color:#FFFFFF!important;border:1px solid #111827!important;
+ border-radius:5px!important;padding:9px 13px!important;font-size:11px!important;font-weight:700!important;
+ box-shadow:none!important;letter-spacing:.01em
+}
+#productList .product-rate-btn:hover,.product-rate-btn:hover{
+ background:#1F2937!important;border-color:#1F2937!important;color:#FFFFFF!important
+}
+#productList .product-rate-btn:focus-visible{outline:2px solid #6B7280;outline-offset:2px}

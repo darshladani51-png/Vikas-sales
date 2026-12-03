@@ -1,7 +1,13 @@
-const CACHE_NAME = 'vikas-sales-v16-products-shortcut';
+const CACHE_NAME = 'vikas-sales-v17-corporate-pages';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
+  '/about.html',
+  '/brands.html',
+  '/contact.html',
+  '/products.html',
+  '/corporate.css',
+  '/corporate.js',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',

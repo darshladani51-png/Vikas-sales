@@ -93,7 +93,7 @@
 
     <!-- Product List -->
     <main id="productCatalog" class="flex-1 px-3.5 py-3 space-y-2.5 scroll-mt-40">
-      <div class="px-1 pb-1"><p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-sky-700">Live product catalogue</p><h2 class="text-lg font-extrabold text-slate-900 mt-1">Find the right tyre or tube</h2><p class="text-xs text-slate-500 mt-1">Search by product name, size, brand or SKU. Enter your dealer code to see your applicable rates.</p></div>
+      
       <div id="productList" class="space-y-2.5"></div>
       <div id="moreWrap" class="pt-2 pb-4 text-center hidden">
         <button id="moreBtn" type="button" class="w-full py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 active:scale-[0.99] font-extrabold text-xs text-sky-700 shadow-sm transition">Load More Sizes</button>
@@ -247,7 +247,7 @@
       wrap.innerHTML = brands.map(b => {
         const act = b === activeBrand;
         const label = b === 'ALL' ? 'All Brands' : b;
-        return `<button type="button" onclick="pickBrand('${esc(b)}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition ${act ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${esc(label)}</button>`;
+        return `<button type="button" onclick="pickBrand('${esc(b)}')" aria-pressed="${act}" class="brand-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition ${act ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${esc(label)}</button>`;
       }).join('');
     }
 

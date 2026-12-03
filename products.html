@@ -84,6 +84,13 @@
       </div>
       <p id="searchHelp" class="text-[10px] text-slate-500 px-1" aria-live="polite">Type normally or tap 🎙️ to speak. We’ll also find close spellings.</p>
       <div id="brandChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      <div class="relative" id="sizeFilterWrap">
+        <button id="sizeFilterToggle" type="button" aria-expanded="false" aria-controls="sizeFilterMenu" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 bg-white border border-slate-300 rounded-md text-left text-xs font-bold text-slate-800">
+          <span><span class="text-slate-500 font-semibold">Popular sizes</span><span id="sizeFilterCurrent" class="ml-2">All sizes</span></span>
+          <span id="sizeFilterChevron" aria-hidden="true">⌄</span>
+        </button>
+        <div id="sizeFilterMenu" class="hidden absolute left-0 right-0 top-full mt-1 z-40 max-h-64 overflow-y-auto bg-white border border-slate-300 rounded-md shadow-lg p-1" role="group" aria-label="Filter by tyre size"></div>
+      </div>
       <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
         <button data-sf="ALL" class="sf-btn py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition">All (<span id="cntAll">0</span>)</button>
         <button data-sf="IN" class="sf-btn py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">● In Stock (<span id="cntIn">0</span>)</button>
@@ -151,6 +158,7 @@
     const STORAGE_KEY = 'vs_dealer_code';
     let activeDealer = null;
     let activeBrand = 'ALL';
+    let activeSizeFilter = 'ALL';
     let activeStockFilter = 'ALL';
     let visibleLimit = 30;
     let cart = {};
@@ -216,6 +224,7 @@
           lastUpdatedLabel = dt.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
         }
         populateBrandChips();
+        populateSizeFilters();
         renderAll();
       } catch (e) {
         console.error(e);
@@ -255,6 +264,45 @@
       activeBrand = b;
       visibleLimit = 30;
       populateBrandChips();
+      renderList();
+    };
+
+    const POPULAR_TYRE_SIZES = ['90/100-10','2.50-10','90/90-12','100/90-12','3.00-10','2.75-18','3.00-18','90/90-18','100/90-17','2.75-17'];
+
+    function sizeDigits(value) { return String(value || '').replace(/\\D/g, ''); }
+
+    function extractTyreSizes(product) {
+      const text = [product.name, product.segment, product.sku].join(' ');
+      const pattern = /\\b\\d{2,3}\\s*\\/\\s*\\d{2,3}\\s*[- ]\\s*\\d{2,3}\\b|\\b\\d{1,2}\\.\\d{1,2}\\s*[- ]\\s*\\d{2,3}\\b/g;
+      return [...text.matchAll(pattern)].map(match => match[0].replace(/\\s+/g, '').replace(/-(?=\\d)/, '-'));
+    }
+
+    function populateSizeFilters() {
+      const available = new Map();
+      catalog.forEach(product => extractTyreSizes(product).forEach(size => {
+        const key = sizeDigits(size);
+        if (key && !available.has(key)) available.set(key, size);
+      }));
+      const popular = POPULAR_TYRE_SIZES.filter(size => available.has(sizeDigits(size)));
+      const remaining = [...available.entries()]
+        .filter(([key]) => !popular.some(size => sizeDigits(size) === key))
+        .map(([, size]) => size).sort((a,b) => a.localeCompare(b, undefined, {numeric:true}));
+      const options = ['ALL', ...popular, ...remaining];
+      const menu = document.getElementById('sizeFilterMenu');
+      menu.innerHTML = options.map(size => {
+        const selected = size === activeSizeFilter;
+        const label = size === 'ALL' ? 'All sizes' : size;
+        return `<button type="button" data-size-filter="${esc(size)}" aria-pressed="${selected}" class="size-filter-option ${selected ? 'is-selected' : ''}">${esc(label)}</button>`;
+      }).join('');
+      document.getElementById('sizeFilterCurrent').textContent = activeSizeFilter === 'ALL' ? 'All sizes' : activeSizeFilter;
+    }
+
+    window.pickSize = function(size) {
+      activeSizeFilter = size;
+      visibleLimit = 30;
+      document.getElementById('sizeFilterMenu').classList.add('hidden');
+      document.getElementById('sizeFilterToggle').setAttribute('aria-expanded', 'false');
+      populateSizeFilters();
       renderList();
     };
 
@@ -361,6 +409,7 @@
       document.getElementById('cntOut').textContent = byBrand.length - inCnt;
 
       let list = byBrand.filter(p => {
+        if (activeSizeFilter !== 'ALL' && !extractTyreSizes(p).some(size => sizeDigits(size) === sizeDigits(activeSizeFilter))) return false;
         if (activeStockFilter === 'IN') return p.stock_qty > 0;
         if (activeStockFilter === 'OUT') return p.stock_qty <= 0;
         return true;
@@ -459,6 +508,24 @@
     const cartSheet = document.getElementById('cartSheet');
     function openCartSheet() { cartSheet.classList.remove('hidden'); cartSheet.classList.add('flex'); }
     function closeCartSheet() { cartSheet.classList.add('hidden'); cartSheet.classList.remove('flex'); }
+
+    document.getElementById('sizeFilterToggle').addEventListener('click', () => {
+      const menu = document.getElementById('sizeFilterMenu');
+      const opening = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !opening);
+      document.getElementById('sizeFilterToggle').setAttribute('aria-expanded', String(opening));
+    });
+    document.getElementById('sizeFilterMenu').addEventListener('click', event => {
+      const option = event.target.closest('[data-size-filter]');
+      if (option) window.pickSize(option.dataset.sizeFilter);
+    });
+    document.addEventListener('click', event => {
+      const wrap = document.getElementById('sizeFilterWrap');
+      if (wrap && !wrap.contains(event.target)) {
+        document.getElementById('sizeFilterMenu').classList.add('hidden');
+        document.getElementById('sizeFilterToggle').setAttribute('aria-expanded', 'false');
+      }
+    });
 
     document.getElementById('dealerBtn').addEventListener('click', openDealerSheet);
     document.getElementById('closeDealerSheetBtn').addEventListener('click', closeDealerSheet);

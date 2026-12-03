@@ -9,6 +9,7 @@ const SHELL_ASSETS = [
   '/corporate.css',
   '/corporate.js',
   '/manifest.json',
+  '/favicon.svg',
   '/icon-192.png',
   '/icon-512.png',
   '/product-images.css',

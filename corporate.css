@@ -481,3 +481,20 @@ body{background:#FFFFFF;color:var(--vs-ink)}
     font-size:11px!important;
   }
 }
+
+
+/* Muted stock-status colours: calm green for available, soft red for unavailable */
+#productList .bg-emerald-50{
+  background:#EAF1EB!important;
+  color:#496B50!important;
+  border-color:#D5E2D7!important;
+}
+#productList .text-emerald-700{color:#496B50!important}
+#productList .border-emerald-200\/70{border-color:#D5E2D7!important}
+#productList .bg-rose-50{
+  background:#F4EAEA!important;
+  color:#8A5555!important;
+  border-color:#E8D5D5!important;
+}
+#productList .text-rose-700{color:#8A5555!important}
+#productList .border-rose-200\/70{border-color:#E8D5D5!important}

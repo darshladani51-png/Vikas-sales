@@ -528,3 +528,10 @@ html.dark-mode .bg-slate-50,html.dark-mode .bg-slate-100,html.dark-mode .bg-gray
 html.dark-mode .theme-toggle{background:#303844;border-color:#596474;color:#F3F4F6}
 html.dark-mode .theme-toggle:hover{background:#3A4350}
 @media(max-width:680px){.theme-toggle{width:34px;height:34px;margin-left:4px;font-size:16px}}
+
+
+/* Clear brand-filter selection */
+#brandChips .brand-chip{border:1px solid #AEB6C2!important;outline:1px solid transparent;outline-offset:1px}
+#brandChips .brand-chip[aria-pressed="true"]{border:2px solid #111827!important;outline:1px solid #111827;outline-offset:1px;background:#202938!important;color:#FFFFFF!important}
+html.dark-mode #brandChips .brand-chip{border:1px solid #687382!important;background:#303844!important;color:#E5E7EB!important}
+html.dark-mode #brandChips .brand-chip[aria-pressed="true"]{border:2px solid #F3F4F6!important;outline:1px solid #F3F4F6;background:#E5E7EB!important;color:#171B22!important}

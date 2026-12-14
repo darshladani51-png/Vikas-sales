@@ -670,3 +670,16 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
  #productList>div{padding:14px!important}
  #productList .product-name-text{font-size:15px!important}
 }
+
+
+/* Homepage trade-app hierarchy: featured brands first, quick filters below */
+.hero-grid>div:first-child{padding:28px;border:1px solid #E5E7EB;border-radius:18px;background:#fff;box-shadow:0 4px 16px rgba(17,24,39,.04)}
+.brand-card-featured{border:1px solid #D1D5DB;background:#fff}
+.brand-card-featured:first-child{color:#4C1D95}
+.brand-card-featured:nth-child(2){color:#B91C1C}
+.brand-card:not(.brand-card-featured){min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border-radius:999px;background:#F9FAFB;font-size:14px}
+.brand-card:not(.brand-card-featured) span{display:inline;margin:0;font-size:10px;letter-spacing:.04em}
+@media(max-width:680px){
+ .hero-grid>div:first-child{padding:20px;border-radius:14px}
+ .brand-card:not(.brand-card-featured){min-height:42px;font-size:12px;padding:9px 10px}
+}

@@ -574,7 +574,7 @@ const WHATSAPP_NUMBER = '919510734896';
       if (home) home.classList.toggle('hidden', tab !== 'home');
       if (catalogView) catalogView.classList.toggle('hidden', tab !== 'catalog');
       document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      if (tab === 'catalog') { setTimeout(() => document.getElementById('searchInput')?.focus({preventScroll:true}), 80); renderList(); }
+      if (tab === 'catalog') { renderList(); }
       window.scrollTo({top:0,behavior:'smooth'});
     };
     window.openCatalogWithBrand = function(brand) {

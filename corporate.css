@@ -498,3 +498,48 @@ body{background:#FFFFFF;color:var(--vs-ink)}
 }
 #productList .text-rose-700{color:#8A5555!important}
 #productList .border-rose-200\/70{border-color:#E8D5D5!important}
+
+
+/* Subtle colour refinement — calm blue-grey surfaces with muted stock accents */
+:root{
+  --vs-accent:#526B84;
+  --vs-accent-soft:#EDF2F6;
+  --vs-accent-line:#D9E2EA;
+  --vs-surface-tint:#F7F9FB;
+}
+.eyebrow,.hero h1 span,.trust-icon,.checklist span:before,.info-card .num,.map-link{color:var(--vs-accent)!important}
+.eyebrow:before{background:var(--vs-accent)!important}
+.art-tag{border-left-color:var(--vs-accent)!important}
+.navlinks a:hover,.navlinks a.active,.active-page{color:var(--vs-accent)!important}
+.nav-cta,.btn,.catalog-dealer,.catalog-install,
+#voiceSearchBtn,#dealerSheet #unlockBtn{
+  background:var(--vs-accent)!important;border-color:var(--vs-accent)!important;
+}
+.nav-cta:hover,.btn:hover,.catalog-dealer:hover,
+#voiceSearchBtn:hover,#dealerSheet #unlockBtn:hover{
+  background:#40576D!important;border-color:#40576D!important;
+}
+.hero{background:linear-gradient(112deg,#FFFFFF 0%,#F8FAFC 62%,#EFF3F7 100%)!important}
+.hero:after{border-color:rgba(82,107,132,.10)!important;box-shadow:0 0 0 35px rgba(82,107,132,.025),0 0 0 80px rgba(82,107,132,.015)!important}
+.section.soft,.page-hero,.trustbar,.cta-band{background:#F5F7F9!important}
+.trustbar{color:#253447!important;border-color:#E2E8EE!important}
+.trust-item{border-color:#E2E8EE!important}
+.about-visual{background:#26384A!important}
+.about-visual:after{color:#DCE6EF!important}
+.brand-card:hover,.info-card:hover,.featured-card:hover{background:#F8FAFC!important;border-color:#D6E0E8!important}
+.featured-brand{background:#EDF2F6!important;color:#526B84!important;border-color:#D9E2EA!important}
+.featured-link{color:#526B84!important}
+.catalog-status #updatedPill{background:#EDF2F6!important;color:#526B84!important;border-color:#D9E2EA!important}
+#productCatalog{background:#F8FAFC!important}
+#productCatalog>div:first-child{border-color:#E1E7ED!important;background:#FFFFFF!important}
+#searchInput{background:#F5F7F9!important;border-color:#DCE3EA!important}
+#searchInput:focus{border-color:#9AABBB!important;box-shadow:0 0 0 2px rgba(82,107,132,.12)!important}
+#brandChips .brand-chip[aria-pressed="true"]{background:#526B84!important;border-color:#526B84!important;outline-color:#526B84!important}
+#productCatalog .sf-btn[aria-pressed="true"]{border-color:#AAB8C5!important;background:#FFFFFF!important;color:#34495E!important}
+#productList>div{border-color:#E2E8EE!important}
+#productList>div:hover{background:#F8FAFC!important;border-color:#D1DCE5!important}
+#productList .product-name-hint{color:#718399!important}
+#productList .stock-piece-count{
+  display:inline-flex;align-items:center;margin-left:3px;padding-left:6px;
+  border-left:1px solid currentColor;font-weight:800;font-variant-numeric:tabular-nums;
+}

@@ -98,10 +98,10 @@ const WHATSAPP_NUMBER = '919510734896';
           if (r.updated_at && (!latestTs || r.updated_at > latestTs)) latestTs = r.updated_at;
           return {
             sku: r.sku || r.id,
-            brand: r.brand || 'Other',
-            category: catMap[r.category_id] || 'Other',
+            brand: catMap[r.category_id] || r.brand || 'Other',
+            category: /tube|flap/i.test(r.name || '') ? 'Tubes' : 'Tyres',
             name: r.name,
-            segment: '',
+            segment: r.brand || '',
             price: Number(r.price || 0),
             stock_qty: Number(r.stock_qty ?? 0),
             image_url: r.image_url || '',
@@ -569,7 +569,7 @@ const WHATSAPP_NUMBER = '919510734896';
       window.scrollTo({top:0,behavior:'smooth'});
     };
     window.openCatalogWithBrand = function(brand) {
-      activeBrand = catalog.some(p => p.brand.toLowerCase() === brand.toLowerCase()) ? catalog.find(p => p.brand.toLowerCase() === brand.toLowerCase()).brand : 'ALL';
+      activeBrand = catalog.some(p => p.brand.toLowerCase().includes(brand.toLowerCase())) ? catalog.find(p => p.brand.toLowerCase().includes(brand.toLowerCase())).brand : 'ALL';
       populateBrandChips(); switchTab('catalog'); renderList();
     };
     document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));

@@ -112,7 +112,7 @@
     if(!p)return;currentProduct=p;activeImageToken++;const token=activeImageToken;previousFocus=trigger||document.activeElement;
     const brand=brandOf(p),name=titleOf(p),inStock=Number(p.stock_qty||0)>0;
     $('.tyre-modal-brand').textContent=brand.toUpperCase();
-    $('.tyre-modal-stock').textContent=inStock?'IN STOCK':'OUT OF STOCK';
+    $('.tyre-modal-stock').textContent=inStock?'IN STOCK · '+Number(p.stock_qty||0)+' '+(Number(p.stock_qty)===1?'PC':'PCS'):'OUT OF STOCK';
     $('.tyre-modal-stock').classList.toggle('is-in-stock',inStock);$('.tyre-modal-stock').classList.toggle('is-out-of-stock',!inStock);
     $('.tyre-modal-title').textContent=name;
     const price=clean(p.wholesale_rate||p.dealer_price||p.dealerPrice);

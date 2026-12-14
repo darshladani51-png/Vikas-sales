@@ -32,7 +32,7 @@
 </section>
 <section id="view-catalog" class="hidden">
 <main class="wrap catalog-view">
-<div class="catalog-head"><div class="search-row"><div class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="Search size, model, brand or SKU…"><button id="clearSearchBtn" class="clear-search hidden" type="button">×</button></div><button id="voiceSearchBtn" class="voice" type="button" title="Voice search">🎙</button></div><div class="category-row"><button class="filter-btn is-active" data-category="ALL">All Products</button><button class="filter-btn" data-category="Tyres">Tyres</button><button class="filter-btn" data-category="Tubes">Tubes</button></div><div id="brandChips" class="brand-chips"></div><div class="stock-row"><button class="sf-btn" data-sf="ALL" aria-pressed="true">All (<span id="cntAll">0</span>)</button><button class="sf-btn" data-sf="IN" aria-pressed="false">In Stock (<span id="cntIn">0</span>)</button><button class="sf-btn" data-sf="OUT" aria-pressed="false">Out (<span id="cntOut">0</span>)</button></div></div>
+<div class="catalog-head"><div class="search-row"><div class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="Search size, model, brand or SKU…"><button id="clearSearchBtn" class="clear-search hidden" type="button">×</button></div><button id="voiceSearchBtn" class="voice" type="button" title="Voice search">🎙</button></div><span id="searchHelp" class="hidden" aria-live="polite"></span><div class="category-row"><button class="filter-btn is-active" data-category="ALL">All Products</button><button class="filter-btn" data-category="Tyres">Tyres</button><button class="filter-btn" data-category="Tubes">Tubes</button></div><div id="brandChips" class="brand-chips"></div><div class="stock-row"><button class="sf-btn" data-sf="ALL" aria-pressed="true">All (<span id="cntAll">0</span>)</button><button class="sf-btn" data-sf="IN" aria-pressed="false">In Stock (<span id="cntIn">0</span>)</button><button class="sf-btn" data-sf="OUT" aria-pressed="false">Out (<span id="cntOut">0</span>)</button></div></div>
 <div class="catalog-status"><span id="catalogCount">Loading products…</span><span id="updatedPill">Live</span></div><div id="dealerStrip" class="app-card" style="padding:12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px"><span><b id="dealerStripTitle">Today's Live Stock Status</b><br><span id="dealerStripSub">Tap Dealer Code to unlock rates</span></span><button class="outline-small" onclick="openDealerSheet()">Dealer Access</button></div>
 <div id="productList" class="product-list"><div class="app-card" style="padding:24px;text-align:center">Loading live catalogue…</div></div><div id="moreWrap" class="hidden" style="text-align:center;padding:16px"><button id="moreBtn" class="btn secondary" style="width:100%">Load More Products</button></div>
 </main></section>
@@ -549,7 +549,7 @@ const WHATSAPP_NUMBER = '919510734896';
     loadData();
   </script>
   <script src="/corporate.js" defer></script>
-  <script src="/product-images.js" defer>
+  <script>
     function renderFeaturedProducts() {
       const host = document.getElementById('featuredProductGrid');
       if (!host) return;

@@ -430,7 +430,7 @@
       container.innerHTML = shown.map(p => {
         const inS = p.stock_qty > 0;
         const stockBadge = inS
-          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-extrabold border border-emerald-200/70">● IN STOCK</span>`
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-extrabold border border-emerald-200/70">● IN STOCK <span class="stock-piece-count">${p.stock_qty} ${Number(p.stock_qty) === 1 ? 'pc' : 'pcs'}</span></span>`
           : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 text-[11px] font-extrabold border border-rose-200/70">● OUT OF STOCK</span>`;
 
         let rightSide = '';

@@ -223,6 +223,16 @@
           const dt = new Date(latestTs);
           lastUpdatedLabel = dt.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
         }
+        // Optional homepage brand deep-link: select the matching live catalogue brand.
+        const requestedBrand = new URLSearchParams(window.location.search).get('brand');
+        if (requestedBrand) {
+          const requestedKey = requestedBrand.toLowerCase().replace(/[^a-z0-9]/g, '');
+          const matchedProduct = catalog.find(item => {
+            const brandKey = String(item.brand || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+            return brandKey === requestedKey || brandKey.includes(requestedKey) || requestedKey.includes(brandKey);
+          });
+          if (matchedProduct) activeBrand = matchedProduct.brand;
+        }
         populateBrandChips();
         populateSizeFilters();
         renderAll();

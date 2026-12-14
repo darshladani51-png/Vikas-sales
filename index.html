@@ -328,6 +328,8 @@ const WHATSAPP_NUMBER = '919510734896';
       const sub = list.reduce((s, i) => s + i.price * i.qty, 0);
       const gst = Math.round(sub * 0.18);
       const grand = sub + gst;
+      const cartBadge = document.getElementById('top-cart-badge');
+      if (cartBadge) { cartBadge.textContent = count; cartBadge.classList.toggle('hidden', count === 0); }
       document.getElementById('floatingCartBar').classList.toggle('hidden', count === 0);
       document.getElementById('barCount').textContent = count;
       document.getElementById('barTotal').textContent = fmtINR(grand);
@@ -511,6 +513,7 @@ const WHATSAPP_NUMBER = '919510734896';
         activeStockFilter = btn.getAttribute('data-sf');
         document.querySelectorAll('.sf-btn').forEach(b => {
           const act = b.getAttribute('data-sf') === activeStockFilter;
+          b.setAttribute('aria-pressed', String(act));
           b.className = act ? 'sf-btn py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition' : 'sf-btn py-1.5 rounded-lg text-xs font-bold text-slate-600 transition';
         });
         visibleLimit = 30; renderList();

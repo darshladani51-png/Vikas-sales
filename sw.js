@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vikas-sales-v21-navy-red-brand';
+const CACHE_NAME = 'vikas-sales-v22-clean-trade-app';
 const SHELL_ASSETS = [
   '/',
   '/index.html',

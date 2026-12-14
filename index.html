@@ -583,4 +583,8 @@ document.getElementById('openCartSheetBtn')?.addEventListener('click',()=>{docum
 document.getElementById('cartSheet')?.addEventListener('click',e=>{if(e.target.id==='cartSheet')document.getElementById('cartSheet').classList.add('hidden');});
 document.getElementById('dealerSheet')?.addEventListener('click',e=>{if(e.target.id==='dealerSheet')document.getElementById('dealerSheet').classList.add('hidden');});
 </script>
+<script>
+if(location.hash==='#catalog'||location.hash==='#productCatalog'){window.switchTab('catalog');}
+window.addEventListener('hashchange',()=>{if(location.hash==='#catalog'||location.hash==='#productCatalog')window.switchTab('catalog');});
+</script>
 </body></html>

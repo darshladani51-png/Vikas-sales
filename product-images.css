@@ -129,3 +129,27 @@ body.tyre-modal-open{overflow:hidden}
 
 
 
+
+
+/* CLEAN TRADE APP — existing photo modal, restyled only */
+.product-name-trigger{color:#111827}
+.product-name-text{font-family:Inter,system-ui,sans-serif;font-weight:800;text-decoration:none!important}
+.product-name-trigger:hover .product-name-text{color:#1E3A8A}
+.product-name-hint{border:1px solid #D1D5DB!important;border-radius:7px!important;background:#F9FAFB!important;color:#1E3A8A!important}
+.product-name-trigger:focus-visible,.tyre-modal button:focus-visible,.tyre-modal a:focus-visible{outline:3px solid rgba(37,99,235,.22);outline-offset:2px}
+.tyre-modal{background:rgba(17,24,39,.62);backdrop-filter:blur(5px)}
+.tyre-modal-card{width:min(100%,520px);border:1px solid #E5E7EB;border-radius:16px;background:#fff;color:#111827;box-shadow:0 24px 64px rgba(17,24,39,.24)}
+.tyre-modal-title{color:#111827}
+.tyre-modal-brand{border-color:#BFDBFE;background:#EFF6FF;color:#1E3A8A}
+.tyre-modal-stock.is-in-stock{border-color:#A7F3D0;background:#ECFDF5;color:#047857}
+.tyre-modal-stock.is-out-of-stock{border-color:#FECDD3;background:#FFF1F2;color:#BE123C}
+.tyre-modal-close{border-radius:9px;background:#F9FAFB;color:#111827}
+.tyre-modal-rate{border-color:#E5E7EB;border-radius:9px;background:#F3F4F6;color:#111827}
+.tyre-modal-img-wrap{border-color:#E5E7EB;border-radius:12px;background:#F8FAFC}
+.tyre-modal-zoom-btn{border-color:#D1D5DB;border-radius:9px;background:#fff;color:#1E3A8A}
+.tyre-modal-spec{border-color:#E5E7EB;border-radius:9px}
+.tyre-modal-footer{border-top-color:#E5E7EB;background:rgba(255,255,255,.97)}
+.tyre-modal-whatsapp{border-radius:9px;background:#15803D}
+.tyre-modal-copy{border-color:#D1D5DB;border-radius:9px;color:#111827}
+.tyre-lightbox{background:rgba(17,24,39,.97)}
+.tyre-lightbox-close,.tyre-lightbox-controls button{border-radius:10px}

@@ -585,6 +585,13 @@
     document.getElementById('quickWaBtn').addEventListener('click', sendWhatsAppOrder);
     document.getElementById('sheetWaBtn').addEventListener('click', sendWhatsAppOrder);
     const searchInput = document.getElementById('searchInput');
+    // Prevent mobile browsers restoring focus to the catalogue search after navigation.
+    // Search remains available normally when the visitor taps the field.
+    function cataloguePageShowKeyboardGuard() {
+      if (document.activeElement === searchInput) searchInput.blur();
+    }
+    cataloguePageShowKeyboardGuard();
+    window.addEventListener('pageshow', cataloguePageShowKeyboardGuard);
     const searchHelp = document.getElementById('searchHelp');
     const voiceSearchBtn = document.getElementById('voiceSearchBtn');
     searchInput.addEventListener('input', () => { visibleLimit = 30; renderList(); });

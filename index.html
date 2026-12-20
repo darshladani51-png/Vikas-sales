@@ -33,7 +33,7 @@
 <section id="view-catalog" class="hidden">
 <main class="wrap catalog-view">
 <div class="catalog-head"><div class="search-row"><div class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="Enter tyre size or product details…"><button id="clearSearchBtn" class="clear-search hidden" type="button">×</button></div><button id="voiceSearchBtn" class="voice" type="button" title="Voice search">🎙</button></div></div>
-<div class="catalog-layout"><aside class="catalog-filters" id="catalogFilters"><div class="filters-heading"><strong>FILTERS</strong><button type="button" id="clearFacetFilters">Clear all</button></div><section class="filter-group"><h3>PRODUCT TYPE</h3><div class="filter-options"><label><input type="checkbox" data-category-check="Tyres"> Tyres</label><label><input type="checkbox" data-category-check="Tubes"> Tubes</label></div></section><div id="facetGroups"></div></aside>
+<div class="catalog-layout"><aside class="catalog-filters" id="catalogFilters"><div class="filters-heading"><strong>FILTERS</strong><div class="filter-heading-actions"><button type="button" id="toggleCatalogFilters" aria-expanded="false">Show filters +</button><button type="button" id="clearFacetFilters">Clear all</button></div></div><section class="filter-group"><h3>PRODUCT TYPE</h3><div class="filter-options"><label><input type="checkbox" data-category-check="Tyres"> Tyres</label><label><input type="checkbox" data-category-check="Tubes"> Tubes</label></div></section><div id="facetGroups"></div></aside>
 <div class="catalog-results"><div class="catalog-toolbar"><div class="catalog-toolbar-left"><span id="catalogCount">Loading products…</span><div id="brandChips" class="brand-chips"></div></div><div class="catalog-toolbar-right"><label class="sort-label">Sort by <select id="catalogSort"><option value="relevance">Relevance</option><option value="name-asc">Name (ascending)</option><option value="name-desc">Name (descending)</option><option value="price-asc">Price (lowest first)</option><option value="price-desc">Price (highest first)</option></select></label><div class="view-toggle" role="group" aria-label="Catalogue view"><button type="button" class="is-active" data-view="grid" aria-label="Grid view" aria-pressed="true">▦</button><button type="button" data-view="list" aria-label="List view" aria-pressed="false">☰</button></div></div></div>
 <div class="catalog-stockline"><button class="sf-btn" data-sf="ALL" aria-pressed="true">All (<span id="cntAll">0</span>)</button><button class="sf-btn" data-sf="IN" aria-pressed="false">In Stock (<span id="cntIn">0</span>)</button><button class="sf-btn" data-sf="OUT" aria-pressed="false">Out of Stock (<span id="cntOut">0</span>)</button></div>
 <div id="dealerStrip" class="app-card dealer-strip"><span><b id="dealerStripTitle">Today's Live Stock Status</b><br><span id="dealerStripSub">Tap Dealer Code to unlock rates</span><br><small>Last stock update: <span id="updatedPill">Live</span></small></span><button class="outline-small" onclick="openDealerSheet()">Dealer Access</button></div>
@@ -347,10 +347,10 @@ const WHATSAPP_NUMBER = '919510734896';
         return `<article class="product-card ${inS ? '' : 'is-out'}">
           <div class="product-main">
             <div class="flex flex-wrap items-center gap-1.5"><span class="text-[10px] font-extrabold uppercase tracking-wide text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded">${esc(p.brand)}</span>${stockBadge}</div>
-            <button type="button" class="product-name-trigger" data-view-sku="${esc(p.sku)}" aria-label="View photo of ${esc(p.name)}">
+            <a class="product-name-trigger product-name-link" href="/product.html?sku=${encodeURIComponent(p.sku)}" aria-label="Open details for ${esc(p.name)}">
               <span class="product-name-text">${esc(p.name)}</span>
-              <span class="product-name-hint" aria-hidden="true">▧ Tap to view photo</span>
-            </button>
+              <span class="product-name-hint" aria-hidden="true">View product details →</span>
+            </a>
             <p class="product-meta">${esc(p.category || 'Product')} · SKU: ${esc(p.sku)}</p>
           </div>
           <div class="product-actions">${rightSide}</div>
@@ -428,6 +428,8 @@ const WHATSAPP_NUMBER = '919510734896';
       }
     });
 
+    const filterToggle=document.getElementById('toggleCatalogFilters');
+    if(filterToggle)filterToggle.addEventListener('click',()=>{const open=document.getElementById('catalogFilters').classList.toggle('filters-expanded');filterToggle.textContent=open?'Hide filters −':'Show filters +';filterToggle.setAttribute('aria-expanded',String(open));});
     document.getElementById('facetGroups')?.addEventListener('change',e=>{const x=e.target.closest('input[data-facet]');if(!x)return;const g=x.dataset.facet;selectedFacets[g]=selectedFacets[g]||[];selectedFacets[g]=x.checked?[...selectedFacets[g],x.value]:selectedFacets[g].filter(v=>v!==x.value);visibleLimit=30;renderList();});
     document.getElementById('catalogFilters')?.addEventListener('change',e=>{const x=e.target.closest('input[data-category-check]');if(!x)return;activeCategory=x.checked?x.dataset.categoryCheck:'ALL';document.querySelectorAll('[data-category-check]').forEach(y=>{if(y!==x)y.checked=false;});visibleLimit=30;renderList();});
     document.getElementById('clearFacetFilters')?.addEventListener('click',()=>{Object.keys(selectedFacets).forEach(k=>delete selectedFacets[k]);document.querySelectorAll('#catalogFilters input').forEach(x=>x.checked=false);activeCategory='ALL';visibleLimit=30;renderList();});

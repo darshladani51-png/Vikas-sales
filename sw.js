@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vikas-sales-v24-apollo-catalogue';
+const CACHE_NAME = 'vikas-sales-v25-product-brand-pages';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
@@ -15,7 +15,16 @@ const SHELL_ASSETS = [
   '/product-images.css',
   '/product-images.js',
   '/motion.css',
-  '/catalog-apollo.css'
+  '/catalog-apollo.css',
+  '/product.html',
+  '/brand-page.js',
+  '/brand-apollo.html',
+  '/brand-drf.html',
+  '/brand-runwell.html',
+  '/brand-goodyear.html',
+  '/brand-kelly.html',
+  '/brand-bedrock.html',
+  '/brand-arl.html'
 ];
 
 self.addEventListener('install', (event) => {

@@ -80,3 +80,12 @@
  .dealer-strip{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.product-card{transition:none!important}}
+
+@keyframes vs-catalog-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.catalog-toolbar,.catalog-filters,.catalog-stockline{animation:vs-catalog-enter .38s ease-out both}
+.filter-group{animation:vs-catalog-enter .32s ease-out both}
+.filter-group:nth-child(2){animation-delay:.035s}.filter-group:nth-child(3){animation-delay:.07s}.filter-group:nth-child(4){animation-delay:.105s}
+.filter-options label{transition:color .16s ease,transform .16s ease}
+.filter-options label:hover{color:#5b1a91;transform:translateX(2px)}
+.sort-label select:focus-visible,.view-toggle button:focus-visible,.filters-heading button:focus-visible{outline:2px solid #9b6bc0;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.catalog-toolbar,.catalog-filters,.catalog-stockline,.filter-group{animation:none!important}.filter-options label{transition:none!important}}

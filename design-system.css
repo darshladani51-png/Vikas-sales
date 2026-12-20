@@ -1,0 +1,99 @@
+/* Vikas Sales — unified Clean Trade design layer (visual-only). */
+:root{
+  --vs-bg:#F3F5F8;--vs-surface:#FFFFFF;--vs-ink:#0F172A;--vs-muted:#475569;
+  --vs-line:#DCE3ED;--vs-blue:#1D4ED8;--vs-blue-50:#EFF6FF;--vs-blue-100:#DBEAFE;
+  --vs-blue-200:#BFDBFE;--vs-blue-600:#2563EB;--vs-blue-700:#1D4ED8;
+  --vs-green:#15803D;--vs-green-50:#F0FDF4;--vs-purple:#5B21B6;--vs-purple-50:#F5F0FF;
+  --vs-red:#DC2626;--vs-red-50:#FEF2F2;
+  color-scheme:light;
+}
+html{max-width:100%;overflow-x:clip;scroll-behavior:smooth}
+body{max-width:100%;overflow-x:clip;background:var(--vs-bg);color:var(--vs-ink);font-family:Inter,system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video,canvas{max-width:100%}
+:where(main,section,article,header,footer,nav,div,form){min-width:0}
+:where(p,li,a,button,label,small,strong,span){overflow-wrap:break-word}
+:where(button,a,.btn,.nav-cta,.outline-small,.filter-btn,.brand-chip,.stock-btn){white-space:nowrap}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid var(--vs-blue-600)!important;outline-offset:3px!important;
+  box-shadow:0 0 0 5px rgba(37,99,235,.13)!important;
+}
+:where(small,label,.product-meta,.catalog-status,.mini-label,.stock-in,.stock-out,.brandcopy small,.pd-sku,.pd-tax){
+  font-size:max(12px,1em);font-weight:500;line-height:1.45;
+}
+:where(code,kbd,pre,.sku,.product-sku,[data-sku]){
+  font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-feature-settings:"zero" 1,"tnum" 1;font-variant-numeric:tabular-nums;
+}
+:where(.site-head,.site-header,.pd-head){background:rgba(255,255,255,.94);border-color:var(--vs-line)}
+:where(.app-card,.product-card,.featured-item,.brand-card,.info-card,.contact-panel,.pd-gallery,.pd-info,.pd-panel){
+  border-color:var(--vs-line);box-shadow:0 5px 18px rgba(29,78,216,.055);
+}
+:where(.btn,.nav-cta,.catalog-dealer,.catalog-install,.pd-primary){
+  background:var(--vs-blue)!important;border-color:var(--vs-blue)!important;color:#fff!important;
+  box-shadow:0 5px 14px rgba(29,78,216,.18);transition:transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .22s ease,background .22s ease;
+}
+:where(.btn,.nav-cta,.catalog-dealer,.catalog-install,.pd-primary):hover{
+  background:#1E40AF!important;box-shadow:0 9px 22px rgba(29,78,216,.24);transform:translateY(-2px);
+}
+:where(.btn.secondary,.btn-outline,.pd-secondary){
+  background:var(--vs-blue-50)!important;color:var(--vs-blue-700)!important;border-color:var(--vs-blue-200)!important;
+}
+:where(.eyebrow,.mini-label){color:var(--vs-blue-700)}
+:where(.eyebrow){background:var(--vs-blue-50);border-color:var(--vs-blue-200);box-shadow:0 3px 10px rgba(29,78,216,.08)}
+:where(.navlinks button.active,.navlinks a.active-page,.mobile-bottom .active){
+  color:var(--vs-blue-700)!important;background:var(--vs-blue-50)!important;
+}
+:where(.filter-btn.is-active,.stock-btn.is-active,.brand-chip[aria-pressed=true],.sf-btn[aria-pressed=true]){
+  background:var(--vs-blue-700)!important;border-color:var(--vs-blue-700)!important;color:#fff!important;
+  box-shadow:0 0 0 2px var(--vs-blue-200),0 5px 12px rgba(29,78,216,.16);
+}
+:where(.search-box input,.field,.sort-label select,#searchInput){
+  border-color:var(--vs-line);color:var(--vs-ink);
+}
+:where(.search-box input:focus,.field:focus,.sort-label select:focus,#searchInput:focus){
+  border-color:var(--vs-blue-600)!important;box-shadow:0 0 0 4px rgba(37,99,235,.14)!important;outline:none;
+}
+:where(.stock-in){background:var(--vs-green-50);color:var(--vs-green);border-color:#BBF7D0}
+:where(.stock-out){background:var(--vs-red-50);color:#B91C1C;border-color:#FECACA}
+:where(.hero-card,.page-hero,.pd-gallery,.pd-info,.pd-panel){background-image:linear-gradient(135deg,rgba(255,255,255,.98),rgba(239,246,255,.62))}
+:where(.site-footer){background:linear-gradient(135deg,#172554,#0F172A)!important}
+:where(.floating button){box-shadow:0 10px 26px rgba(29,78,216,.22)}
+:where(.product-card,.brand-card,.featured-item,.info-card,.contact-panel,.pd-gallery,.pd-info,.pd-panel){
+  transition:transform .24s cubic-bezier(.2,.75,.25,1),box-shadow .24s ease,border-color .24s ease;
+}
+:where(.product-card,.brand-card,.featured-item,.info-card,.contact-panel,.pd-gallery,.pd-info,.pd-panel):hover{
+  box-shadow:0 12px 28px rgba(29,78,216,.11);border-color:var(--vs-blue-200);
+}
+:where(.actions,.pd-actions,.cta-inner,.product-actions){gap:10px}
+:where(.actions .btn,.pd-actions button,.pd-actions a,.cta-inner .btn){white-space:nowrap;min-width:0}
+:where(.category-row,.stock-row,.brand-chips,.catalog-stockline){flex-wrap:wrap;overflow:visible}
+:where(.catalog-toolbar .brand-chips){max-width:100%;overflow:visible;flex-wrap:wrap}
+:where(.catalog-filters,.catalog-results,.catalog-layout,.product-list){min-width:0;max-width:100%}
+:where(.hero,.page-hero,.pd-wrap){min-height:0}
+:where(.page-hero){min-height:42svh;display:flex;align-items:center}
+:where(.sheet,.sheet-panel){max-height:90svh}
+:where(.sheet){min-height:100svh}
+blockquote,.quote,.testimonial-quote{position:relative;padding-inline:1.35em}
+blockquote::before,.quote::before,.testimonial-quote::before{
+  content:"“";position:absolute;left:0;top:-.28em;font-size:2.4em;line-height:1;color:var(--vs-blue-600);font-weight:900;
+}
+blockquote::after,.quote::after,.testimonial-quote::after{
+  content:"”";display:inline-block;vertical-align:-.35em;margin-left:.08em;font-size:1.8em;line-height:0;color:var(--vs-blue-600);font-weight:900;
+}
+:where(.hero-card,.page-hero .container,.brand-grid>* ,.feature-grid>* ,.product-list>* ,.pd-gallery,.pd-info,.pd-panel){
+  animation:vs-unified-enter .42s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes vs-unified-enter{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(max-width:720px){
+  :where(.actions){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  :where(.actions .btn:first-child){grid-column:1/-1}
+  :where(.actions .btn){width:100%;padding-inline:10px;font-size:12px}
+  :where(.pd-actions){gap:8px}
+  :where(.pd-actions button,.pd-actions a){padding-inline:10px;font-size:12px}
+  :where(.page-hero){min-height:34svh}
+  :where(.catalog-filters,.catalog-results){width:100%;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

@@ -1,0 +1,51 @@
+/* Vikas Sales — Apollo-inspired motion and visual polish. Presentation only. */
+:root{
+  --apollo:#5b21b6;
+  --apollo-bright:#6d28d9;
+  --apollo-soft:#f5f0ff;
+  --apollo-line:#e9ddff;
+}
+@keyframes vs-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes vs-glow{0%,100%{opacity:.42;transform:scale(.96)}50%{opacity:.72;transform:scale(1.04)}}
+@keyframes vs-sheen{0%{transform:translateX(-130%) skewX(-18deg)}55%,100%{transform:translateX(160%) skewX(-18deg)}}
+@keyframes vs-pulse{0%,100%{box-shadow:0 0 0 0 rgba(109,40,217,0)}50%{box-shadow:0 0 0 5px rgba(109,40,217,.08)}}
+.hero-card,.page-hero .container{animation:vs-rise .65s cubic-bezier(.2,.7,.2,1) both}
+.hero-card{isolation:isolate}
+.hero-card:before{content:"";position:absolute;z-index:-1;width:340px;height:340px;right:-125px;bottom:-190px;border-radius:50%;background:radial-gradient(circle,rgba(109,40,217,.14),rgba(109,40,217,0) 68%);animation:vs-glow 7s ease-in-out infinite;pointer-events:none}
+.eyebrow{color:var(--apollo)!important;background:var(--apollo-soft)!important;border-color:var(--apollo-line)!important}
+.eyebrow:before{background:var(--apollo)!important}
+.btn,.nav-cta{background:var(--apollo)!important;transition:transform .22s ease,box-shadow .22s ease,background .22s ease!important}
+.btn:hover,.nav-cta:hover{background:var(--apollo-bright)!important;transform:translateY(-2px);box-shadow:0 9px 22px rgba(91,33,182,.18)}
+.btn:active,.nav-cta:active{transform:translateY(0) scale(.98)}
+.btn.secondary{background:#fff!important;color:var(--apollo)!important;border-color:var(--apollo-line)!important}
+.btn.secondary:hover{background:var(--apollo-soft)!important;box-shadow:0 7px 18px rgba(91,33,182,.09)}
+.navlinks button.active,.navlinks a:hover,.navlinks a.active-page{color:var(--apollo)!important}
+.navlinks button.active{box-shadow:0 2px 8px rgba(91,33,182,.10)!important}
+.brand-card,.featured-item,.product-card,.app-card{transition:transform .24s cubic-bezier(.2,.7,.2,1),box-shadow .24s ease,border-color .24s ease}
+.brand-card:hover,.featured-item:hover,.product-card:hover,.app-card:hover{transform:translateY(-4px);border-color:#d8c3ff;box-shadow:0 14px 30px rgba(35,20,65,.09)}
+.brand-card.apollo{background:linear-gradient(145deg,#fff 55%,#faf6ff)}
+.brand-card.apollo strong{color:var(--apollo)!important}
+.product-card{animation:vs-rise .42s cubic-bezier(.2,.7,.2,1) both}
+.product-card:nth-child(2){animation-delay:.035s}.product-card:nth-child(3){animation-delay:.07s}.product-card:nth-child(4){animation-delay:.105s}.product-card:nth-child(5){animation-delay:.14s}.product-card:nth-child(6){animation-delay:.175s}
+.product-card:hover .product-name-text{color:var(--apollo)!important}
+.product-rate-btn,.sf-btn,.filter-btn,.brand-chip,.stock-btn{transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.filter-btn:active,.brand-chip:active,.stock-btn:active,.sf-btn:active{transform:scale(.97)}
+.filter-btn.is-active,.stock-btn.is-active,.brand-chip[aria-pressed=true],.sf-btn[aria-pressed=true]{background:var(--apollo)!important;border-color:var(--apollo)!important}
+.search-box input:focus{border-color:#a78bfa!important;box-shadow:0 0 0 4px rgba(109,40,217,.10)!important}
+.voice{background:var(--apollo)!important;transition:transform .2s ease,box-shadow .2s ease}
+.voice:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(91,33,182,.2)}
+.cart-trigger:hover{border-color:#c4b5fd!important;color:var(--apollo)!important;transform:translateY(-1px)}
+.count-dot{background:var(--apollo)!important;animation:vs-pulse 2.8s ease-in-out infinite}
+.stock-in{color:#147a42!important}.stock-out{color:#b42335!important}
+.site-head{box-shadow:0 4px 18px rgba(15,23,42,.035)}
+.site-footer{background:linear-gradient(135deg,#17102a,#0f172a)!important}
+.mobile-bottom .active{color:var(--apollo)!important;background:var(--apollo-soft)!important}
+.page-hero{background:linear-gradient(115deg,#fbfaff 0%,#f5f1fc 60%,#eee7fa 100%)!important}
+.page-hero .eyebrow{background:transparent!important;border:0!important;padding:0!important}
+.page-hero .eyebrow:before{background:var(--apollo)!important}
+.page-hero h1{animation:vs-rise .7s .08s both}
+.page-hero p{animation:vs-rise .7s .16s both}
+@media(hover:none){.brand-card:hover,.featured-item:hover,.product-card:hover,.app-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

@@ -347,7 +347,7 @@ const WHATSAPP_NUMBER = '919510734896';
         return `<article class="product-card ${inS ? '' : 'is-out'}">
           <div class="product-main">
             <div class="flex flex-wrap items-center gap-1.5"><span class="text-[10px] font-extrabold uppercase tracking-wide text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded">${esc(p.brand)}</span>${stockBadge}</div>
-            <a class="product-name-trigger product-name-link" href="/product.html?sku=${encodeURIComponent(p.sku)}" aria-label="Open details for ${esc(p.name)}">
+            <a class="product-name-trigger product-name-link" href="/product.html?sku=${encodeURIComponent(p.sku||p.id)}" aria-label="Open details for ${esc(p.name)}">
               <span class="product-name-text">${esc(p.name)}</span>
               <span class="product-name-hint" aria-hidden="true">View product details →</span>
             </a>

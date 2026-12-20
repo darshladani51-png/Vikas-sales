@@ -292,11 +292,11 @@ const WHATSAPP_NUMBER = '919510734896';
         .map(p => ({ product: p, score: productSearchScore(p, q) }))
         .filter(item => (!q || item.score >= 50) && matchesFacets(item.product))
         .sort((a, b) => b.score - a.score);
-      const byBrand = ranked.map(item => item.product);
       if(catalogSort==='name-asc')ranked.sort((a,b)=>a.product.name.localeCompare(b.product.name));
       if(catalogSort==='name-desc')ranked.sort((a,b)=>b.product.name.localeCompare(a.product.name));
       if(catalogSort==='price-asc')ranked.sort((a,b)=>getPrice(a.product)-getPrice(b.product));
       if(catalogSort==='price-desc')ranked.sort((a,b)=>getPrice(b.product)-getPrice(a.product));
+      const byBrand = ranked.map(item => item.product);
 
       const inCnt = byBrand.filter(p => p.stock_qty > 0).length;
       document.getElementById('cntAll').textContent = byBrand.length;

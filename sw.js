@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vikas-sales-v23-restored-navigation';
+const CACHE_NAME = 'vikas-sales-v24-apollo-catalogue';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
@@ -13,7 +13,9 @@ const SHELL_ASSETS = [
   '/icon-192.png',
   '/icon-512.png',
   '/product-images.css',
-  '/product-images.js'
+  '/product-images.js',
+  '/motion.css',
+  '/catalog-apollo.css'
 ];
 
 self.addEventListener('install', (event) => {

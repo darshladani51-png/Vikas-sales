@@ -127,3 +127,10 @@ blockquote::after,.quote::after,.testimonial-quote::after{
  :root .actions .btn:first-child{grid-column:1/-1}
  :root .actions .btn{width:100%;padding-inline:10px;font-size:12px}
 }
+
+/* Keep structural dividers quiet; let content hierarchy do the alignment work. */
+:root .catalog-toolbar,:root .filters-heading,:root .filter-group,:root .product-actions,
+:root .trust,:root .trustbar,:root .trust-item,:root .pd-specs,:root .pd-spec{
+ border-color:rgba(15,23,42,.075)!important;
+}
+:root .catalog-filters{border-right-color:rgba(15,23,42,.075)!important}

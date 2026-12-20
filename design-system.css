@@ -98,3 +98,32 @@ blockquote::after,.quote::after,.testimonial-quote::after{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Higher-specificity finishing overrides for legacy page rules. */
+:root .btn,:root .nav-cta,:root .catalog-dealer,:root .catalog-install,:root .pd-primary{
+ background:var(--vs-blue)!important;border-color:var(--vs-blue)!important;color:#fff!important;
+ box-shadow:0 5px 14px rgba(29,78,216,.18)!important;
+}
+:root .btn:hover,:root .nav-cta:hover,:root .catalog-dealer:hover,:root .catalog-install:hover,:root .pd-primary:hover{
+ background:#1E40AF!important;border-color:#1E40AF!important;box-shadow:0 9px 22px rgba(29,78,216,.24)!important;
+}
+:root .btn.secondary,:root .btn-outline,:root .pd-secondary{
+ background:var(--vs-blue-50)!important;color:var(--vs-blue-700)!important;border-color:var(--vs-blue-200)!important;
+}
+:root .eyebrow{color:var(--vs-blue-700)!important;background:var(--vs-blue-50)!important;border-color:var(--vs-blue-200)!important}
+:root .eyebrow:before{background:var(--vs-blue-600)!important}
+:root .navlinks button.active,:root .navlinks a.active-page,:root .mobile-bottom .active{color:var(--vs-blue-700)!important;background:var(--vs-blue-50)!important}
+:root .filter-btn.is-active,:root .stock-btn.is-active,:root .brand-chip[aria-pressed=true],:root .sf-btn[aria-pressed=true]{
+ background:var(--vs-blue-700)!important;border-color:var(--vs-blue-700)!important;color:#fff!important;
+ box-shadow:0 0 0 2px var(--vs-blue-200),0 5px 12px rgba(29,78,216,.16)!important;
+}
+:root .category-row,:root .stock-row,:root .brand-chips,:root .catalog-stockline{flex-wrap:wrap!important;overflow:visible!important}
+:root .catalog-toolbar .brand-chips{max-width:100%!important;overflow:visible!important;flex-wrap:wrap!important}
+:root .product-meta,:root .catalog-status,:root .mini-label,:root .stock-in,:root .stock-out,:root .brandcopy small,:root .pd-sku,:root .pd-tax{font-size:12px!important;font-weight:600!important}
+:root .actions{gap:10px}
+:root .actions .btn,:root .pd-actions button,:root .pd-actions a,:root .cta-inner .btn{white-space:nowrap!important;min-width:0}
+@media(max-width:720px){
+ :root .actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ :root .actions .btn:first-child{grid-column:1/-1}
+ :root .actions .btn{width:100%;padding-inline:10px;font-size:12px}
+}

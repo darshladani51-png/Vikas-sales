@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vikas-sales-v25-product-brand-pages';
+const CACHE_NAME = 'vikas-sales-v26-industrial-premium';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
@@ -7,6 +7,7 @@ const SHELL_ASSETS = [
   '/contact.html',
   '/products.html',
   '/corporate.css',
+  '/industrial-premium.css',
   '/corporate.js',
   '/manifest.json',
   '/favicon.svg',

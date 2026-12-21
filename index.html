@@ -77,18 +77,21 @@ const WHATSAPP_NUMBER = '919510734896';
     }
 
     async function loadData() {
-      const saved = localStorage.getItem('vs_dealer_code');
-      if (saved) {
-        const d = await checkDealerCode(saved);
-        if (d) activeDealer = d;
-        else localStorage.removeItem('vs_dealer_code');
-      }
       if (!sb) return;
+      // Start dealer verification alongside inventory loading so a saved code
+      // never holds the catalogue behind an extra network round-trip.
+      const saved = localStorage.getItem('vs_dealer_code');
+      const dealerTask = saved
+        ? checkDealerCode(saved).then(d => {
+            if (d) activeDealer = d;
+            else localStorage.removeItem('vs_dealer_code');
+            return d;
+          }).catch(() => null)
+        : Promise.resolve(null);
       try {
-        const { data: cats } = await sb.from('categories').select('id,name');
-        const catMap = {};
-        (cats || []).forEach(c => { catMap[c.id] = c.name; });
-
+        // Categories and the first inventory request are independent; fetch
+        // categories in parallel instead of serially delaying product loading.
+        const categoriesTask = sb.from('categories').select('id,name');
         let allRows = [];
         let from = 0;
         while (true) {
@@ -104,6 +107,9 @@ const WHATSAPP_NUMBER = '919510734896';
           if (data.length < 1000) break;
           from += 1000;
         }
+        const { data: cats } = await categoriesTask;
+        const catMap = {};
+        (cats || []).forEach(c => { catMap[c.id] = c.name; });
         let latestTs = null;
         catalog = allRows.map(r => {
           if (r.updated_at && (!latestTs || r.updated_at > latestTs)) latestTs = r.updated_at;

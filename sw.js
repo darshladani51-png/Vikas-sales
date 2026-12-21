@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vikas-sales-v26-industrial-premium';
+const CACHE_NAME = 'vikas-sales-v27-iphone-hub';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
@@ -17,7 +17,7 @@ const SHELL_ASSETS = [
   '/product-images.js',
   '/motion.css',
   '/catalog-apollo.css',
-  '/product.html',
+  '/product.html', '/iphone-hub.css',
   '/brand-page.js',
   '/brand-apollo.html',
   '/brand-drf.html',

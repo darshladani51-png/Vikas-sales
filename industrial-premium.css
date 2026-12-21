@@ -127,3 +127,15 @@ body{background:var(--industrial-paper)!important;color:var(--industrial-ink)!im
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+/* Brand detail pages share the same industrial language. */
+:where(.bp-hero){background:#202629!important;border:1px solid #202629!important;border-radius:6px!important;color:#fff!important;box-shadow:none!important}
+:where(.bp-hero h1){color:#fff!important;letter-spacing:-.065em!important}
+:where(.bp-hero p,.bp-hero .bp-copy){color:#c4cbce!important}
+:where(.bp-hero .eyebrow){color:#c4cbce!important}
+:where(.bp-item){background:#fff!important;border:1px solid #d9dddf!important;border-radius:5px!important;box-shadow:0 2px 8px #171a1d08!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
+:where(.bp-item:hover){transform:translateY(-2px);border-color:#aeb7ba!important;box-shadow:0 10px 25px #171a1d10!important}
+:where(.bp-item-brand){color:#667177!important}
+:where(.bp-item>b){color:#202629!important}
+:where(.bp-stock.in){background:#edf5ef!important;color:#18794e!important}
+:where(.bp-stock.out){background:#fbefef!important;color:#a9363e!important}
+:where(.bp-item>strong){color:#202629!important}

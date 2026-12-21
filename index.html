@@ -143,6 +143,14 @@ const WHATSAPP_NUMBER = '919510734896';
         buildFacetGroups();
         renderFeaturedProducts();
         renderAll();
+        // Apply dealer pricing as soon as verification finishes, without
+        // delaying the first catalogue paint.
+        dealerTask.then(d => {
+          if (d) {
+            renderHeaderState();
+            renderAll();
+          }
+        });
       } catch (e) {
         console.error(e);
       }

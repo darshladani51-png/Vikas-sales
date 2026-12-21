@@ -139,3 +139,29 @@ body{background:var(--industrial-paper)!important;color:var(--industrial-ink)!im
 :where(.bp-stock.in){background:#edf5ef!important;color:#18794e!important}
 :where(.bp-stock.out){background:#fbefef!important;color:#a9363e!important}
 :where(.bp-item>strong){color:#202629!important}
+
+/* Mobile brand cards: keep descriptions inside their own card. */
+@media(max-width:720px){
+  :where(.brand-grid){
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+  }
+  :where(.brand-card){
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    padding:16px!important;
+    overflow:hidden!important;
+  }
+  :where(.brand-card p){
+    max-width:100%!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+  }
+  :where(.brand-card span){
+    min-width:0!important;
+    gap:10px!important;
+  }
+}

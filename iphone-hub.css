@@ -1,0 +1,52 @@
+/* Vikas Sales — iPhone Hub visual system. Presentation layer only. */
+:root{
+ color-scheme:light!important;
+ --ih-bg:#f5f5fa;--ih-surface:rgba(255,255,255,.86);--ih-solid:#fff;
+ --ih-ink:#17171c;--ih-muted:#747480;--ih-line:rgba(60,60,67,.12);
+ --ih-blue:#087cf0;--ih-blue-dark:#0066d6;--ih-green:#20a464;
+ --ih-purple:#7251b5;--ih-radius:22px;--ih-shadow:0 12px 34px rgba(20,24,40,.07);
+ --ih-shadow-soft:0 4px 18px rgba(20,24,40,.055);
+}
+html{scroll-behavior:smooth;background:var(--ih-bg)}
+body{background:var(--ih-bg)!important;color:var(--ih-ink)!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif!important;letter-spacing:-.012em}
+::selection{background:rgba(0,122,255,.18);color:var(--ih-ink)}
+a{transition:color .22s ease,opacity .22s ease}
+:where(.site-header,.site-head,.pd-head,.topbar,.nav-wrap){
+ background:rgba(255,255,255,.78)!important;backdrop-filter:saturate(180%) blur(22px)!important;
+ -webkit-backdrop-filter:saturate(180%) blur(22px)!important;border-color:var(--ih-line)!important;
+ box-shadow:0 1px 0 rgba(60,60,67,.06)!important
+}
+:where(.container,.bp-wrap,.pd-wrap){scroll-margin-top:90px}
+:where(.hero-card,.page-hero,.bp-hero,.pd-hero,.hero,.section-card,.panel,.card,.product-card,.brand-card,.contact-card,.about-card){
+ border-radius:var(--ih-radius)!important;border-color:var(--ih-line)!important;
+ box-shadow:var(--ih-shadow-soft)!important;overflow:hidden
+}
+:where(.hero-card,.page-hero,.bp-hero,.pd-hero){background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(248,248,253,.94))!important}
+:where(.btn,.nav-cta,button,.button,[role="button"],input[type="submit"]){
+ border-radius:999px!important;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .22s ease,border-color .22s ease!important
+}
+:where(.btn,.nav-cta,.button,input[type="submit"]){box-shadow:0 5px 14px rgba(0,122,255,.13)}
+:where(.btn:hover,.nav-cta:hover,button:hover,.button:hover,input[type="submit"]:hover){transform:translateY(-1px)}
+:where(.btn:active,.nav-cta:active,button:active,.button:active){transform:scale(.975)}
+:where(input,select,textarea){border-radius:15px!important;border-color:rgba(60,60,67,.16)!important;background:rgba(255,255,255,.94)!important;transition:border-color .2s ease,box-shadow .2s ease}
+:where(input,select,textarea):focus{outline:none!important;border-color:rgba(0,122,255,.55)!important;box-shadow:0 0 0 4px rgba(0,122,255,.11)!important}
+:where(.navlinks,.mobile-nav,.filter-bar,.filters,.tabs,.tabbar){border-radius:999px!important}
+:where(.navlinks a,.mobile-nav a){border-radius:999px!important;transition:background .2s ease,color .2s ease}
+:where(.navlinks a:hover,.mobile-nav a:hover){background:rgba(0,122,255,.08)!important;color:var(--ih-blue)!important}
+:where(h1,h2,h3,.hero-title){letter-spacing:-.045em!important}
+:where(.eyebrow,.bp-eyebrow){letter-spacing:.09em!important}
+:where(.product-card,.brand-card,.contact-card,.about-card,.bp-card,.pd-card){background:var(--ih-surface)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+:where(.stock,.in-stock,.available){color:#168653}
+:where(.out-stock,.out-of-stock,.unavailable){color:#d04452}
+:where(.price,.product-price){font-variant-numeric:tabular-nums}
+:where(.site-footer,footer){border-color:var(--ih-line)!important}
+:where(.site-footer,.footer){background:#f0f0f6!important}
+:where(.modal,.sheet,.dialog,.tyre-modal,.pd-modal){border-radius:28px!important;box-shadow:0 22px 70px rgba(15,18,30,.2)!important}
+@keyframes ih-enter{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ih-soft-pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,122,255,0)}50%{box-shadow:0 0 0 5px rgba(0,122,255,.055)}}
+@media(prefers-reduced-motion:no-preference){
+ :where(.hero-card,.page-hero,.bp-hero,.pd-hero){animation:ih-enter .55s cubic-bezier(.2,.75,.25,1) both}
+ :where(.product-card,.brand-card,.contact-card){transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease!important}
+ :where(.product-card:hover,.brand-card:hover,.contact-card:hover){transform:translateY(-3px);box-shadow:var(--ih-shadow)!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

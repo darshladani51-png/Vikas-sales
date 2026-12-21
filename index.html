@@ -1,282 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="f70RKz8ksTyM0VI82nFZoCn2_n9GyBXDM8oHjjaS46o" />
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Vikas Sales Rajkot — Wholesale Tyres, Apollo Scooter Tyres &amp; Tubes</title>
-  <meta name="description" content="Vikas Sales Rajkot wholesale tyre and tube stock portal. Check live availability and dealer rates for Apollo scooter tyres, bike tyres, Goodyear, Kelly, Bedrock, DRF, Runwell, and ARL tubes at Milpara Street No. 12, Rajkot." />
-  <meta name="keywords" content="Vikas Sales, Vikas Sales Rajkot, Apollo scooter tyre Rajkot, wholesale tyres Rajkot, tyre dealer Rajkot, Bedrock tyre, DRF tube, Runwell tube, Goodyear tyre, Kelly tyre, ARL tube" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://vikassales.store/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Vikas Sales Rajkot — Wholesale Tyres, Apollo Scooter Tyres &amp; Tubes" />
-  <meta property="og:description" content="Live wholesale tyre and tube stock in Rajkot: Apollo scooter tyres, bike tyres, Goodyear, Kelly, Bedrock, DRF, Runwell &amp; ARL." />
-  <meta property="og:url" content="https://vikassales.store/" />
-  <meta property="og:image" content="https://vikassales.store/icon-512.png" />
-  <meta name="theme-color" content="#F2F2F7" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "AutoPartsStore",
-    "name": "Vikas Sales",
-    "url": "https://vikassales.store/",
-    "logo": "https://vikassales.store/icon-512.png",
-    "telephone": "+91-9898575256",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Nr. Momai Hotel, Milpara Street No. 12",
-      "addressLocality": "Rajkot",
-      "addressRegion": "Gujarat",
-      "postalCode": "360002",
-      "addressCountry": "IN"
-    },
-    "brand": [
-      {"@type": "Brand", "name": "Apollo"},
-      {"@type": "Brand", "name": "Goodyear"},
-      {"@type": "Brand", "name": "Kelly"},
-      {"@type": "Brand", "name": "Bedrock"},
-      {"@type": "Brand", "name": "DRF"},
-      {"@type": "Brand", "name": "Runwell"},
-      {"@type": "Brand", "name": "ARL"}
-    ],
-    "description": "Wholesale tyre and tube distributor in Rajkot supplying Apollo scooter tyres, motorcycle tyres, commercial tyres, and butyl tubes."
-  }
-  </script>
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/manifest.json" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<meta charset="utf-8"><meta name="google-site-verification" content="f70RKz8ksTyM0VI82nFZoCn2_n9GyBXDM8oHjjaS46o">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vikas Sales — Wholesale Tyres &amp; Tubes | Rajkot, Gujarat</title>
+<meta name="description" content="Vikas Sales, Rajkot: wholesale tyres and tubes for retailers and trade buyers across Saurashtra. Explore live stock, Apollo, DRF, Runwell and dealer rates.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://vikassales.store/">
+<meta property="og:title" content="Vikas Sales — Wholesale Tyres & Tubes"><meta property="og:url" content="https://vikassales.store/"><meta property="og:type" content="website">
+<meta name="theme-color" content="#F3F5F8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="/product-images.css"><link rel="stylesheet" href="/motion.css"><link rel="stylesheet" href="/catalog-apollo.css">
 <style>
-    :root{color-scheme:light;--canvas:#F2F2F7;--ink:#111827;--blue:#007AFF;--green:#10B981;--rose:#EF4444;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
-    *{box-sizing:border-box}html{background:var(--canvas);scroll-behavior:smooth}body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif!important;background:radial-gradient(ellipse at 50% -18%,rgba(10,132,255,.11),transparent 44%),var(--canvas)!important;color:var(--ink);-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums;padding-bottom:120px!important}
-    .no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
-    body>div.max-w-2xl{background:transparent!important;box-shadow:none!important;border:0!important;overflow:visible}
-    header{position:relative!important;z-index:35;background:rgba(255,255,255,.76)!important;color:#111827!important;border-bottom:1px solid rgba(15,23,42,.055);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);transition:box-shadow .35s var(--ease)}
-    header .px-4{padding-top:15px!important;padding-bottom:14px!important}header h1{color:#101828!important;font-size:19px!important;letter-spacing:-.045em!important}header #subLine{color:#667085!important}header .w-12.h-12{width:48px;height:48px;border-radius:17px!important;background:#fff!important;border:1px solid rgba(15,23,42,.07);box-shadow:0 5px 16px rgba(15,23,42,.08)!important;ring:0!important}
-    header .bg-emerald-500\/20{background:rgba(16,185,129,.09)!important;border:1px solid rgba(16,185,129,.16)!important;color:#059669!important}header .bg-emerald-400{background:#10B981!important}
-    #installPwaBtn{background:#10B981!important;color:white!important;border:1px solid rgba(5,150,105,.14);border-radius:999px!important;box-shadow:0 5px 14px rgba(16,185,129,.18)!important}
-    #dealerBtn{background:#007AFF!important;color:white!important;border:0!important;border-radius:999px!important;padding:10px 14px!important;box-shadow:0 6px 16px rgba(0,122,255,.22)!important}
-    #dealerStrip{background:rgba(255,255,255,.72)!important;border:1px solid rgba(15,23,42,.07)!important;border-radius:17px!important;box-shadow:0 5px 18px rgba(15,23,42,.035);backdrop-filter:blur(20px) saturate(180%)}#dealerStripTitle{color:#172033!important}#dealerStripSub{color:#667085!important}#updatedPill{background:#F2F4F7!important;color:#667085!important;border-radius:999px!important}
-    .sticky.top-0{top:0!important;background:rgba(250,250,252,.82)!important;backdrop-filter:blur(26px) saturate(190%)!important;-webkit-backdrop-filter:blur(26px) saturate(190%)!important;border-bottom:1px solid rgba(15,23,42,.07)!important;box-shadow:0 8px 22px rgba(15,23,42,.045)!important;padding-top:11px!important;padding-bottom:12px!important}
-    #searchInput{height:46px!important;border-radius:16px!important;background:#fff!important;border:1px solid rgba(15,23,42,.08)!important;box-shadow:0 2px 8px rgba(15,23,42,.025);padding-left:42px!important;font-size:13px!important;transition:border-color .25s var(--ease),box-shadow .25s var(--ease),transform .25s var(--ease)}#searchInput:focus{border-color:rgba(0,122,255,.5)!important;box-shadow:0 0 0 4px rgba(0,122,255,.09)!important;transform:translateY(-1px)}
-    #brandChips{gap:7px!important;padding:2px 1px 5px}#brandChips button{border-radius:999px!important;padding:8px 14px!important;font-size:11px!important;font-weight:800!important;letter-spacing:-.01em;border:1px solid rgba(15,23,42,.075)!important;background:rgba(255,255,255,.86)!important;color:#475467!important;box-shadow:0 1px 3px rgba(15,23,42,.025);transition:transform .28s var(--spring),background .25s var(--ease),color .25s var(--ease),box-shadow .25s var(--ease)}#brandChips button:active{transform:scale(.95)}#brandChips button.active-brand{background:#111827!important;color:#fff!important;border-color:#111827!important;box-shadow:0 5px 12px rgba(17,24,39,.16)}
-    .sticky .grid.grid-cols-3{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px!important;background:#E8EAF0!important;padding:3px!important;border-radius:15px!important;isolation:isolate}
-    .sf-btn{position:relative;z-index:1;min-height:36px;border-radius:12px!important;font-size:11px!important;font-weight:800!important;color:#667085!important;transition:color .25s var(--ease),transform .3s var(--spring)!important;background:transparent!important;box-shadow:none!important}
-    .sf-btn.is-active{background:#fff!important;color:#101828!important;box-shadow:0 2px 7px rgba(15,23,42,.11),0 1px 2px rgba(15,23,42,.05)!important}
-    main{padding:13px 12px 0!important;gap:10px!important}#productList{display:grid;gap:9px!important}
-    #productList>div:not(.skeleton-card){background:rgba(255,255,255,.96)!important;border:1px solid rgba(15,23,42,.065)!important;border-radius:22px!important;padding:13px 13px!important;box-shadow:0 3px 12px rgba(15,23,42,.035),0 1px 2px rgba(15,23,42,.025)!important;min-height:92px;animation:cardIn .48s var(--ease) both;transition:transform .32s var(--spring),box-shadow .32s var(--ease),border-color .25s var(--ease)!important}
-    #productList>div:not(.skeleton-card):active{transform:scale(.985)!important;box-shadow:0 7px 18px rgba(15,23,42,.07)!important}
-    #productList>div h3{font-size:13px!important;letter-spacing:-.025em;line-height:1.35!important;color:#111827!important}#productList>div p{font-variant-numeric:tabular-nums}#productList>div .text-sky-700{background:#EFF6FF!important;color:#1D4ED8!important;border-radius:7px!important}#productList>div .bg-emerald-50{background:#ECFDF3!important;color:#047857!important;border-color:#D1FAE5!important;border-radius:999px!important}#productList>div .bg-rose-50{background:#FFF1F2!important;color:#BE123C!important;border-color:#FFE4E6!important;border-radius:999px!important}
-    #productList button{border-radius:999px!important;transition:transform .3s var(--spring),box-shadow .25s var(--ease),background .25s var(--ease)!important}#productList button:active{transform:scale(.94)!important}
-    #productList button.bg-sky-50{background:#EFF6FF!important;color:#006BE6!important;border-color:#BFDBFE!important;padding:8px 15px!important}#productList .bg-sky-600{background:#007AFF!important;border-radius:999px!important;box-shadow:0 5px 12px rgba(0,122,255,.2)}
-    #moreBtn{border-radius:999px!important;background:#fff!important;border:1px solid rgba(0,122,255,.18)!important;color:#007AFF!important;box-shadow:0 4px 14px rgba(15,23,42,.04)!important;transition:transform .3s var(--spring),box-shadow .3s var(--ease)!important}#moreBtn:active{transform:scale(.98)}
-    footer{padding-bottom:32px!important;color:#98A2B3!important}footer p:first-child{color:#667085!important}
-    #floatingCartBar{padding:0 12px max(12px,env(safe-area-inset-bottom))!important;animation:barIn .48s var(--spring) both}#floatingCartBar>div>div{background:rgba(20,27,43,.92)!important;border:1px solid rgba(255,255,255,.15)!important;border-radius:23px!important;padding:12px 13px!important;box-shadow:0 16px 44px rgba(15,23,42,.24),0 3px 10px rgba(15,23,42,.12)!important;backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%)}#quickWaBtn{border-radius:999px!important;background:#10B981!important;color:white!important;padding:12px 17px!important;box-shadow:0 5px 15px rgba(16,185,129,.24)!important}
-    #cartSheet,#dealerSheet{background:rgba(10,16,28,.42)!important;backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important;align-items:flex-end!important;opacity:1;transition:background .25s var(--ease)}#cartSheet>div,#dealerSheet>div{border-radius:32px 32px 0 0!important;background:rgba(255,255,255,.97)!important;border:1px solid rgba(255,255,255,.75);box-shadow:0 -16px 60px rgba(15,23,42,.2)!important;backdrop-filter:blur(24px);max-height:min(88vh,820px)!important;padding-bottom:max(12px,env(safe-area-inset-bottom))!important;animation:sheetIn .48s var(--spring)!important}#dealerSheet>div{border-radius:32px!important;max-width:430px!important;margin:auto!important}#cartSheet>div:before,#dealerSheet>div:before{content:"";display:block;width:38px;height:5px;border-radius:99px;background:#D0D5DD;margin:9px auto 8px;flex:none}
-    #cartSheet .border-b,#cartSheet .border-t{border-color:rgba(15,23,42,.07)!important}#cartSheet .bg-slate-50{background:#F8F9FC!important}#sheetItems>div{padding:13px 0!important}#sheetItems button{border-radius:999px!important}#sheetItems button.bg-sky-600{background:#007AFF!important}#sheetWaBtn,#unlockBtn{border-radius:999px!important;min-height:50px;background:#10B981!important;box-shadow:0 7px 18px rgba(16,185,129,.2)!important}#unlockBtn{background:#007AFF!important;box-shadow:0 7px 18px rgba(0,122,255,.2)!important}#lockBtn{border-radius:999px!important}#dealerInput{border:1.5px solid rgba(0,122,255,.28)!important;background:#F5F9FF!important;border-radius:18px!important;letter-spacing:.22em!important}#dealerInput:focus{box-shadow:0 0 0 4px rgba(0,122,255,.1)!important}
-    button{cursor:pointer; -webkit-user-select:none;user-select:none}button:not(:disabled){transition-timing-function:var(--spring)}button:active{transform:scale(.96)}
-    .skeleton-card{height:94px;border-radius:22px;background:linear-gradient(100deg,#fff 20%,#f0f2f6 38%,#fff 56%);background-size:220% 100%;animation:shimmer 1.35s linear infinite;border:1px solid rgba(15,23,42,.04)}
-    @keyframes shimmer{to{background-position-x:-220%}}@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes sheetIn{from{opacity:.5;transform:translateY(42px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes barIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}@keyframes pulseLive{50%{box-shadow:0 0 0 5px rgba(16,185,129,.10)}}@keyframes countPop{50%{transform:scale(1.22);color:#fff}}.count-pop{display:inline-block;animation:countPop .35s var(--spring)}
-    header .animate-pulse{animation:pulseLive 1.8s ease-in-out infinite}#dealerSheet.hidden,#cartSheet.hidden{display:none!important}
-    @media(min-width:640px){body{padding-bottom:40px!important}#cartSheet{align-items:center!important;padding:20px}#cartSheet>div{border-radius:32px!important}#dealerSheet{align-items:center!important;padding:20px}#dealerSheet>div{border-radius:32px!important}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-  </style>
-</head>
-<body class="bg-slate-100 text-slate-900 min-h-screen pb-28">
-
-  <!-- App Shell Container (Mobile-First, Centered Cleanly on Desktop) -->
-  <div class="max-w-2xl mx-auto min-h-screen bg-slate-50 shadow-xl sm:border-x sm:border-slate-200 flex flex-col">
-
-    <!-- Top Ocean Navy App Header -->
-    <header class="bg-gradient-to-br from-slate-950 via-slate-900 to-sky-950 text-white">
-      
-      <div class="px-4 pt-3.5 pb-4">
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-md ring-2 ring-sky-400/30">
-              <img src="/icon-192.png" alt="Vikas Sales" class="w-full h-full object-contain rounded-lg" />
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <h1 class="text-lg font-extrabold tracking-tight truncate">Vikas Sales</h1>
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-extrabold text-emerald-300 uppercase">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Live
-                </span>
-              </div>
-              <p id="subLine" class="text-xs text-sky-200/90 truncate mt-0.5">Tyres &amp; Tubes • Rajkot</p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="installPwaBtn" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-xs shadow-md transition">
-              <span>📲</span>
-              <span>Install App</span>
-            </button>
-            <button id="dealerBtn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 font-extrabold text-xs shadow-md transition">
-              <span id="dealerBtnIcon">🔑</span>
-              <span id="dealerBtnLabel">Dealer Code</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Compact Live Dealer / Stock Strip -->
-        <div id="dealerStrip" class="mt-3.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 px-3 py-2.5 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <p id="dealerStripTitle" class="text-xs font-bold text-white truncate">Check today's live stock below</p>
-            <p id="dealerStripSub" class="text-[11px] text-sky-200/80 truncate">Enter your 4-digit Dealer Code to unlock wholesale rates</p>
-          </div>
-          <span id="updatedPill" class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-950/50 text-sky-200">Updated</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- Sticky Search + Brand Chips + Stock Segmented Tabs -->
-    <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm px-4 pt-3 pb-2.5 space-y-2.5">
-      <!-- Search Bar -->
-      <div class="relative flex items-center">
-        <span class="absolute left-3.5 text-slate-400 text-sm">🔍</span>
-        <input
-          id="searchInput"
-          type="search"
-          placeholder="Search tyre size (e.g. 90/100-10, Alpha, 3.00-18)..."
-          class="w-full pl-9 pr-10 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition"
-        />
-        <button id="clearSearchBtn" type="button" class="hidden absolute right-3 text-slate-400 hover:text-slate-700 font-bold text-sm">✕</button>
-      </div>
-
-      <!-- Horizontal Thumb-Scrollable Brand Pills -->
-      <div id="brandChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
-
-      <!-- Segmented Stock Filter Control -->
-      <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
-        <button data-sf="ALL" class="sf-btn py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition">
-          All (<span id="cntAll">0</span>)
-        </button>
-        <button data-sf="IN" class="sf-btn py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">
-          ● In Stock (<span id="cntIn">0</span>)
-        </button>
-        <button data-sf="OUT" class="sf-btn py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">
-          ● Out (<span id="cntOut">0</span>)
-        </button>
-      </div>
-    </div>
-
-    <!-- Product List -->
-    <main class="flex-1 px-3.5 py-3 space-y-2.5">
-      <div id="productList" class="space-y-2.5" aria-live="polite" aria-busy="true">
-        <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
-        <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
-      </div>
-
-      <div id="moreWrap" class="pt-2 pb-4 text-center hidden">
-        <button id="moreBtn" type="button" class="w-full py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 active:scale-[0.99] font-extrabold text-xs text-sky-700 shadow-sm transition">
-          Load More Sizes
-        </button>
-      </div>
-
-      <footer class="pt-4 pb-24 text-center text-[11px] text-slate-400 space-y-1 px-2">
-        <p class="font-bold text-slate-500">Vikas Sales • Wholesale Tyres &amp; Tubes, Rajkot</p>
-        <p>Nr. Momai Hotel, Milpara Street No. 12, Rajkot 360002 • WhatsApp: +91 95107 34896</p>
-        <p class="text-[10px] text-slate-400">Authorized Wholesale Stock: Apollo Scooter &amp; Bike Tyres, Goodyear, Kelly, Bedrock, DRF, Runwell &amp; ARL Tubes</p>
-      </footer>
-    </main>
-  </div>
-
-  <!-- Floating Sticky Bottom Order Bar (Appears when Cart has items) -->
-  <div id="floatingCartBar" class="hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-3 pt-1 pointer-events-none">
-    <div class="max-w-2xl mx-auto pointer-events-auto">
-      <div class="bg-slate-900 text-white rounded-2xl p-3 shadow-2xl border border-sky-500/30 flex items-center justify-between gap-3">
-        <button id="openCartSheetBtn" type="button" class="text-left min-w-0 flex-1">
-          <p class="text-[11px] font-bold text-sky-300 uppercase tracking-wide"><span id="barCount">0</span> items in order • Tap to review</p>
-          <p class="text-base font-extrabold text-white"><span id="barTotal">₹0</span> <span class="text-[11px] font-medium text-slate-400">(incl. 18% GST)</span></p>
-        </button>
-        <button id="quickWaBtn" type="button" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition">
-          WhatsApp Order →
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Slide-Up Bottom Sheet: Order Cart Review -->
-  <div id="cartSheet" class="fixed inset-0 bg-slate-950/60 backdrop-blur-[1px] z-50 hidden items-end justify-center">
-    <div class="sheet-anim bg-white w-full max-w-2xl rounded-t-3xl max-h-[85vh] flex flex-col shadow-2xl">
-      <div class="px-5 pt-4 pb-3 border-b border-slate-100 flex items-center justify-between">
-        <div>
-          <h3 class="text-base font-extrabold text-slate-900">Review Your Order</h3>
-          <p id="sheetDealerSub" class="text-xs text-slate-500"></p>
-        </div>
-        <div class="flex items-center gap-3">
-          <button id="clearCartBtn" type="button" class="text-xs font-bold text-rose-600">Clear All</button>
-          <button id="closeCartSheetBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
-        </div>
-      </div>
-
-      <div id="sheetItems" class="flex-1 overflow-y-auto px-5 py-2 divide-y divide-slate-100"></div>
-
-      <div class="p-5 border-t border-slate-100 bg-slate-50 rounded-b-none space-y-3">
-        <div class="space-y-1 text-xs sm:text-sm">
-          <div class="flex justify-between text-slate-600"><span>Subtotal</span><span id="sheetSub" class="font-bold">₹0</span></div>
-          <div class="flex justify-between text-slate-600"><span>GST (18%)</span><span id="sheetGst" class="font-bold">₹0</span></div>
-          <div class="flex justify-between text-base font-extrabold text-slate-900 pt-1.5 border-t border-slate-200"><span>Grand Total</span><span id="sheetGrand">₹0</span></div>
-        </div>
-        <button id="sheetWaBtn" type="button" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold text-sm shadow-lg transition">
-          Send Order on WhatsApp (+91 95107 34896)
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Slide-Up Bottom Sheet: Dealer Code Unlock -->
-  <div id="dealerSheet" class="fixed inset-0 bg-slate-950/60 backdrop-blur-[1px] z-50 hidden items-end sm:items-center justify-center sm:p-4">
-    <div class="sheet-anim bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-lg font-extrabold text-slate-900">Dealer Code</h3>
-          <p class="text-xs text-slate-500">Enter once — unlocks your wholesale rates</p>
-        </div>
-        <button id="closeDealerSheetBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
-      </div>
-
-      <input
-        id="dealerInput"
-        type="text"
-        inputmode="numeric"
-        placeholder="e.g. 1001"
-        class="w-full py-3.5 px-4 rounded-2xl border-2 border-sky-500 bg-sky-50/40 text-center text-2xl font-extrabold tracking-[0.25em] uppercase text-slate-900 focus:outline-none focus:bg-white"
-      />
-      <p id="dealerErr" class="text-xs font-bold text-rose-600 text-center hidden"></p>
-
-      <div class="flex gap-2">
-        <button id="unlockBtn" type="button" class="flex-1 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-extrabold text-sm shadow transition">
-          Unlock My Rates
-        </button>
-        <button id="lockBtn" type="button" class="hidden px-4 py-3.5 rounded-2xl bg-slate-100 text-slate-700 font-bold text-xs">
-          Lock
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const WHATSAPP_NUMBER = '919510734896';
+:root{--canvas:#f3f5f8;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--blue:#1d4ed8;--green:#15803d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}.hidden{display:none!important}.wrap{width:min(100% - 32px,1080px);margin:auto}.app-card,.product-card,.featured-item{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 10px -2px #0f172a0d,0 1px 3px #0f172a08}.site-head{position:sticky;top:0;z-index:40;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.brand-icon{width:38px;height:38px;border-radius:12px;background:#0f172a;display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px}.brand-logo-img{display:block;object-fit:contain;background:#fff;border-radius:10px}.brand strong{display:block;font-size:15px;letter-spacing:-.04em}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.navlinks{display:flex;align-items:center;gap:5px;background:#f1f5f9;padding:4px;border:1px solid var(--line);border-radius:12px}.navlinks button{border:0;background:transparent;padding:9px 15px;border-radius:9px;font-size:12px;font-weight:700;color:#475569;cursor:pointer}.navlinks button.active{background:white;color:var(--ink);box-shadow:0 1px 3px #0001}.head-actions{display:flex;gap:8px;align-items:center}.dealer-trigger,.cart-trigger{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;font-size:11px;font-weight:800;cursor:pointer}.cart-trigger{position:relative;width:40px;height:40px;padding:0;display:grid;place-items:center;color:#17243b}.cart-trigger .cart-icon{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.cart-trigger:hover{background:#f8fafc;border-color:#cbd5e1}.cart-trigger:focus-visible{outline:3px solid #bfdbfe;outline-offset:2px}.count-dot{position:absolute;right:-6px;top:-6px;background:var(--blue);color:#fff;border-radius:20px;font-size:10px;min-width:18px;height:18px;display:grid;place-items:center}.hero{padding:28px 0 8px}.hero-card{position:relative;overflow:hidden;padding:clamp(22px,5vw,48px);border-radius:22px;background:white;border:1px solid var(--line);box-shadow:0 2px 10px -2px #0f172a0d}.hero-card:after{content:"";position:absolute;width:260px;height:260px;border:22px dashed #eff3f8;border-radius:50%;right:-70px;top:-90px;pointer-events:none}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #dbeafe;background:#eff6ff;border-radius:30px;color:#1d4ed8;font-size:10px;font-weight:900;letter-spacing:.08em}.eyebrow:before{content:"";width:7px;height:7px;background:#2563eb;border-radius:50%}.hero h1{position:relative;z-index:1;font-size:clamp(30px,5vw,52px);line-height:1.12;letter-spacing:-.055em;margin:17px 0 12px;max-width:700px;font-weight:900}.hero-copy{position:relative;z-index:1;color:#64748b;line-height:1.7;font-size:14px;max-width:630px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 17px;border-radius:11px;border:1px solid transparent;background:var(--blue);color:white;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer}.btn.secondary{background:#f8fafc;color:var(--ink);border-color:var(--line)}.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;padding-top:17px;border-top:1px solid #f1f5f9;color:#64748b;font-size:11px;font-weight:700}.trust span:before{content:"●";color:#16a34a;margin-right:6px}.section{padding:25px 0}.section-head{margin-bottom:13px}.section-head h2{font-size:19px;font-weight:900;letter-spacing:-.04em;margin:0 0 5px}.section-head p{font-size:11px;color:var(--muted);margin:0}.brand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.brand-card{display:block;padding:18px;text-align:left;text-decoration:none;color:var(--ink);cursor:pointer}.brand-card strong{font-size:20px;letter-spacing:-.04em}.brand-card p{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 12px}.brand-card span{display:flex;justify-content:space-between;border-top:1px solid #f1f5f9;padding-top:11px;color:#475569;font-size:10px;font-weight:800}.brand-card.apollo{border-color:#e9d5ff}.brand-card.drf{border-color:#fecaca}.brand-card.apollo strong{color:#6d28d9}.brand-card.drf strong{color:#dc2626}.other-brands{display:flex;flex-wrap:wrap;gap:8px;padding:13px}.other-brands button{border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:7px 10px;font-size:10px;font-weight:800;color:#475569}.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.featured-item{padding:15px;display:flex;align-items:center;justify-content:space-between;gap:10px}.featured-item h3{font-size:12px;font-weight:850;margin:5px 0}.featured-item p{font-size:10px;color:#15803d;margin:0}.mini-label{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#64748b;font-weight:900}.outline-small{border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:8px;font-size:10px;font-weight:800;white-space:nowrap}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dark-card{background:#0f172a;color:white;border-radius:18px;padding:22px}.dark-card h3{font-size:18px;font-weight:900}.dark-card p{font-size:11px;color:#cbd5e1;line-height:1.7}.contact-card{padding:22px}.contact-card h3{font-size:18px;font-weight:900}.contact-card p{font-size:12px;color:#64748b;line-height:1.8}.catalog-view{padding:17px 0 120px}.catalog-head{position:sticky;top:66px;z-index:25;background:#f3f5f8f2;backdrop-filter:blur(12px);padding:9px 0 12px;border-bottom:1px solid var(--line)}.search-row{display:flex;gap:8px}.search-box{position:relative;flex:1}.search-box input{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 40px 12px 40px;font-size:12px;outline:none}.search-box input:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #2563eb14}.search-icon{position:absolute;left:13px;top:11px;color:#94a3b8}.clear-search{position:absolute;right:12px;top:9px;border:0;background:none;color:#94a3b8}.voice{width:43px;border:0;background:#1d4ed8;color:#fff;border-radius:11px}.category-row,.stock-row,.brand-chips{display:flex;gap:7px;overflow:auto;scrollbar-width:none;margin-top:9px}.filter-btn,.brand-chip,.stock-btn{border:1px solid var(--line);background:white;color:#475569;border-radius:999px;padding:8px 12px;font-size:10px;font-weight:850;white-space:nowrap}.filter-btn.is-active,.stock-btn.is-active{background:#0f172a;border-color:#0f172a;color:#fff}.brand-chip{border-radius:10px}.brand-chip[aria-pressed=true]{background:#1d4ed8;color:white;border-color:#1d4ed8}.catalog-status{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0 10px;font-size:10px;color:#64748b}.product-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-card{padding:15px;display:flex;flex-direction:column;gap:14px;min-width:0}.product-card.is-out{background:#fffafa}.product-main{min-width:0}.product-meta{font-size:10px;color:#94a3b8;margin:7px 0 0;overflow-wrap:anywhere}.product-name-trigger{display:block!important;margin-top:8px!important;text-decoration:none!important}.product-name-text{text-decoration:none!important;font-size:14px!important}.product-name-hint{display:none!important}.product-actions{display:flex;align-items:end;justify-content:space-between;gap:9px;border-top:1px solid #f1f5f9;padding-top:12px}.product-rate-btn{background:#f1f5f9;border:1px solid var(--line);border-radius:8px;color:#334155}.sf-btn{border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 9px;font-size:10px;font-weight:800;color:#475569}.sf-btn[aria-pressed=true]{background:#0f172a;color:white;border-color:#0f172a}.mobile-bottom{display:none}.floating{position:fixed;bottom:12px;left:0;right:0;z-index:35;padding:0 14px;pointer-events:none}.floating-inner{max-width:700px;margin:auto;pointer-events:auto}.floating button{width:100%;background:#0f172a;color:white;border:0;border-radius:15px;padding:14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 10px 28px #0f172a33}.sheet{position:fixed;inset:0;z-index:100;background:#0f172a99;backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;padding:0}.sheet.hidden{display:none!important}.sheet-panel{background:white;width:min(100%,560px);max-height:90dvh;overflow:auto;border-radius:22px 22px 0 0;padding:19px;box-shadow:0 20px 60px #0003}.sheet-title{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:13px}.sheet-title h3{font-size:16px;font-weight:900;margin:0}.sheet-title button{border:0;background:#f1f5f9;border-radius:9px;width:34px;height:34px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;font-size:13px}.sheet-item{padding:12px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;gap:10px}.sheet-item p{margin:3px 0;font-size:11px;color:#64748b}.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden}.stepper button{width:31px;height:31px;border:0;background:#f1f5f9;font-weight:900}.stepper span{padding:0 9px;font-size:11px;font-weight:900}.site-footer{background:#0f172a;color:#cbd5e1;padding:28px 0 100px;margin-top:20px}.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}.site-footer h4{color:white;font-size:11px;text-transform:uppercase;letter-spacing:.12em}.site-footer p,.site-footer a{font-size:11px;line-height:1.8;color:#cbd5e1}.mobile-bottom{position:fixed;bottom:0;left:0;right:0;z-index:45;display:flex;align-items:center;justify-content:space-around;gap:2px;padding:8px 8px max(8px,env(safe-area-inset-bottom));background:#ffffffF2;border-top:1px solid #e2e8f0;box-shadow:0 -5px 20px #0f172a0a;backdrop-filter:blur(16px)}.mobile-bottom button,.mobile-bottom a{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:11px;background:transparent;color:#64748b;text-decoration:none;font-size:9px;line-height:1;font-weight:800;padding:5px 2px;white-space:nowrap}.mobile-bottom svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mobile-bottom .active{color:#1d4ed8;background:#eff6ff}.navlinks a{display:inline-flex;align-items:center;padding:9px 11px;border-radius:9px;color:#475569;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}.navlinks a:hover{background:#fff;color:#0f172a}.navlinks button{white-space:nowrap}.floating{bottom:calc(12px + env(safe-area-inset-bottom))}@media(max-width:720px){.floating{bottom:calc(72px + env(safe-area-inset-bottom))}.navlinks{display:none}}.stock-in{color:#15803d;background:#f0fdf4;border:1px solid #dcfce7;border-radius:7px;padding:5px 7px;font-size:9px;font-weight:900}.stock-out{color:#be123c;background:#fff1f2;border:1px solid #ffe4e6;border-radius:7px;padding:5px 7px;font-size:9px;font-weight:900}.muted{color:#64748b;font-size:12px}@media(max-width:720px){.wrap{width:min(100% - 24px,560px)}.nav{height:60px}.navlinks{display:none}.hero{padding-top:16px}.brand-grid,.contact-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.catalog-head{top:60px}.product-list{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.mobile-bottom{display:flex}.site-footer{padding-bottom:110px}.head-actions{gap:5px}.dealer-trigger{padding:8px;font-size:10px}.cart-trigger{padding:7px}.hero-card:after{opacity:.5}.product-card{padding:13px}.product-actions{align-items:center}.catalog-view{padding-top:10px}}@media(min-width:721px){.catalog-view{padding-bottom:35px}.sheet-panel{border-radius:22px;margin:auto}.sheet{align-items:center;padding:20px}.mobile-bottom{display:none}}@media(prefers-color-scheme:dark){html,body{background:var(--canvas)!important;color:var(--ink)!important;color-scheme:light}}
+</style>
+<link rel="stylesheet" href="/design-system.css"><meta property="og:description" content="Vikas Sales, Rajkot: wholesale tyres and tubes for retailers and trade buyers across Saurashtra. Explore live stock, Apollo, DRF, Runwell and dealer rates."><meta property="og:image" content="https://vikassales.store/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Vikas Sales — wholesale tyres and tubes, Rajkot"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Vikas Sales — Wholesale Tyres & Tubes | Rajkot, Gujarat"><meta name="twitter:description" content="Vikas Sales, Rajkot: wholesale tyres and tubes for retailers and trade buyers across Saurashtra. Explore live stock, Apollo, DRF, Runwell and dealer rates."><meta name="twitter:image" content="https://vikassales.store/icon-512.png"><meta property="og:site_name" content="Vikas Sales"><link rel="stylesheet" href="/industrial-premium.css"></head>
+<body>
+<header class="site-head"><div class="wrap nav"><a class="brand" href="/" aria-label="Vikas Sales home"><img class="brand-icon brand-logo-img" src="/favicon.svg" alt="Vikas Sales logo" width="38" height="38"><span><strong>VIKAS SALES</strong><small>Rajkot Wholesale Hub</small></span></a><nav class="navlinks" aria-label="Main navigation"><button data-tab="home" class="active" type="button">Home</button><button data-tab="catalog" type="button">Catalog</button><a href="/about.html">About Us</a><a href="/brands.html">Brands</a><a href="/contact.html">Contact</a></nav><div class="head-actions"><button id="dealerBtn" class="dealer-trigger" type="button"><span id="dealerBtnIcon">🔑</span> <span id="dealerBtnLabel">Dealer Code</span></button><button class="cart-trigger" id="openCartSheetBtn" type="button" aria-label="Open order cart" title="Order cart"><svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"/><path d="M9 19.2h.01M18 19.2h.01"/><path d="M8 16h10"/></svg><span id="top-cart-badge" class="count-dot hidden">0</span></button></div></div></header>
+<section id="view-home">
+<main class="wrap">
+<section class="hero"><div class="hero-card"><span class="eyebrow">Rajkot · Wholesale tyre &amp; tube supply</span><h1>Bulk Tyres &amp; Tubes.<br>Direct Wholesale Supply.</h1><p class="hero-copy">A dependable wholesale partner for retailers and garages across Rajkot and Saurashtra. Explore genuine products, live stock and dealer-specific rates. Stock can change through the day, so check current availability before confirming a bulk order.</p><div class="actions"><button class="btn" data-tab="catalog">Check Live Stock Now →</button><a class="btn secondary" href="https://wa.me/919510734896" target="_blank" rel="noopener">Get a Quick Quote</a><a class="btn secondary" href="tel:+919898575256">Call Vikas Sales</a></div><div class="trust"><span>Live inventory</span><span>Dealer rate access</span><span>Wholesale-focused support</span></div></div></section>
+<section class="section"><div class="section-head"><h2>Authorized &amp; Featured Brands</h2><p>Select a brand to view its actual live products.</p></div><div class="brand-grid">
+<button class="brand-card app-card apollo" onclick="(location.href='/brand-apollo.html')"><strong>APOLLO</strong><p>Tyres and tubes across two-wheeler and passenger ranges.</p><span>View Apollo Stock <b>→</b></span></button>
+<button class="brand-card app-card drf" onclick="(location.href='/brand-drf.html')"><strong>DRF TUBES</strong><p>Butyl tubes for scooter, motorcycle and commercial applications.</p><span>View DRF Stock <b>→</b></span></button>
+</div><div class="other-brands app-card other-brands" style="margin-top:10px"><b style="font-size:10px;color:#64748b">Also in catalogue:</b><button onclick="(location.href='/brand-bedrock.html')">Bedrock</button><button onclick="(location.href='/brand-goodyear.html')">Goodyear</button><button onclick="(location.href='/brand-kelly.html')">Kelly</button><button onclick="(location.href='/brand-runwell.html')">Runwell</button><button onclick="(location.href='/brand-arl.html')">ARL</button></div></section>
+<section class="section"><div class="section-head"><h2>Featured from live stock</h2><p>Products below are loaded from your actual inventory.</p></div><div id="featuredProductGrid" class="feature-grid"><p class="muted">Loading live products…</p></div></section>
+<section class="section" id="contact-section"><div class="section-head"><h2>Wholesale Counter &amp; Contact</h2><p>Connect with Vikas Sales for product availability and dealer support.</p></div><div class="contact-grid"><div class="dark-card"><span class="eyebrow">Dealer portal</span><h3>Have a Dealer Code?</h3><p>Unlock your assigned wholesale rates across available brands. Your existing dealer code and discount rules remain active.</p><button class="btn" onclick="openDealerSheet()">Unlock Wholesale Rates</button></div><div class="app-card contact-card"><h3>Vikas Sales</h3><p>Milpara Street No. 12, Rajkot, Gujarat 360002</p><p><a href="tel:+919898575256">+91 98985 75256</a><br><a href="tel:+919428891865">+91 94288 91865</a></p><a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=Vikas+Sales+Milpara+Rajkot" target="_blank" rel="noopener">Find our counter ↗</a></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid"><div><h4>VIKAS SALES</h4><p>Wholesale tyres and tubes for retailers and trade buyers in Rajkot and across Saurashtra.</p></div><div><h4>Explore</h4><p><a href="/about.html">About Us</a><br><a href="/brands.html">Brands</a><br><a href="/contact.html">Contact</a></p></div><div><h4>Contact</h4><p>Milpara Street No. 12, Rajkot, Gujarat 360002<br><a href="tel:+919898575256">9898575256</a><br><a href="tel:+919428891865">9428891865</a></p></div></div></footer>
+</section>
+<section id="view-catalog" class="hidden">
+<main class="wrap catalog-view">
+<div class="catalog-head"><div class="search-row"><div class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="Enter tyre size or product details…"><button id="clearSearchBtn" class="clear-search hidden" type="button">×</button></div><button id="voiceSearchBtn" class="voice" type="button" title="Voice search">🎙</button></div></div>
+<div class="catalog-layout"><aside class="catalog-filters" id="catalogFilters"><div class="filters-heading"><strong>FILTERS</strong><div class="filter-heading-actions"><button type="button" id="toggleCatalogFilters" aria-expanded="false">Show filters +</button><button type="button" id="clearFacetFilters">Clear all</button></div></div><section class="filter-group"><h3>PRODUCT TYPE</h3><div class="filter-options"><label><input type="checkbox" data-category-check="Tyres"> Tyres</label><label><input type="checkbox" data-category-check="Tubes"> Tubes</label></div></section><div id="facetGroups"></div></aside>
+<div class="catalog-results"><div class="catalog-toolbar"><div class="catalog-toolbar-left"><span id="catalogCount">Loading products…</span><div id="brandChips" class="brand-chips"></div></div><div class="catalog-toolbar-right"><label class="sort-label">Sort by <select id="catalogSort"><option value="relevance">Relevance</option><option value="name-asc">Name (ascending)</option><option value="name-desc">Name (descending)</option><option value="price-asc">Price (lowest first)</option><option value="price-desc">Price (highest first)</option></select></label><div class="view-toggle" role="group" aria-label="Catalogue view"><button type="button" class="is-active" data-view="grid" aria-label="Grid view" aria-pressed="true">▦</button><button type="button" data-view="list" aria-label="List view" aria-pressed="false">☰</button></div></div></div>
+<div class="catalog-stockline"><button class="sf-btn" data-sf="ALL" aria-pressed="true">All (<span id="cntAll">0</span>)</button><button class="sf-btn" data-sf="IN" aria-pressed="false">In Stock (<span id="cntIn">0</span>)</button><button class="sf-btn" data-sf="OUT" aria-pressed="false">Out of Stock (<span id="cntOut">0</span>)</button></div>
+<div id="dealerStrip" class="app-card dealer-strip"><span><b id="dealerStripTitle">Today's Live Stock Status</b><br><span id="dealerStripSub">Tap Dealer Code to unlock rates</span><br><small>Last stock update: <span id="updatedPill">Live</span></small></span><button class="outline-small" onclick="openDealerSheet()">Dealer Access</button></div>
+<div id="productList" class="product-list"><div class="app-card" style="padding:24px;text-align:center">Loading live catalogue…</div></div><div id="moreWrap" class="hidden" style="text-align:center;padding:16px"><button id="moreBtn" class="btn secondary" style="width:100%">Load More Products</button></div></div></div>
+</main></section>
+<nav class="mobile-bottom" aria-label="Quick navigation">
+  <button type="button" data-tab="home" class="active" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+  <button type="button" data-tab="catalog" aria-label="Live catalogue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Catalog</span></button>
+  <a href="/brands.html" aria-label="Brands"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7v10l-8 4-8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg><span>Brands</span></a>
+  <a href="/about.html" aria-label="About Vikas Sales"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><span>About</span></a>
+  <a href="/contact.html" aria-label="Contact Vikas Sales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg><span>Contact</span></a>
+</nav>
+<div id="floatingCartBar" class="floating hidden"><div class="floating-inner"><button id="quickWaBtn"><span><b><span id="barCount">0</span> items in order</b><br><span id="barTotal">₹0</span> <small style="color:#cbd5e1">(incl. GST)</small></span><b>WhatsApp Order →</b></button></div></div>
+<div id="dealerSheet" class="sheet hidden"><div class="sheet-panel"><div class="sheet-title"><div><h3>Dealer Rate Access</h3><p style="font-size:11px;color:#64748b;margin:5px 0 0">Enter your existing Vikas Sales dealer code.</p></div><button id="closeDealerSheetBtn">×</button></div><input id="dealerInput" class="field" style="margin-top:16px;text-align:center;font-weight:900;letter-spacing:.2em" type="text" inputmode="numeric" placeholder="Dealer Code"><p id="dealerErr" class="hidden" style="font-size:11px;color:#dc2626;font-weight:800"></p><div style="display:flex;gap:8px;margin-top:12px"><button id="unlockBtn" class="btn" style="flex:1">Unlock Rates</button><button id="lockBtn" class="btn secondary hidden">Lock</button></div></div></div>
+<div id="cartSheet" class="sheet hidden"><div class="sheet-panel"><div class="sheet-title"><div><h3>Bulk Order Cart</h3><p id="sheetDealerSub" style="font-size:11px;color:#64748b;margin:5px 0 0"></p></div><div><button id="clearCartBtn" style="width:auto;padding:0 10px;color:#dc2626">Clear</button><button id="closeCartSheetBtn">×</button></div></div><div id="sheetItems" style="padding:8px 0"></div><div style="border-top:1px solid var(--line);padding-top:12px"><div style="display:flex;justify-content:space-between;font-size:11px;padding:4px 0"><span>Subtotal</span><b id="sheetSub">₹0</b></div><div style="display:flex;justify-content:space-between;font-size:11px;padding:4px 0"><span>GST (18%)</span><b id="sheetGst">₹0</b></div><div style="display:flex;justify-content:space-between;font-size:15px;font-weight:900;padding:9px 0"><span>Grand Total</span><b id="sheetGrand">₹0</b></div><button id="sheetWaBtn" class="btn" style="width:100%;background:#15803d">Send Order on WhatsApp</button></div></div></div>
+<script>
+const WHATSAPP_NUMBER = '919510734896';
     const STORAGE_KEY = 'vs_dealer_code';
     let activeDealer = null;
     let activeBrand = 'ALL';
+    let activeCategory = 'ALL';
     let activeStockFilter = 'ALL';
     let visibleLimit = 30;
     let cart = {};
+    let catalogSort='relevance', catalogView='grid';
+    const selectedFacets={};
 
-    
     const SUPABASE_URL = 'https://uxyvvhdakyzcytzftjvv.supabase.co';
-    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV4eXZ2aGRha3l6Y3l0emZ0anZ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwNzQ5NTEsImV4cCI6MjExMDY1MDk1MX0.5q0uctVZEFSOwyWELU5Int0-LOMnhADWAnJue0VVVa0';
+    const SUPABASE_KEY = 'sb_publishable_9qglbKH5uZFd4j1xwt7TCw_r0Q2pU3d';
     const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
     let catalog = [];
     let lastUpdatedLabel = 'Live';
@@ -291,30 +77,29 @@
     }
 
     async function loadData() {
+      if (!sb) return;
+      // Start dealer verification alongside inventory loading so a saved code
+      // never holds the catalogue behind an extra network round-trip.
       const saved = localStorage.getItem('vs_dealer_code');
-      if (saved) {
-        const d = await checkDealerCode(saved);
-        if (d) activeDealer = d;
-        else localStorage.removeItem('vs_dealer_code');
-      }
-      if (!sb) {
-        const list = document.getElementById('productList');
-        list.setAttribute('aria-busy', 'false');
-        list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500 font-semibold">Stock service is unavailable. Please refresh and try again.</div>';
-        return;
-      }
+      const dealerTask = saved
+        ? checkDealerCode(saved).then(d => {
+            if (d) activeDealer = d;
+            else localStorage.removeItem('vs_dealer_code');
+            return d;
+          }).catch(() => null)
+        : Promise.resolve(null);
       try {
-        const { data: cats } = await sb.from('categories').select('id,name');
-        const catMap = {};
-        (cats || []).forEach(c => { catMap[c.id] = c.name; });
-
+        // Categories and the first inventory request are independent; fetch
+        // categories in parallel instead of serially delaying product loading.
+        const categoriesTask = sb.from('categories').select('id,name');
         let allRows = [];
         let from = 0;
         while (true) {
           const { data, error } = await sb
             .from('products')
-            .select('id,sku,name,brand,category_id,price,stock_qty,is_active,updated_at')
+            .select('id,sku,name,brand,category_id,price,stock_qty,is_active,updated_at,image_url,image_path')
             .order('name', { ascending: true })
+            .eq('is_active', true)
             .range(from, from + 999);
           if (error) throw error;
           if (!data || !data.length) break;
@@ -322,32 +107,54 @@
           if (data.length < 1000) break;
           from += 1000;
         }
+        const { data: cats } = await categoriesTask;
+        const catMap = {};
+        (cats || []).forEach(c => { catMap[c.id] = c.name; });
         let latestTs = null;
         catalog = allRows.map(r => {
           if (r.updated_at && (!latestTs || r.updated_at > latestTs)) latestTs = r.updated_at;
           return {
             sku: r.sku || r.id,
             brand: catMap[r.category_id] || r.brand || 'Other',
+            category: /tube|flap/i.test(r.name || '') ? 'Tubes' : 'Tyres',
             name: r.name,
             segment: r.brand || '',
             price: Number(r.price || 0),
-            stock_qty: Number(r.stock_qty ?? 0)
+            stock_qty: Number(r.stock_qty ?? 0),
+            image_url: r.image_url || '',
+            image_path: r.image_path || ''
           };
         });
         if (latestTs) {
           const dt = new Date(latestTs);
           lastUpdatedLabel = dt.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
         }
+        // Optional homepage brand deep-link: select the matching live catalogue brand.
+        const requestedBrand = new URLSearchParams(window.location.search).get('brand');
+        if (requestedBrand) {
+          const requestedKey = requestedBrand.toLowerCase().replace(/[^a-z0-9]/g, '');
+          const matchedProduct = catalog.find(item => {
+            const brandKey = String(item.brand || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+            return brandKey === requestedKey || brandKey.includes(requestedKey) || requestedKey.includes(brandKey);
+          });
+          if (matchedProduct) activeBrand = matchedProduct.brand;
+        }
         populateBrandChips();
+        buildFacetGroups();
+        renderFeaturedProducts();
         renderAll();
+        // Apply dealer pricing as soon as verification finishes, without
+        // delaying the first catalogue paint.
+        dealerTask.then(d => {
+          if (d) {
+            renderHeaderState();
+            renderAll();
+          }
+        });
       } catch (e) {
         console.error(e);
-        const list = document.getElementById('productList');
-        list.setAttribute('aria-busy', 'false');
-        list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500 font-semibold">Stock could not be loaded. Please refresh and try again.</div>';
       }
     }
-    
 
     function fmtINR(n) { return '₹' + Math.round(Number(n || 0)).toLocaleString('en-IN'); }
     function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -374,7 +181,7 @@
       wrap.innerHTML = brands.map(b => {
         const act = b === activeBrand;
         const label = b === 'ALL' ? 'All Brands' : b;
-        return `<button type="button" onclick="pickBrand('${esc(b)}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition ${act ? 'active-brand' : ''}">${esc(label)}</button>`;
+        return `<button type="button" onclick="pickBrand('${esc(b)}')" aria-pressed="${act}" class="brand-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition ${act ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${esc(label)}</button>`;
       }).join('');
     }
 
@@ -406,15 +213,104 @@
       }
     }
 
+    function normalizeSearch(value) {
+      return String(value || '').toLowerCase().normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+    }
+
+    function editDistance(a, b, limit) {
+      if (Math.abs(a.length - b.length) > limit) return limit + 1;
+      let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 1; i <= a.length; i++) {
+        const cur = [i];
+        let rowMin = i;
+        for (let j = 1; j <= b.length; j++) {
+          cur[j] = Math.min(cur[j - 1] + 1, prev[j] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          rowMin = Math.min(rowMin, cur[j]);
+        }
+        if (rowMin > limit) return limit + 1;
+        prev = cur;
+      }
+      return prev[b.length];
+    }
+
+    function productSearchScore(product, query) {
+      const fields = [product.name, product.sku, product.brand, product.segment]
+        .map(normalizeSearch).filter(Boolean);
+      const fullQuery = normalizeSearch(query);
+      if (!fullQuery) return 1;
+      if (fields.some(field => field.includes(fullQuery))) return 100;
+      const queryWords = fullQuery.split(' ').filter(Boolean);
+      const productWords = fields.join(' ').split(' ').filter(Boolean);
+
+      // Tyre sizes are commonly typed with different separators:
+      // 90/100-10, 90 100 10, 90-100-10. Compare the digit sequence too.
+      const queryDigits = String(query || '').replace(/\D/g, '');
+      const fieldDigits = fields.map(field => field.replace(/\D/g, ''));
+      const numericSequenceMatch = queryDigits.length >= 4 &&
+        fieldDigits.some(digits => digits.includes(queryDigits));
+      if (numericSequenceMatch) {
+        const textWords = queryWords.filter(word => !/^\d+$/.test(word));
+        const textMatches = textWords.every(word =>
+          productWords.some(candidate =>
+            candidate === word || candidate.startsWith(word) ||
+            (word.length >= 3 && editDistance(word, candidate, 1) <= 1)
+          )
+        );
+        if (textMatches) return 120;
+      }
+
+      let total = 0;
+      for (const word of queryWords) {
+        let best = 0;
+        for (const candidate of productWords) {
+          if (candidate === word) best = Math.max(best, 100);
+          else if (candidate.startsWith(word) || word.startsWith(candidate)) best = Math.max(best, 84);
+          else if (word.length >= 3 && candidate.length >= 3) {
+            const distance = editDistance(word, candidate, word.length >= 7 ? 2 : 1);
+            if (distance <= (word.length >= 7 ? 2 : 1)) best = Math.max(best, distance === 1 ? 76 : 64);
+          }
+        }
+        if (best < 50) return 0;
+        total += best;
+      }
+      return total / queryWords.length;
+    }
+
+    function getProductFacets(p){
+      const s=String(p.name||'').toUpperCase(),o={};
+      const a=s.match(/\b(\d{1,2})\s*PR\b/);if(a)o['INDEX LOAD']=a[1];
+      const b=s.match(/\b\d{2,3}\s*\/\s*(\d{2,3})\b/);if(b)o['ASPECT RATIO']=b[1];
+      const c=s.match(/\bR\s*(\d{2})\b|\b\d{1,3}\s*[-X×]\s*(\d{1,2})\b/);if(c)o['RIM SIZE']=c[1]||c[2];
+      const d=s.match(/\b(\d{2,3})\s*\//);if(d)o['WIDTH']=d[1];
+      const e=s.match(/\b\d{2,3}\s*\/\s*\d{2,3}\s*(?:R\d{2}\s*)?\d{2,3}\s*([A-Z])\b/);if(e)o['SPEED RATING']=e[1];
+      return o;
+    }
+    function buildFacetGroups(){
+      const host=document.getElementById('facetGroups');if(!host)return;
+      host.innerHTML=['INDEX LOAD','ASPECT RATIO','RIM SIZE','WIDTH','SPEED RATING'].map(g=>{
+        const m=new Map();catalog.forEach(p=>{const v=getProductFacets(p)[g];if(v)m.set(v,(m.get(v)||0)+1);});
+        const vals=[...m.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'en',{numeric:true})).slice(0,18);
+        return vals.length?'<section class="filter-group"><h3>'+g+'</h3><div class="filter-options">'+vals.map(([v,n])=>'<label><input type="checkbox" data-facet="'+g+'" value="'+v+'"> <span>'+v+'</span><small>('+n+')</small></label>').join('')+'</div></section>':'';
+      }).join('');
+    }
+    function matchesFacets(p){const f=getProductFacets(p);return Object.entries(selectedFacets).every(([g,vs])=>!vs.length||vs.includes(f[g]));}
+
     function renderList() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const q = document.getElementById('searchInput').value.trim();
       document.getElementById('clearSearchBtn').classList.toggle('hidden', !q);
 
-      const byBrand = catalog.filter(p => {
-        if (activeBrand !== 'ALL' && p.brand !== activeBrand) return false;
-        if (q && !p.name.toLowerCase().includes(q) && !p.sku.toLowerCase().includes(q) && !p.brand.toLowerCase().includes(q) && !(p.segment || '').toLowerCase().includes(q)) return false;
-        return true;
-      });
+      const ranked = catalog
+        .filter(p => (activeBrand === 'ALL' || p.brand === activeBrand) && (activeCategory === 'ALL' || String(p.category).toLowerCase().includes(activeCategory.toLowerCase())))
+        .map(p => ({ product: p, score: productSearchScore(p, q) }))
+        .filter(item => (!q || item.score >= 50) && matchesFacets(item.product))
+        .sort((a, b) => b.score - a.score);
+      if(catalogSort==='name-asc')ranked.sort((a,b)=>a.product.name.localeCompare(b.product.name));
+      if(catalogSort==='name-desc')ranked.sort((a,b)=>b.product.name.localeCompare(a.product.name));
+      if(catalogSort==='price-asc')ranked.sort((a,b)=>getPrice(a.product)-getPrice(b.product));
+      if(catalogSort==='price-desc')ranked.sort((a,b)=>getPrice(b.product)-getPrice(a.product));
+      const byBrand = ranked.map(item => item.product);
 
       const inCnt = byBrand.filter(p => p.stock_qty > 0).length;
       document.getElementById('cntAll').textContent = byBrand.length;
@@ -426,64 +322,53 @@
         if (activeStockFilter === 'OUT') return p.stock_qty <= 0;
         return true;
       });
-      if (activeStockFilter === 'ALL') {
-        list.sort((a, b) => Number(b.stock_qty > 0) - Number(a.stock_qty > 0));
-      }
+      if (activeStockFilter === 'ALL') list.sort((a, b) => Number(b.stock_qty > 0) - Number(a.stock_qty > 0));
 
+      const countLabel = document.getElementById('catalogCount');
+      if (countLabel) countLabel.textContent = `Showing ${list.length.toLocaleString('en-IN')} products`;
       const shown = list.slice(0, visibleLimit);
       document.getElementById('moreWrap').classList.toggle('hidden', list.length <= visibleLimit);
-
       const container = document.getElementById('productList');
-      container.setAttribute('aria-busy', 'false');
       if (!shown.length) {
         container.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500 font-semibold">No matching tyres found.</div>';
         return;
       }
 
-      container.innerHTML = shown.map((p, index) => {
+      container.classList.toggle('list-view',catalogView==='list');
+      container.innerHTML = shown.map(p => {
         const inS = p.stock_qty > 0;
         const stockBadge = inS
-          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-extrabold border border-emerald-200/70">● IN STOCK</span>`
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-extrabold border border-emerald-200/70">● IN STOCK <span class="stock-piece-count">${p.stock_qty} ${Number(p.stock_qty) === 1 ? 'pc' : 'pcs'}</span></span>`
           : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 text-[11px] font-extrabold border border-rose-200/70">● OUT OF STOCK</span>`;
 
         let rightSide = '';
         if (!activeDealer) {
-          rightSide = `<button type="button" onclick="openDealerSheet()" class="shrink-0 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-extrabold text-[11px] active:scale-95 transition">🔒 Rate</button>`;
+          rightSide = `<button type="button" onclick="openDealerSheet()" class="product-rate-btn shrink-0 px-3 py-2 rounded-md font-bold text-[11px] transition">Rates</button>`;
         } else {
           const eff = getPrice(p);
           const disc = getDiscountPct(p.brand);
           const qty = cart[p.sku] ? cart[p.sku].qty : 0;
-
           const priceHtml = disc > 0
             ? `<div class="text-right"><p class="text-base font-extrabold text-slate-900 leading-none">${fmtINR(eff)}</p><p class="text-[10px] mt-0.5"><span class="line-through text-slate-400">${fmtINR(p.price)}</span> <span class="font-extrabold text-emerald-700">-${disc}%</span></p></div>`
             : `<p class="text-base font-extrabold text-slate-900 text-right">${p.price > 0 ? fmtINR(eff) : 'Call'}</p>`;
-
           let stepHtml = '';
-          if (!inS) {
-            stepHtml = `<span class="text-[10px] font-bold text-slate-400">Unavailable</span>`;
-          } else if (qty > 0) {
-            stepHtml = `<div class="inline-flex items-center bg-sky-600 text-white rounded-xl overflow-hidden shadow-sm">
-              <button type="button" onclick="chgCart('${esc(p.sku)}',-1)" class="w-8 h-8 font-extrabold text-base active:bg-sky-700">-</button>
-              <span class="px-2 text-xs font-extrabold">${qty}</span>
-              <button type="button" onclick="chgCart('${esc(p.sku)}',1)" class="w-8 h-8 font-extrabold text-base active:bg-sky-700">+</button>
-            </div>`;
-          } else {
-            stepHtml = `<button type="button" onclick="chgCart('${esc(p.sku)}',1)" class="px-4 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-300 text-sky-800 font-extrabold text-xs active:scale-95 transition">+ ADD</button>`;
-          }
+          if (!inS) stepHtml = `<span class="text-[10px] font-bold text-slate-400">Unavailable</span>`;
+          else if (qty > 0) stepHtml = `<div class="inline-flex items-center bg-sky-600 text-white rounded-xl overflow-hidden shadow-sm"><button type="button" onclick="chgCart('${esc(p.sku)}',-1)" class="w-8 h-8 font-extrabold text-base active:bg-sky-700">-</button><span class="px-2 text-xs font-extrabold">${qty}</span><button type="button" onclick="chgCart('${esc(p.sku)}',1)" class="w-8 h-8 font-extrabold text-base active:bg-sky-700">+</button></div>`;
+          else stepHtml = `<button type="button" onclick="chgCart('${esc(p.sku)}',1)" class="px-4 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-300 text-sky-800 font-extrabold text-xs active:scale-95 transition">+ ADD</button>`;
           rightSide = `<div class="shrink-0 flex flex-col items-end gap-1.5">${priceHtml}${stepHtml}</div>`;
         }
 
-        return `<div style="animation-delay:${Math.min(index,10)*32}ms" class="product-card bg-white rounded-2xl border ${inS ? 'border-slate-200/90' : 'border-rose-200/70 bg-rose-50/20'} px-3.5 py-3 shadow-sm flex items-center justify-between gap-3">
-          <div class="min-w-0 flex-1 space-y-1">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[10px] font-extrabold uppercase tracking-wide text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded">${esc(p.brand)}</span>
-              ${stockBadge}
-            </div>
-            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${esc(p.name)}</h3>
-            <p class="text-[11px] text-slate-400 truncate">${p.segment ? esc(p.segment) + ' • ' : ''}SKU: ${esc(p.sku)}</p>
+        return `<article class="product-card ${inS ? '' : 'is-out'}">
+          <div class="product-main">
+            <div class="flex flex-wrap items-center gap-1.5"><span class="text-[10px] font-extrabold uppercase tracking-wide text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded">${esc(p.brand)}</span>${stockBadge}</div>
+            <a class="product-name-trigger product-name-link" href="/product.html?sku=${encodeURIComponent(p.sku||p.id)}" aria-label="Open details for ${esc(p.name)}">
+              <span class="product-name-text">${esc(p.name)}</span>
+              <span class="product-name-hint" aria-hidden="true">View product details →</span>
+            </a>
+            <p class="product-meta">${esc(p.category || 'Product')} · SKU: ${esc(p.sku)}</p>
           </div>
-          ${rightSide}
-        </div>`;
+          <div class="product-actions">${rightSide}</div>
+        </article>`;
       }).join('');
     }
 
@@ -493,38 +378,23 @@
       const sub = list.reduce((s, i) => s + i.price * i.qty, 0);
       const gst = Math.round(sub * 0.18);
       const grand = sub + gst;
-
+      const cartBadge = document.getElementById('top-cart-badge');
+      if (cartBadge) { cartBadge.textContent = count; cartBadge.classList.toggle('hidden', count === 0); }
       document.getElementById('floatingCartBar').classList.toggle('hidden', count === 0);
-      const barCountEl = document.getElementById('barCount');
-      if (barCountEl.textContent !== String(count)) { barCountEl.textContent = count; barCountEl.classList.remove('count-pop'); void barCountEl.offsetWidth; barCountEl.classList.add('count-pop'); }
+      document.getElementById('barCount').textContent = count;
       document.getElementById('barTotal').textContent = fmtINR(grand);
-
       document.getElementById('sheetDealerSub').textContent = activeDealer ? `${activeDealer.shop_name} (Code: ${activeDealer.code})` : '';
       document.getElementById('sheetSub').textContent = fmtINR(sub);
       document.getElementById('sheetGst').textContent = fmtINR(gst);
       document.getElementById('sheetGrand').textContent = fmtINR(grand);
-
       document.getElementById('sheetItems').innerHTML = list.map(it => `
-        <div class="py-3 flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <p class="text-sm font-extrabold text-slate-900 truncate">${esc(it.name)}</p>
-            <p class="text-xs text-slate-500">${fmtINR(it.price)} × ${it.qty} = <strong class="text-slate-900">${fmtINR(it.price * it.qty)}</strong></p>
-          </div>
-          <div class="inline-flex items-center bg-slate-100 rounded-xl overflow-hidden shrink-0">
-            <button type="button" onclick="chgCart('${esc(it.sku)}',-1)" class="w-8 h-8 font-extrabold text-slate-800">-</button>
-            <span class="px-2 text-xs font-extrabold">${it.qty}</span>
-            <button type="button" onclick="chgCart('${esc(it.sku)}',1)" class="w-8 h-8 font-extrabold bg-sky-600 text-white">+</button>
-          </div>
+        <div class="py-3 flex items-center justify-between gap-3"><div class="min-w-0"><p class="text-sm font-extrabold text-slate-900 truncate">${esc(it.name)}</p><p class="text-xs text-slate-500">${fmtINR(it.price)} × ${it.qty} = <strong class="text-slate-900">${fmtINR(it.price * it.qty)}</strong></p></div>
+          <div class="inline-flex items-center bg-slate-100 rounded-xl overflow-hidden shrink-0"><button type="button" onclick="chgCart('${esc(it.sku)}',-1)" class="w-8 h-8 font-extrabold text-slate-800">-</button><span class="px-2 text-xs font-extrabold">${it.qty}</span><button type="button" onclick="chgCart('${esc(it.sku)}',1)" class="w-8 h-8 font-extrabold bg-sky-600 text-white">+</button></div>
         </div>`).join('');
-
       if (count === 0) closeCartSheet();
     }
 
-    function renderAll() {
-      renderHeaderState();
-      renderList();
-      renderCartUI();
-    }
+    function renderAll() { renderHeaderState(); renderList(); renderCartUI(); }
 
     window.chgCart = function(sku, delta) {
       if (!activeDealer) { openDealerSheet(); return; }
@@ -537,14 +407,12 @@
       renderCartUI();
     };
 
-    // Bottom Sheets
     const dealerSheet = document.getElementById('dealerSheet');
     function openDealerSheet() {
       document.getElementById('dealerErr').classList.add('hidden');
       document.getElementById('dealerInput').value = activeDealer ? activeDealer.code : '';
       document.getElementById('lockBtn').classList.toggle('hidden', !activeDealer);
-      dealerSheet.classList.remove('hidden');
-      dealerSheet.classList.add('flex');
+      dealerSheet.classList.remove('hidden'); dealerSheet.classList.add('flex');
       setTimeout(() => document.getElementById('dealerInput').focus(), 100);
     }
     function closeDealerSheet() { dealerSheet.classList.add('hidden'); dealerSheet.classList.remove('flex'); }
@@ -554,13 +422,37 @@
     function openCartSheet() { cartSheet.classList.remove('hidden'); cartSheet.classList.add('flex'); }
     function closeCartSheet() { cartSheet.classList.add('hidden'); cartSheet.classList.remove('flex'); }
 
+    const oldSizeToggle = document.getElementById('sizeFilterToggle');
+    if (oldSizeToggle) oldSizeToggle.addEventListener('click', () => {
+      const menu = document.getElementById('sizeFilterMenu');
+      const opening = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !opening);
+      document.getElementById('sizeFilterToggle').setAttribute('aria-expanded', String(opening));
+    });
+    const oldSizeMenu = document.getElementById('sizeFilterMenu');
+    if (oldSizeMenu) oldSizeMenu.addEventListener('click', event => {
+      const option = event.target.closest('[data-size-filter]');
+      if (option) window.pickSize(option.dataset.sizeFilter);
+    });
+    document.addEventListener('click', event => {
+      const wrap = document.getElementById('sizeFilterWrap');
+      if (wrap && !wrap.contains(event.target)) {
+        document.getElementById('sizeFilterMenu').classList.add('hidden');
+        document.getElementById('sizeFilterToggle').setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    const filterToggle=document.getElementById('toggleCatalogFilters');
+    if(filterToggle)filterToggle.addEventListener('click',()=>{const open=document.getElementById('catalogFilters').classList.toggle('filters-expanded');filterToggle.textContent=open?'Hide filters −':'Show filters +';filterToggle.setAttribute('aria-expanded',String(open));});
+    document.getElementById('facetGroups')?.addEventListener('change',e=>{const x=e.target.closest('input[data-facet]');if(!x)return;const g=x.dataset.facet;selectedFacets[g]=selectedFacets[g]||[];selectedFacets[g]=x.checked?[...selectedFacets[g],x.value]:selectedFacets[g].filter(v=>v!==x.value);visibleLimit=30;renderList();});
+    document.getElementById('catalogFilters')?.addEventListener('change',e=>{const x=e.target.closest('input[data-category-check]');if(!x)return;activeCategory=x.checked?x.dataset.categoryCheck:'ALL';document.querySelectorAll('[data-category-check]').forEach(y=>{if(y!==x)y.checked=false;});visibleLimit=30;renderList();});
+    document.getElementById('clearFacetFilters')?.addEventListener('click',()=>{Object.keys(selectedFacets).forEach(k=>delete selectedFacets[k]);document.querySelectorAll('#catalogFilters input').forEach(x=>x.checked=false);activeCategory='ALL';visibleLimit=30;renderList();});
+    document.getElementById('catalogSort')?.addEventListener('change',e=>{catalogSort=e.target.value;renderList();});
+    document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{catalogView=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>{const on=x===b;x.classList.toggle('is-active',on);x.setAttribute('aria-pressed',String(on));});document.getElementById('productList').classList.toggle('list-view',catalogView==='list');}));
     document.getElementById('dealerBtn').addEventListener('click', openDealerSheet);
     document.getElementById('closeDealerSheetBtn').addEventListener('click', closeDealerSheet);
     document.getElementById('openCartSheetBtn').addEventListener('click', openCartSheet);
     document.getElementById('closeCartSheetBtn').addEventListener('click', closeCartSheet);
-    dealerSheet.addEventListener('click', (e) => { if (e.target === dealerSheet) closeDealerSheet(); });
-    cartSheet.addEventListener('click', (e) => { if (e.target === cartSheet) closeCartSheet(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDealerSheet(); closeCartSheet(); } });
 
     document.getElementById('unlockBtn').addEventListener('click', async () => {
       const code = document.getElementById('dealerInput').value.trim();
@@ -571,25 +463,17 @@
         err.classList.remove('hidden');
         return;
       }
-      activeDealer = found;
-      cart = {};
+      activeDealer = found; cart = {};
       localStorage.setItem(STORAGE_KEY, found.code);
-      closeDealerSheet();
-      renderAll();
+      closeDealerSheet(); renderAll();
     });
 
     document.getElementById('lockBtn').addEventListener('click', () => {
-      activeDealer = null;
-      cart = {};
+      activeDealer = null; cart = {};
       localStorage.removeItem(STORAGE_KEY);
-      closeDealerSheet();
-      renderAll();
+      closeDealerSheet(); renderAll();
     });
-
-    document.getElementById('clearCartBtn').addEventListener('click', () => {
-      cart = {};
-      renderAll();
-    });
+    document.getElementById('clearCartBtn').addEventListener('click', () => { cart = {}; renderAll(); });
 
     function sendWhatsAppOrder() {
       const list = Object.values(cart);
@@ -609,13 +493,76 @@
 
     document.getElementById('quickWaBtn').addEventListener('click', sendWhatsAppOrder);
     document.getElementById('sheetWaBtn').addEventListener('click', sendWhatsAppOrder);
+    const searchInput = document.getElementById('searchInput');
+    const searchHelp = document.getElementById('searchHelp');
+    const voiceSearchBtn = document.getElementById('voiceSearchBtn');
+    searchInput.addEventListener('input', () => { visibleLimit = 30; renderList(); });
 
-    document.getElementById('searchInput').addEventListener('input', () => { visibleLimit = 30; renderList(); });
     document.getElementById('clearSearchBtn').addEventListener('click', () => {
-      document.getElementById('searchInput').value = '';
-      visibleLimit = 30;
-      renderList();
+      searchInput.value = ''; visibleLimit = 30; searchInput.focus(); renderList();
+      searchHelp.textContent = 'Type normally or tap the microphone to speak. We’ll also find close spellings.';
     });
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let voiceRecognition = null;
+    let isListening = false;
+    if (SpeechRecognition) {
+      voiceRecognition = new SpeechRecognition();
+      voiceRecognition.lang = 'en-IN';
+      voiceRecognition.continuous = false;
+      voiceRecognition.interimResults = true;
+      voiceRecognition.maxAlternatives = 4;
+      voiceRecognition.onstart = () => {
+        isListening = true;
+        voiceSearchBtn.textContent = '⏹️';
+        voiceSearchBtn.classList.add('bg-rose-600');
+        voiceSearchBtn.classList.remove('bg-sky-600');
+        searchHelp.textContent = 'Listening… say a tyre name, size, brand or vehicle.';
+      };
+      voiceRecognition.onresult = event => {
+        let finalText = '';
+        let interimText = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript.trim();
+          if (event.results[i].isFinal) finalText += transcript + ' ';
+          else interimText += transcript;
+        }
+        const spoken = (finalText || interimText).trim();
+        if (spoken) {
+          searchInput.value = spoken;
+          visibleLimit = 30;
+          renderList();
+          searchHelp.textContent = finalText
+            ? 'Voice search: “' + spoken + '” — showing exact and close matches.'
+            : 'Hearing: “' + spoken + '”…';
+        }
+      };
+      voiceRecognition.onerror = event => {
+        const messages = {
+          'not-allowed': 'Microphone permission is blocked. Allow microphone access in your browser settings.',
+          'no-speech': 'No speech heard. Tap the microphone and try again.',
+          'network': 'Voice recognition needs an internet connection. You can still type to search.'
+        };
+        searchHelp.textContent = messages[event.error] || 'Voice search could not start. Please try typing instead.';
+      };
+      voiceRecognition.onend = () => {
+        isListening = false;
+        voiceSearchBtn.textContent = '🎙️';
+        voiceSearchBtn.classList.remove('bg-rose-600');
+        voiceSearchBtn.classList.add('bg-sky-600');
+        if (!searchInput.value.trim()) searchHelp.textContent = 'Type normally or tap the microphone to speak. We’ll also find close spellings.';
+      };
+      voiceSearchBtn.addEventListener('click', () => {
+        if (isListening) { voiceRecognition.stop(); return; }
+        try { voiceRecognition.start(); }
+        catch (error) { searchHelp.textContent = 'Voice search is busy. Please try again in a moment.'; }
+      });
+    } else {
+      voiceSearchBtn.addEventListener('click', () => {
+        searchHelp.textContent = 'Voice search is not supported by this browser. Try Chrome or type your search.';
+      });
+      voiceSearchBtn.title = 'Voice search is not supported in this browser';
+    }
     document.getElementById('moreBtn').addEventListener('click', () => { visibleLimit += 30; renderList(); });
 
     document.querySelectorAll('.sf-btn').forEach(btn => {
@@ -623,41 +570,80 @@
         activeStockFilter = btn.getAttribute('data-sf');
         document.querySelectorAll('.sf-btn').forEach(b => {
           const act = b.getAttribute('data-sf') === activeStockFilter;
-          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-pressed', String(act));
+          b.className = act ? 'sf-btn py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition' : 'sf-btn py-1.5 rounded-lg text-xs font-bold text-slate-600 transition';
         });
-        visibleLimit = 30;
-        renderList();
+        visibleLimit = 30; renderList();
       });
     });
+    document.querySelectorAll('[data-category]').forEach(btn => btn.addEventListener('click', () => {
+      activeCategory = btn.dataset.category;
+      document.querySelectorAll('[data-category]').forEach(b => b.classList.toggle('is-active', b === btn));
+      visibleLimit = 30; renderList();
+    }));
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
-      });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
     }
 
     let deferredInstallPrompt = null;
     const installPwaBtn = document.getElementById('installPwaBtn');
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault(); deferredInstallPrompt = e;
       if (installPwaBtn) installPwaBtn.classList.remove('hidden');
     });
     if (installPwaBtn) {
       installPwaBtn.addEventListener('click', async () => {
         if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        installPwaBtn.classList.add('hidden');
+        deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null; installPwaBtn.classList.add('hidden');
       });
     }
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
       if (installPwaBtn) installPwaBtn.classList.add('hidden');
     });
-    document.querySelectorAll('.sf-btn').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-sf') === 'ALL'));
     loadData();
   </script>
-</body>
-</html>
+  <script src="/corporate.js" defer></script>
+  <script>
+    function renderFeaturedProducts() {
+      const host = document.getElementById('featuredProductGrid');
+      if (!host) return;
+      const picks = catalog.filter(p => p.stock_qty > 0 && /apollo/i.test(p.brand)).slice(0,3);
+      if (!picks.length) {
+        host.innerHTML = '<p class="muted">Open the live catalog to explore available products.</p>';
+        return;
+      }
+      host.innerHTML = picks.map(p => '<article class="featured-item"><div><span class="mini-label">'+esc(p.brand)+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.stock_qty)+' pcs available</p></div><button class="outline-small" type="button" data-feature-sku="'+esc(p.sku)+'">View product</button></article>').join('');
+      host.querySelectorAll('[data-feature-sku]').forEach(b => b.addEventListener('click', () => {
+        switchTab('catalog'); document.getElementById('searchInput').value = b.dataset.featureSku; renderList();
+      }));
+    }
+    window.switchTab = function(tab) {
+      const home = document.getElementById('view-home'), catalogView = document.getElementById('view-catalog');
+      if (home) home.classList.toggle('hidden', tab !== 'home');
+      if (catalogView) catalogView.classList.toggle('hidden', tab !== 'catalog');
+      document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'catalog') { renderList(); }
+      window.scrollTo({top:0,behavior:'smooth'});
+    };
+    window.openCatalogWithBrand = function(brand) {
+      activeBrand = catalog.some(p => p.brand.toLowerCase().includes(brand.toLowerCase())) ? catalog.find(p => p.brand.toLowerCase().includes(brand.toLowerCase())).brand : 'ALL';
+      populateBrandChips(); switchTab('catalog'); renderList();
+    };
+    document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+</script>
+<script src="/product-images.js" defer></script>
+<script>
+document.getElementById('mobileCartBtn')?.addEventListener('click',()=>{document.getElementById('cartSheet').classList.remove('hidden');});
+document.getElementById('openCartSheetBtn')?.addEventListener('click',()=>{document.getElementById('cartSheet').classList.remove('hidden');});
+document.getElementById('cartSheet')?.addEventListener('click',e=>{if(e.target.id==='cartSheet')document.getElementById('cartSheet').classList.add('hidden');});
+document.getElementById('dealerSheet')?.addEventListener('click',e=>{if(e.target.id==='dealerSheet')document.getElementById('dealerSheet').classList.add('hidden');});
+</script>
+<script>
+if(location.hash==='#catalog'||location.hash==='#productCatalog'){window.switchTab('catalog');}
+window.addEventListener('hashchange',()=>{if(location.hash==='#catalog'||location.hash==='#productCatalog')window.switchTab('catalog');});
+</script>
+</body></html>
